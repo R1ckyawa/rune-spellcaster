@@ -20,9 +20,22 @@ if [ -x "./runtime/node" ]; then
 elif [ -x "./runtime/bin/node" ]; then
   NODE="./runtime/bin/node"
 elif command -v node >/dev/null 2>&1; then
-  NODE="node"
+  NODE="$(command -v node)"
 else
+  # 常见安装位置（Homebrew / 官方安装包 / Trae 内置运行时）
+  for c in "/opt/homebrew/bin/node" "/usr/local/bin/node" "$HOME/.trae-cn/sdks/versions/node/current/node"; do
+    if [ -x "$c" ]; then NODE="$c"; break; fi
+  done
+  # nvm 安装的版本，取最新的一个
+  if [ -z "$NODE" ] && [ -d "$HOME/.nvm/versions/node" ]; then
+    NODE="$(ls -d "$HOME"/.nvm/versions/node/*/bin/node 2>/dev/null | tail -1)"
+    [ -x "$NODE" ] || NODE=""
+  fi
+fi
+
+if [ -z "$NODE" ]; then
   echo "未找到可用的 Node 运行时：将以离线模式打开游戏（工坊挂机不可用）。"
+  echo "安装 Node.js（https://nodejs.org）后重新运行本脚本，或使用随包附带运行时的完整版。"
   open "index.html"
   read -r -p "按回车键退出..."
   exit 0

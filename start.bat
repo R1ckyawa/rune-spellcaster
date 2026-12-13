@@ -18,8 +18,11 @@ if exist "runtime\node.exe" set "NODE=runtime\node.exe"
 if not defined NODE (
   where node >nul 2>&1 && set "NODE=node"
 )
+if not defined NODE if exist "%ProgramFiles%\nodejs\node.exe" set "NODE=%ProgramFiles%\nodejs\node.exe"
+if not defined NODE if exist "%LOCALAPPDATA%\Programs\nodejs\node.exe" set "NODE=%LOCALAPPDATA%\Programs\nodejs\node.exe"
 if not defined NODE (
   echo 未找到可用的 Node 运行时：将以离线模式打开游戏（工坊挂机不可用）。
+  echo 安装 Node.js（https://nodejs.org）后重新运行本脚本，或使用随包附带运行时的完整版。
   start "" "%~dp0index.html"
   pause
   exit /b 0
