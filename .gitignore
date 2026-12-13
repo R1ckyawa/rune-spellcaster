@@ -1,0 +1,25 @@
+# 发行包与平台运行时（体积过大，不随源码仓库分发）
+*.zip
+runtime/
+Rune Spellcaster.app/
+CreateShortcut.cmd
+
+# 本地存档与日志
+data/
+*.log
+
+# 历史文档大文件（保留 CHANGELOG / 策划案 / 报表）
+docs/backup/
+docs/shots/
+
+# 美术草稿
+assets/guild/draft/
+
+# 小程序 / 小游戏子项目
+miniapp-rune-codex/
+minigame-rune-codex/
+
+# 系统与工具缓存
+.DS_Store
+.screenshots/
+.trae-html-share-packages/

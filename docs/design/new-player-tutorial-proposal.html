@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《符文禁制》引导式新手教程策划案 · 一期</title>
+<style>
+:root{--bg:#0b0910;--panel:#151020;--line:#3a2f47;--gold:#e0b45c;--gold2:#f3d79a;--text:#e6ddcf;--muted:#a99c8a;--green:#6fce6f;--red:#e06a52}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#2e1a2a 0,transparent 55%),var(--bg);color:var(--text);font:14px/1.75 "Noto Serif SC","Songti SC",Georgia,serif}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 80px}
+header.hero{position:relative;padding:30px 30px 26px;border:1px solid #4a3a58;border-radius:12px;background:radial-gradient(circle at 18% 0,#4a2a3a55,transparent 55%),linear-gradient(150deg,#261a2d,#100c17 70%);box-shadow:0 24px 60px #0009,inset 0 0 0 1px #0006;overflow:hidden}
+header.hero:after{content:"";position:absolute;inset:10px;border:1px solid #6b543722;border-radius:8px;pointer-events:none}
+h1{margin:0 0 8px;font-size:30px;letter-spacing:.08em;color:var(--gold2)}
+.sub{color:var(--muted);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{padding:3px 10px;border:1px solid #57445f;border-radius:20px;color:#c9b9a2;background:#0d0a14aa;font-size:11px;letter-spacing:.04em}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+nav.toc a{padding:1px 10px;border:1px solid #3b2f45;border-radius:14px;color:#c8b79f;text-decoration:none;font-size:12px;background:#120e1a}
+nav.toc a:hover{border-color:var(--gold);color:var(--gold2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.kpi{padding:16px;border:1px solid #433550;border-radius:10px;background:linear-gradient(160deg,#1d1627,#120d19);box-shadow:inset 0 0 0 1px #0006}
+.kpi b{display:block;font-size:23px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+section{margin:26px 0 0;padding:22px 24px 20px;border:1px solid #362a41;border-radius:10px;background:linear-gradient(170deg,#171120,#100c16 75%);box-shadow:0 10px 30px #0006}
+h2{margin:0 0 6px;font-size:20px;color:#f1d9a2;letter-spacing:.06em}
+h2 i{color:#8d7a5f;font-style:normal;font-size:13px;margin-right:8px}
+h3{margin:18px 0 8px;font-size:15px;color:#e5c98d;letter-spacing:.04em}
+p{margin:6px 0;color:#d8ccb9}
+.dim{color:var(--muted);font-size:12.5px}
+.note{margin-top:10px;padding:9px 12px;border-left:3px solid #6b5437;background:#0d0a12;color:#bfb09a;font-size:12.5px;border-radius:0 4px 4px 0}
+.warn{border-left-color:#b06a3f}
+.bad{border-left-color:#c0503c}
+.tw{width:100%;overflow-x:auto;margin:10px 0 4px;border:1px solid #31273b;border-radius:7px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px}
+th{position:sticky;top:0;background:#251c30;color:#e8c870;font-weight:700;text-align:left;padding:8px 9px;border-bottom:1px solid #4a3a58;white-space:nowrap}
+td{padding:7px 9px;border-bottom:1px solid #241c2e;color:#ddd1bf;vertical-align:top}
+td:first-child{white-space:nowrap;color:#e8c870;font-variant-numeric:tabular-nums}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:#1a1422}
+tbody tr:last-child td{border-bottom:0}
+ul,ol{margin:6px 0 2px 22px;padding:0}
+li{margin:5px 0;color:#d8ccb9}
+.good{color:var(--green)}.danger{color:var(--red)}
+code{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e8c870;background:#0d0a12;border:1px solid #332a3f;border-radius:4px;padding:0 4px}
+pre{margin:8px 0;padding:12px 14px;border:1px solid #332a3f;border-radius:6px;background:#0d0a12;overflow-x:auto}
+pre code{background:none;border:0;padding:0;color:#cbb98f;font-size:12px;line-height:1.7}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.flow span{padding:5px 10px;border:1px solid #4a3a58;border-radius:6px;background:#120e1a;color:#d8ccb9;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wire{margin:12px 0;border:1px dashed #4a3a58;border-radius:8px;background:#0d0a12;padding:14px}
+.wire-stage{position:relative;height:190px;border:1px solid #2c2338;border-radius:6px;background:linear-gradient(160deg,#1a1422,#0c0910);overflow:hidden}
+.wire-mask{position:absolute;inset:0;background:#000a}
+.wire-hole{position:absolute;left:34%;top:46%;width:32%;height:44%;border:2px solid #e8c870;border-radius:6px;box-shadow:0 0 0 9999px #000a,0 0 18px #e8c87066;background:transparent}
+.wire-bub{position:absolute;left:6%;top:8%;width:44%;padding:10px 12px;border:1px solid #6b5437;border-radius:6px;background:linear-gradient(160deg,#2a2033,#150f1d);font-size:11.5px;color:#e6d8b8;box-shadow:0 10px 24px #000a}
+.wire-bub b{display:block;color:#f3d79a;font-size:12.5px;margin-bottom:3px}
+.wire-bub .step{display:flex;justify-content:space-between;color:#8f8470;font-size:10.5px;margin-top:6px}
+.wire-dummy{position:absolute;left:47%;top:56%;width:56px;height:44px;border:2px solid #7a5a3a;border-radius:4px;background:repeating-linear-gradient(90deg,#5a4028 0 6px,#7a5a3a 6px 12px)}
+.wire-label{position:absolute;left:50%;top:88%;transform:translateX(-50%);font-size:10.5px;color:#8f8470}
+.cardline{display:flex;gap:6px;margin-top:6px}
+.cardline i{flex:1 1 0;height:30px;border:1px solid #4a3a58;border-radius:4px;background:#1c1526;font-style:normal;font-size:10px;color:#cbb98f;display:grid;place-items:center}
+.cardline i.sel{border-color:#e8c870;box-shadow:inset 0 0 0 1px #e8c87055;color:#f3d79a}
+footer{margin-top:30px;color:#7f7060;font-size:12px;text-align:center}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:14px 10px 50px}header.hero{padding:22px 16px}h1{font-size:22px}section{padding:16px 12px}table{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>引导式新手教程 · 一期策划案</h1>
+  <div class="sub">《符文禁制》· 用一次可交互的教学关，让新玩家在两回合内学会「抽牌 → 结成禁制 → 施放」，并认识营地四件事</div>
+  <div class="meta"><span>v1.1</span><span>2026-12-12</span><span>基于 v6.1.0 设计</span><span>已在 v6.2.0 实装</span><span>形式：独立教学关</span><span>覆盖：战斗核心 + 地牢 + 营地基础</span></div>
+  <nav class="toc">
+    <a href="#s1">目标</a><a href="#s2">形态与入口</a><a href="#s3">流程总览</a><a href="#s4">逐步脚本</a><a href="#s5">教学关配置</a><a href="#s6">引导 UI</a><a href="#s7">奖励与存档</a><a href="#s8">隔离规则</a><a href="#s9">边界</a><a href="#s10">实现建议</a><a href="#s11">验收</a><a href="#s12">美术</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>2</b><span>玩家回合内打完教学战斗</span></div>
+  <div class="kpi"><b>37</b><span>引导步骤（S0–S7）</span></div>
+  <div class="kpi"><b>3</b><span>训练假人（固定 4 HP）</span></div>
+  <div class="kpi"><b>160 铜</b><span>一次性奖励总额</span></div>
+</div>
+
+<section id="s1">
+  <h2><i>01</i>设计目标与原则</h2>
+  <p>现有《游戏教程》是静态图文文档（<code>design.html</code>），图鉴是查询工具，两者都不负责「第一次上手」。新存档开局是 <code>coins:0</code>、无装备、无同伴、四维 3/2/20/2，直接进地牢会同时面对抽牌、禁制、地图、怪物四套陌生概念。本教程的目标是<b>把第一次胜利做出来</b>，让玩家在离开教学关时至少完成过一次「选牌 → 施放 → 击杀 → 领奖」的闭环。</p>
+  <div class="grid2">
+    <div>
+      <h3>四条原则</h3>
+      <ul>
+        <li><b>不惩罚</b>：教学关内不会失败，敌人不致死、不掉材料、不消耗金币与次数。</li>
+        <li><b>可跳过</b>：任何一步都能退出，退出不标记完成，营地入口随时可以再来。</li>
+        <li><b>只教马上要用的</b>：同伴、觉醒、工坊、田园、神话挑战不进强制流程，只在收尾卡片里指路。</li>
+        <li><b>真实结果</b>：教程发的钱、买的材料、锻造出的装备都真实进入背包，不制造「教学假数据」。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>一期不做的内容</h3>
+      <ul>
+        <li>不做强制覆盖式引导去跑真实地牢（随机牌序会让新手卡在「无法施放」）。</li>
+        <li>不做同伴招募、培养、觉醒、工坊挂机、秘境田园、烹饪、神话挑战的分步教学。</li>
+        <li>不做语音、不做剧情演出、不做多语言。</li>
+        <li>不做「教程专属货币」或独立背包，避免奖励与正式进度两套账。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">取舍说明：小队技能与同伴系统依赖「已招募且已觉醒」的同伴，新号一个都没有。硬塞进首局会让教程变成系统说明书，因此本期把它降级为收尾卡片中的一句指路，等玩家第一次招到同伴时再考虑二次引导。</div>
+</section>
+
+<section id="s2">
+  <h2><i>02</i>形态与入口</h2>
+  <h3>2.1 载体：独立教学关</h3>
+  <p>教程不是叠在真实地牢上的气泡，而是一张<b>固定的教学地图</b>与一场<b>固定牌序的教学战斗</b>：地图房间、敌人数量与血量、每一回合抽到的 5 张牌全部写死。这样伤害数字、击杀时机、引导文案都能对齐，不会出现「教程让选火，但没抽到火」。</p>
+  <p>教学关沿用现有战斗与地图代码（同一套 <code>state</code>、<code>cast()</code>、<code>endCastAction()</code>、<code>enterRoom()</code>），只增加一个 <code>state.tutorial = true</code> 分支用于固定牌序与拦截存档。</p>
+  <h3>2.2 触发与重看</h3>
+  <ul>
+    <li><b>首次自动</b>：新存档第一次进入营地时，延迟 500ms 弹出开场卡，提供「开始教程」与「先自己逛逛」两个选择。</li>
+    <li><b>可跳过</b>：气泡右上角常驻「跳过教程」，点击后二次确认，退出不标记完成、不发奖励。</li>
+    <li><b>可重看</b>：营地底部新增「新手教程」入口，任何已完成或已跳过的玩家都能重新进入；重看沿用同一脚本，但不再发奖。</li>
+    <li><b>旧存档不打扰</b>：已存在 <code>INV.tutorial</code> 之外的进度（等级 &gt; 0 或有装备/同伴）时不自动弹出，只在入口上显示一个小红点。</li>
+  </ul>
+  <div class="note warn">自动弹出只发生一次：写入 <code>INV.tutorial.seen = true</code> 后，即使玩家跳过也不再自动弹；避免每次刷新都打断。</div>
+</section>
+
+<section id="s3">
+  <h2><i>03</i>流程总览</h2>
+  <div class="flow">
+    <span>S0 开场（营地）</span><span>S1 战备（属性 + 偏好）</span><span>S2 地图（房间）</span><span>S3 战斗（两回合）</span><span>S4 补给房（买药）</span><span>S5 传送阵（结束冒险）</span><span>S6 营地四件事（背包/商店/锻炉/装备）</span><span>S7 收尾与发奖</span>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>段</th><th>场景</th><th>教学目标</th><th>玩家实际动作</th><th>完成条件</th></tr></thead>
+    <tbody>
+      <tr><td>S0</td><td>营地</td><td>知道地牢是主玩法</td><td>点「禁制地牢」建筑</td><td>进入战备页</td></tr>
+      <tr><td>S1</td><td>战备页</td><td>四维含义、偏好卡牌作用</td><td>选 4 个偏好 → 点「进入地牢」</td><td>进入教学地图</td></tr>
+      <tr><td>S2</td><td>地图</td><td>格子＝房间、目标是传送阵</td><td>点怪物房</td><td>进入战斗</td></tr>
+      <tr><td>S3</td><td>战斗</td><td>抽牌保留、手牌选牌、元素＋调节＝禁制、施放与回合推进</td><td>抽牌留 2 张 → 手牌选 2 张 → 施放 → 第二回合再选再放</td><td>三个假人全部倒下</td></tr>
+      <tr><td>S4</td><td>补给房</td><td>可以用钱买血</td><td>买一瓶小型生命药剂</td><td>HP 回满并关闭面板</td></tr>
+      <tr><td>S5</td><td>传送阵</td><td>结束冒险回营地</td><td>点「返回营地（结束冒险）」</td><td>回到营地</td></tr>
+      <tr><td>S6</td><td>营地</td><td>背包、商店、锻炉、装备</td><td>开背包 → 买 2 份绳子 → 锻造武器 → 到战备页装上</td><td>武器栏出现新装备</td></tr>
+      <tr><td>S7</td><td>营地</td><td>其余系统在哪</td><td>浏览收尾卡 → 关闭</td><td>写入完成标记</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s4">
+  <h2><i>04</i>逐步脚本</h2>
+  <p>下表是引导组件的完整数据源。序号即 <code>TUT_STEPS</code> 的 id；「高亮」列对应现有 DOM 节点，箭头方位由 <code>placement</code> 控制。</p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>高亮目标</th><th>气泡文案（正文）</th><th>强制动作</th><th>方位</th></tr></thead>
+    <tbody>
+      <tr><td>S0-1</td><td>全屏居中卡</td><td>欢迎来到暮色营地。这里所有建筑都能点开。先花两分钟，走一遍「进地牢 → 打一场 → 回营地」的完整流程？</td><td>「开始教程／先自己逛逛」</td><td>居中</td></tr>
+      <tr><td>S0-2</td><td><code>#btn-dungeon</code></td><td><b>禁制地牢</b>：主要玩法。每次进入都会随机生成地图，逐间探索，越深越危险。</td><td>点击建筑</td><td>上方</td></tr>
+      <tr><td>S1-1</td><td><code>#setup .base</code></td><td>STR 加到每一次禁制伤害上；DEF 减伤；HP 归零就失败；PP 决定每回合能<b>保留几张</b>符文。现在你是 3 / 2 / 20 / 2。</td><td>「下一步」</td><td>右侧</td></tr>
+      <tr><td>S1-2</td><td><code>#pref-selects</code></td><td><b>偏好卡牌</b>：四类各选 1 张（原初／演化／奥术／超越）。开局会直接拿到它们，之后抽到的概率也更高。没选的话，点「下一步」时自动补上「火 / 水 / 汇聚 / 元素爆发」。</td><td>「下一步」（自动补选）</td><td>左侧</td></tr>
+      <tr><td>S1-3</td><td><code>#btn-start</code></td><td>准备好了就进去。这次是教学关，不会真的失败。</td><td>点「进入地牢」</td><td>上方</td></tr>
+      <tr><td>S2-1</td><td><code>#dmap</code></td><td><b>地牢地图</b>：每个格子是一间房。灰的是没去过的，去过会亮起。找到<b>传送阵房</b>就能结束冒险。</td><td>「下一步」</td><td>右侧</td></tr>
+      <tr><td>S2-2</td><td>怪物房格子</td><td>这间是怪物房，点它进去。战斗里会用到你刚选的偏好。</td><td>点击格子</td><td>上方</td></tr>
+      <tr><td>S3-1</td><td><code>#mons</code></td><td>三个训练假人，各 4 点血，每回合各蹭你 1 点。先看牌。</td><td>「下一步」</td><td>下方</td></tr>
+      <tr><td>S3-2</td><td><code>#draft-cards</code> + 确认键</td><td>你的 PP 是 2，所以抽 5 张、<b>只保留 2 张</b>，其余弃掉。先选「火」和「缩小」，再点确认保留。</td><td>点两张指定卡 → 确认</td><td>下方</td></tr>
+      <tr><td>S3-3</td><td><code>#hand</code></td><td>抽到的牌会进手牌，要<b>再选一次</b>才能施放。点亮「火」和「缩小」。</td><td>点两张手牌</td><td>上方</td></tr>
+      <tr><td>S3-4</td><td><code>#preview</code></td><td>同一种元素＋调节符文＝一个禁制。预览写着「纯火禁制 · 单点 6」：基础 1 ＋ STR 3 ＋ 缩小 2 ＝ 6。</td><td>「下一步」</td><td>上方</td></tr>
+      <tr><td>S3-5</td><td><code>#btn-cast</code></td><td>点这里施放。<b>每次施放都会消耗手牌</b>，所以选牌要想清楚。</td><td>点击施放</td><td>上方</td></tr>
+      <tr><td>S3-6</td><td>战斗记录 <code>#log</code></td><td>6 点伤害打死了一个假人，溢出的伤害不会转到另一个身上——这就是「单点」。本回合施放次数用完后，敌人行动并<b>自动进入下一回合</b>重新抽牌；不想出牌时也可以点「结束回合」直接跳过。</td><td>「下一步」</td><td>左侧</td></tr>
+      <tr><td>S3-7</td><td><code>#draft-cards</code> + 确认键</td><td>第二回合：保留「风」和「放大」，其余弃置。</td><td>点两张指定卡 → 确认</td><td>下方</td></tr>
+      <tr><td>S3-8</td><td><code>#hand</code></td><td>再到手牌里把这两张点亮。放大不改伤害，改的是<b>命中人数</b>。</td><td>点两张手牌</td><td>上方</td></tr>
+      <tr><td>S3-9</td><td><code>#preview</code></td><td>「纯风禁制 · 命中 2 · 各 4」。剩下的两个假人都吃 4 点，正好一起倒下。</td><td>「下一步」</td><td>上方</td></tr>
+      <tr><td>S3-10</td><td><code>#btn-cast</code></td><td>施放收尾，结束这场教学战斗。</td><td>点击施放</td><td>上方</td></tr>
+      <tr><td>S3-11</td><td>补给房格子</td><td>假人全部倒下，教学关不掉材料也不给经验。右下角这间是补给房，点它进去。</td><td>点击格子</td><td>上方</td></tr>
+      <tr><td>S4-1</td><td><code>#supply-overlay</code></td><td><b>补给房</b>：花铜币买生命药剂，每间补给房只能买一次。这 10 铜是教程给你的。</td><td>「下一步」</td><td>居中</td></tr>
+      <tr><td>S4-2</td><td><code>[data-potion]</code></td><td>买一瓶小型药剂，5 铜，回 5 点（最多回到上限）。</td><td>点击购买</td><td>左侧</td></tr>
+      <tr><td>S4-3</td><td><code>#supply-leave</code></td><td>生命回到 20。关掉补给房，去传送阵房。</td><td>「关闭补给房」</td><td>下方</td></tr>
+      <tr><td>S5-1</td><td>传送阵格子</td><td>传送阵房可以结束冒险、带着收获回营地。点它。</td><td>点击格子</td><td>上方</td></tr>
+      <tr><td>S5-2</td><td><code>#tele-home</code></td><td>教学关没有下一层，点「返回营地（结束冒险）」。</td><td>点击按钮</td><td>居中</td></tr>
+      <tr><td>S6-1</td><td>教程结算卡</td><td>一局结束。教程奖励：<b>150 铜 + 符文碎片 ×3</b>，已经放进背包。</td><td>「去整理背包」</td><td>居中</td></tr>
+      <tr><td>S6-2</td><td><code>#btn-bag</code></td><td><b>行囊仓库</b>：材料、装备、古籍、种子、田园素材都在这里。</td><td>点击建筑</td><td>上方</td></tr>
+      <tr><td>S6-3</td><td><code>#bag-tab-equip</code></td><td>装备页。现在还是空的——马上就有了。</td><td>点页签</td><td>下方</td></tr>
+      <tr><td>S6-3b</td><td><code>#bag-close</code></td><td>看完就关掉背包。</td><td>点关闭</td><td>下方</td></tr>
+      <tr><td>S6-4</td><td><code>#btn-shop</code></td><td><b>旅行商店</b>：买材料，也能把多余材料回收换钱。</td><td>点击建筑</td><td>上方</td></tr>
+      <tr><td>S6-5</td><td><code>[data-buy="绳子"]</code></td><td>买 2 份「绳子」，13 铜一份。锻造至少需要 2 个材料。</td><td>点两次购买</td><td>右侧</td></tr>
+      <tr><td>S6-5b</td><td><code>#shop-close</code></td><td>买好了就关掉商店。</td><td>点关闭</td><td>下方</td></tr>
+      <tr><td>S6-6</td><td><code>#btn-forge</code></td><td><b>秘火锻炉</b>：投入材料，锻出随机属性的装备。材料越好，分数越高，品质越好。</td><td>点击建筑</td><td>上方</td></tr>
+      <tr><td>S6-7</td><td>加号 + <code>#forge-go</code></td><td>把 2 根绳子都放进去，然后点「锻造武器」。正常锻造师 Lv0 只有 50% 成功率，这次是教程保底，必定成功。</td><td>加 2 次 → 点锻造</td><td>左侧</td></tr>
+      <tr><td>S6-8</td><td><code>#forge-note</code></td><td>拿到「劣质法杖」，STR+1；如果运气好还会带「坚固」词条。锻造经验也涨了。</td><td>「下一步」</td><td>上方</td></tr>
+      <tr><td>S6-8b</td><td><code>#forge-close</code></td><td>关掉锻炉，回战备页把武器装上。</td><td>点关闭</td><td>下方</td></tr>
+      <tr><td>S6-9</td><td><code>#btn-dungeon</code></td><td>再点一次禁制地牢，进入战备页。</td><td>点击建筑</td><td>上方</td></tr>
+      <tr><td>S6-10</td><td><code>#eq-weapon</code></td><td>在武器栏里选中刚锻造的装备。STR 会从 3 变成 4。</td><td>选择新武器</td><td>右侧</td></tr>
+      <tr><td>S7-1</td><td>全屏居中卡</td><td>还有这些地方随时可去：图鉴查符文，公会招同伴，工坊挂机产资源，圣坛突破等级，祭坛重置存档。教程随时能在营地底部重看。</td><td>「开始冒险」</td><td>居中</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">强制动作列里的「点指定卡」由引导层实现：目标卡显示呼吸描边，点错时提示「先点发光的这一张」，不扣血、不计错、不打断。</div>
+</section>
+
+<section id="s5">
+  <h2><i>05</i>教学关配置</h2>
+  <h3>5.1 固定地图</h3>
+  <p>3×3 网格，只放 4 间房，其余留空（不可点）。房间固定、不随机，保证从起始房到传送阵全程连通：</p>
+  <div class="tw"><table>
+    <thead><tr><th>坐标</th><th>房型</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>左下 (0,2)</td><td>起始房</td><td>教程出发点，已在其中</td></tr>
+      <tr><td>中 (1,2)</td><td>怪物房</td><td>训练假人 ×3，各 4 HP</td></tr>
+      <tr><td>右下 (2,2)</td><td>补给房</td><td>小型生命药剂 5 铜</td></tr>
+      <tr><td>右上 (2,0)</td><td>传送阵房</td><td>结束冒险</td></tr>
+    </tbody>
+  </table></div>
+  <h3>5.2 训练假人</h3>
+  <div class="tw"><table>
+    <thead><tr><th>属性</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>HP</td><td class="n">4</td><td>刚好被「火＋缩小」6 点一次击杀</td></tr>
+      <tr><td>STR</td><td class="n">0</td><td>不做伤害计算</td></tr>
+      <tr><td>固定行为</td><td>每个 1 点</td><td>每回合各对主角造成 1 点禁制伤害；第 1 回合末剩 2 个假人共 2 点，玩家 20→18，不会致死</td></tr>
+      <tr><td>掉落</td><td>无</td><td>教程不产出材料与经验，避免刷教程</td></tr>
+      <tr><td>状态</td><td>免疫血祭等即死</td><td>防止玩家用超越符文跳过教学</td></tr>
+    </tbody>
+  </table></div>
+  <h3>5.3 固定牌序</h3>
+  <p>教学关关闭随机抽牌，按回合直接下发（每回合 5 张，PP=2 保留 2 张）：</p>
+  <pre><code>第 1 回合：[火, 火, 缩小, 水, 放大]   引导保留「火 + 缩小」
+         纯火禁制：基础 1 + STR 3 + 缩小 2 = 6 伤害，单点
+         → 假人 A（4 HP）倒下，溢出 2 点不转移
+
+第 2 回合：[风, 放大, 水, 地, 水]     引导保留「风 + 放大」
+         纯风禁制：基础 1 + STR 3 = 4 伤害，命中 1 + 放大 1 = 2 人
+         → 假人 B、C 各吃 4 点，同时倒下，战斗结束</code></pre>
+  <p class="dim">两回合覆盖四件事：抽牌保留数量、手牌再选一次才能施放、元素＋调节的组合、单点与命中人数的区别。第 1 回合施放次数用完后会自动进入下一回合并重新抽牌，因此「结束回合」改为在记录步骤里说明。</p>
+  <div class="note">手牌上限、弃牌堆、熔炼、血祭、觉醒技能在教学关内全部隐藏，避免新手在首局看到无法理解的按钮。战斗侧栏只保留 HP、STR、DEF、PP 与战斗记录。</div>
+</section>
+
+<section id="s6">
+  <h2><i>06</i>引导 UI 规范</h2>
+  <div class="wire">
+    <div class="wire-stage">
+      <div class="wire-mask"></div>
+      <div class="wire-hole"></div>
+      <div class="wire-dummy"></div>
+      <div class="wire-bub">
+        <b>抽出 5 张，保留 2 张</b>
+        先点发光的「火」和「缩小」，再点确认。
+        <div class="cardline"><i>火</i><i class="sel">火</i><i class="sel">缩小</i><i>水</i><i>放大</i></div>
+        <div class="step"><span>3 / 37</span><span>跳过教程</span></div>
+      </div>
+      <div class="wire-label">遮罩挖孔高亮目标，气泡不遮挡被指的元素</div>
+    </div>
+  </div>
+  <ul>
+    <li><b>遮罩</b>：上、下、左、右四块固定遮罩拼出孔洞，孔洞区域不拦截点击，目标因此保持可点；孔洞外一律被挡住。</li>
+    <li><b>高亮框</b>：孔洞边缘叠一圈 2px 金色描边与柔光，随目标位置平滑过渡；目标可以是单个元素，也可以是「卡牌区 + 确认键」这样的两个元素并集。</li>
+    <li><b>气泡</b>：标题 14px 加粗、正文 12.5px；底部左侧「步骤 3 / 37」，右侧「跳过教程」；等待玩家操作时显示「完成高亮处的操作后会自动继续」。</li>
+    <li><b>定位</b>：按目标矩形自动选择上 / 下 / 左 / 右，空间不足时翻转；目标在视口外时先 <code>scrollIntoView({block:"center"})</code> 再定位，滚动与缩放时实时跟随。</li>
+    <li><b>跳过</b>：点击「跳过教程」弹出二次确认「跳过不会获得教程奖励，之后可以在营地底部重新进入教程。确定跳过？」。</li>
+    <li><b>无障碍</b>：引导层 <code>aria-live="polite"</code>，跳过后焦点回到营地入口；暂未实现 Enter / Esc 快捷键，留给后续版本。</li>
+    <li><b>与既有弹窗共存</b>：引导层 <code>z-index:900</code>，气泡 <code>901</code>，高于抽牌、背包、商店、锻炉等弹窗，教学气泡始终可见。</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><i>07</i>奖励与存档</h2>
+  <h3>7.1 一次性奖励</h3>
+  <div class="tw"><table>
+    <thead><tr><th>时机</th><th>内容</th><th>去向</th></tr></thead>
+    <tbody>
+      <tr><td>补给房（S4）</td><td>10 铜</td><td>直接进 <code>INV.coins</code>，用于买药</td></tr>
+      <tr><td>教程完成（S6-1）</td><td>150 铜 + 符文碎片 ×3</td><td>直接进背包</td></tr>
+      <tr><td>锻造环节</td><td>产出 1 件「劣质法杖」（必成功）</td><td>进 <code>INV.equip</code></td></tr>
+      <tr><td>兜底</td><td>若玩家跳过或锻造异常，首次进入真实地牢前补发「劣质法杖」×1</td><td>保证不会空手进本</td></tr>
+    </tbody>
+  </table></div>
+  <p>合计 <b>160 铜 + 3 符文碎片 + 1 件武器</b>。其中补给房买药花 5 铜、买 2 份绳子花 26 铜，走完教程实际结余 <b>129 铜</b>。奖励只在 <code>INV.tutorial.rewarded</code> 为 false 时发放一次，重看教程不再发放。</p>
+  <h3>7.2 存档字段</h3>
+  <pre><code>INV.tutorial = {
+  seen: false,        // 是否已经自动弹出过开场
+  done: false,        // 是否完整走完（S7-1）
+  skipped: false,     // 是否主动跳过
+  step: "s0",         // 当前步骤，刷新后可续播
+  rewarded: false,    // 一次性奖励是否已发
+  ver: 1              // 教程版本，后续改版可判断是否需要重播
+}</code></pre>
+  <p>旧存档读取时补默认值（全部 false / <code>"s0"</code> / 1），不触发自动弹出。</p>
+  <h3>7.3 重看规则</h3>
+  <ul>
+    <li>营地底部新增 <code>#btn-tutorial</code>，文案「新手教程」，完成/跳过后常驻。</li>
+    <li>重看时 <code>rewarded</code> 已为 true，跳过所有发奖节点，其余脚本一致。</li>
+    <li>重看同样使用独立教学关，不影响进行中的真实冒险（若存在，入口置灰并提示「先结束当前冒险」）。</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2><i>08</i>与真实系统的隔离</h2>
+  <div class="tw"><table>
+    <thead><tr><th>项目</th><th>教学关内</th><th>真实冒险</th></tr></thead>
+    <tbody>
+      <tr><td>冒险快照 <code>RUN_KEY</code></td><td>不写入、不读取</td><td>正常写入，可断线恢复</td></tr>
+      <tr><td>地图与房间</td><td>固定 4 间，不随机</td><td>按 <code>FLOORS</code> 随机生成</td></tr>
+      <tr><td>抽牌</td><td>固定牌序</td><td>按权重随机</td></tr>
+      <tr><td>战斗掉落</td><td>无材料、无经验、无精魄</td><td>按怪物掉落表结算</td></tr>
+      <tr><td>主角阵亡</td><td>不会发生（假人伤害 1/回合）</td><td>判负，回营地</td></tr>
+      <tr><td>钱币与材料</td><td>只增不减（奖励与买药除外）</td><td>正常增减</td></tr>
+      <tr><td>锻造成功率</td><td>首次必成功（教学特权）</td><td>按锻造师等级概率</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn">教程中的商店购买与锻造消耗是<b>真实消耗</b>：花的是教程发的铜币，扣的是真实材料。这样玩家学到的操作与正式游戏完全一致，不会产生「教程里能白拿，出了教程就不行」的落差。</div>
+</section>
+
+<section id="s9">
+  <h2><i>09</i>边界与异常</h2>
+  <ul>
+    <li><b>中途刷新</b>：<code>INV.tutorial.step</code> 记录当前步骤，重进营地时提示「继续新手教程？」，选择继续则从该步骤恢复；教学关战斗进度不恢复，从该段开头重来。</li>
+    <li><b>中途关闭页面</b>：同上，不扣任何资源，不标记完成。</li>
+    <li><b>重复进入</b>：已完成再进入视为重看，所有 <code>rewarded</code> 节点跳过。</li>
+    <li><b>已在进行真实冒险</b>：教程入口置灰，提示先结束当前冒险，避免两套 <code>state</code> 冲突。</li>
+    <li><b>奖励发放失败</b>：若写入 <code>INV.equip</code> 时异常，保留 <code>rewarded=false</code>，下次进入营地补发，不重复给铜币（按字段幂等）。</li>
+    <li><b>移动端</b>：390×844 与 360×640 下气泡贴底、不遮挡目标；地图格子与手牌在小屏可横向滑动，引导期间禁用页面滚动。</li>
+    <li><b>键盘与读屏</b>：所有强制点击的目标都必须是原生可聚焦元素（按钮/格子），保证 Tab 可达。</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><i>10</i>实现建议</h2>
+  <h3>10.1 数据结构</h3>
+  <pre><code>var TUT_DUMMY = { id:"训练假人", tier:"教学", str:0, def:0, hp:4, myst:0,
+                  tutorial:true, drops:null };
+
+var TUT_MAP = [
+  { x:0, y:2, type:"start" },
+  { x:1, y:2, type:"monster", tutorial:true },
+  { x:2, y:2, type:"supply" },
+  { x:2, y:0, type:"teleport" }
+];
+
+var TUT_DECKS = [
+  ["火","火","缩小","水","放大"],
+  ["风","放大","水","地","水"]
+];
+
+var TUT_STEPS = [
+  { id:"s0-1", target:null, placement:"center", text:"...", next:"开始教程" },
+  { id:"s0-2", target:"#btn-dungeon", placement:"top", text:"...", action:"click" },
+  // ...
+];</code></pre>
+  <h3>10.2 需要改动的现有函数</h3>
+  <div class="tw"><table>
+    <thead><tr><th>位置</th><th>改动</th></tr></thead>
+    <tbody>
+      <tr><td><code>beginDraft()</code></td><td>若 <code>state.tutorial</code>，用 <code>TUT_DECKS[turn]</code> 替代 <code>weightedPick</code></td></tr>
+      <tr><td><code>buildDungeon()</code></td><td>若 <code>state.tutorial</code>，返回 <code>TUT_MAP</code> 固定房间</td></tr>
+      <tr><td><code>startRoomWave()</code></td><td>教学怪物房生成 2 个 <code>TUT_DUMMY</code>，不走难度池</td></tr>
+      <tr><td><code>enemyPhase()</code></td><td>教学假人固定造成 1 点，不抽牌、不放技能</td></tr>
+      <tr><td><code>saveRun()</code></td><td><code>state.tutorial</code> 时直接 return</td></tr>
+      <tr><td><code>endBattle()</code> / 结算</td><td>教学关不掉落、不结算经验，直接进入下一段引导</td></tr>
+      <tr><td><code>$("btn-dungeon")</code></td><td>教程进行中时改为进入教学入口，而非真实战备</td></tr>
+      <tr><td><code>loadInv()</code></td><td>补 <code>INV.tutorial</code> 默认值</td></tr>
+    </tbody>
+  </table></div>
+  <h3>10.3 新增函数</h3>
+  <pre><code>tutState()           读取并补齐 INV.tutorial
+tutStart(replay)     开始 / 重看教程
+tutGoto(id)          跳到指定步骤，渲染气泡与遮罩
+tutNext()            进入下一步
+tutSkip()            跳过并写 skipped
+tutFinish()          写 done / rewarded，发奖
+tutBuildDungeon()    生成固定教学地图
+tutHooks()           绑定点击、抽牌、施放、结束回合等钩子</code></pre>
+  <div class="note">引导层建议独立成一个 <code>&lt;div id="tut-overlay"&gt;</code>，内含遮罩、高亮框、气泡三层，不修改既有弹窗 DOM，避免影响现有战斗与神话挑战的布局。</div>
+</section>
+
+<section id="s11">
+  <h2><i>11</i>验收标准</h2>
+  <ol>
+    <li>新存档首次进入营地，500ms 后出现开场卡，两个按钮都可点。</li>
+    <li>点「开始教程」后，遮罩与气泡依次出现在指定目标上，共 37 步，步骤计数正确。</li>
+    <li>抽牌步骤点错卡不推进并给出提示；点对两张后「确认保留」可点。</li>
+    <li>确认保留后进入手牌步骤，必须在手牌里再点选「火」「缩小」才会推进。</li>
+    <li>第 1 回合预览显示「纯火禁制 · 单点 6」，施放后假人 A 死亡，溢出伤害不转移。</li>
+    <li>第 1 回合施放后自动进入第 2 回合并重新抽牌，记录步骤里能看到击杀与抽牌日志。</li>
+    <li>第 2 回合预览显示「纯风禁制 · 命中 2 · 各 4」，施放后剩余两个假人同时死亡，战斗结束，无掉落、无经验。</li>
+    <li>补给房进入时到账 10 铜；买到药剂后 HP 回到 20、金币减少 5；补给房不能二次购买。</li>
+    <li>传送阵选「返回营地（结束冒险）」后回到营地，教程结算卡奖励到账 150 铜 + 碎片 ×3。</li>
+    <li>商店买 2 份绳子扣 26 铜；锻炉首次锻造 100% 成功并产出「劣质法杖」或带词条的版本。</li>
+    <li>战备页武器栏能选中新武器，四维 STR 相应提升。</li>
+    <li>完成后 <code>INV.tutorial</code> 为 <code>{seen:true, done:true, skipped:false, step:"done", rewarded:true, ver:1}</code>。</li>
+    <li>重看教程不发奖；跳过教程不发奖且 <code>done:false</code>；已有进度的旧存档不自动弹出，只在入口显示红点。</li>
+    <li>刷新页面后入口显示「继续新手教程」，点击可从断点续走；地牢段会回退到「进入地牢」重新开始。</li>
+    <li>390×844 与 360×640 下无横向溢出，气泡不遮挡被指目标，所有强制目标可点。</li>
+    <li>教程全程不写入 <code>RUN_KEY</code>，真实冒险的存档与恢复不受影响。</li>
+  </ol>
+</section>
+
+<section id="s12">
+  <h2><i>12</i>美术与文案</h2>
+  <h3>12.1 美术需求</h3>
+  <ul>
+    <li><b>训练假人</b>：1 张 512×512 像素立绘（木桩＋草靶）为待补素材；当前实装用怪物房图标占位，不影响流程。</li>
+    <li><b>引导组件</b>：气泡、描边、遮罩、进度条全部用 CSS 实现，复用现有金色边框风格，不新增图片。</li>
+    <li><b>教程入口</b>：复用营地底部的文字按钮样式，未看过时带一个红点。</li>
+  </ul>
+  <h3>12.2 文案口径</h3>
+  <ul>
+    <li>统一称「符文」「禁制」「主角」「同伴」「营地」，与游戏内现有用词一致。</li>
+    <li>不使用「卡牌」指代符文（仅在「偏好卡牌」这一既有名称中保留）。</li>
+    <li>每条气泡正文不超过 60 字，术语首次出现时用一句话解释，例如「禁制＝由符文拼成的法术」。</li>
+    <li>教程中不出现「版本」「更新」等元信息。</li>
+  </ul>
+</section>
+
+<footer>《符文禁制》· 引导式新手教程策划案 v1.1 · 2026-12-12 · 状态：已在 v6.2.0 实装</footer>
+</div>
+</body>
+</html>

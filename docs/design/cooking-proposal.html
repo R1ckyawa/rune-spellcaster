@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《符文禁制》烹饪玩法策划案</title>
+<style>
+:root{--bg:#0b0910;--panel:#151020;--panel2:#1c1626;--line:#3a2f47;--gold:#e8c870;--gold2:#f3d79a;--text:#e6ddcf;--muted:#a99c8a;--green:#6fce6f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#2a1c33 0,transparent 55%),var(--bg);color:var(--text);font:14px/1.75 "Noto Serif SC","Songti SC",Georgia,serif}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 80px}
+header.hero{position:relative;padding:30px 30px 26px;border:1px solid #4a3a58;border-radius:12px;background:radial-gradient(circle at 18% 0,#3b2a4a55,transparent 55%),linear-gradient(150deg,#221a2d,#100c17 70%);box-shadow:0 24px 60px #0009,inset 0 0 0 1px #0006;overflow:hidden}
+header.hero:after{content:"";position:absolute;inset:10px;border:1px solid #6b543722;border-radius:8px;pointer-events:none}
+h1{margin:0 0 8px;font-size:30px;letter-spacing:.08em;color:var(--gold2)}
+.sub{color:var(--muted);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{padding:3px 10px;border:1px solid #57445f;border-radius:20px;color:#c9b9a2;background:#0d0a14aa;font-size:11px;letter-spacing:.04em}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+nav.toc a{padding:1px 10px;border:1px solid #3b2f45;border-radius:14px;color:#c8b79f;text-decoration:none;font-size:12px;background:#120e1a}
+nav.toc a:hover{border-color:var(--gold);color:var(--gold2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.kpi{padding:16px;border:1px solid #433550;border-radius:10px;background:linear-gradient(160deg,#1d1627,#120d19);box-shadow:inset 0 0 0 1px #0006}
+.kpi b{display:block;font-size:24px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+section{margin:26px 0 0;padding:22px 24px 20px;border:1px solid #362a41;border-radius:10px;background:linear-gradient(170deg,#171120,#100c16 75%);box-shadow:0 10px 30px #0006}
+h2{margin:0 0 6px;font-size:20px;color:#f1d9a2;letter-spacing:.06em}
+h2 i{color:#8d7a5f;font-style:normal;font-size:13px;margin-right:8px}
+h3{margin:18px 0 8px;font-size:15px;color:#e5c98d;letter-spacing:.04em}
+p{margin:6px 0;color:#d8ccb9}
+.dim{color:var(--muted);font-size:12.5px}
+.note{margin-top:10px;padding:9px 12px;border-left:3px solid #6b5437;background:#0d0a12;color:#bfb09a;font-size:12.5px;border-radius:0 4px 4px 0}
+.warn{border-left-color:#b06a3f}
+.tw{width:100%;overflow-x:auto;margin:10px 0 4px;border:1px solid #31273b;border-radius:7px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+th{position:sticky;top:0;background:#251c30;color:#e8c870;font-weight:700;text-align:left;padding:8px 9px;border-bottom:1px solid #4a3a58;white-space:nowrap}
+td{padding:7px 9px;border-bottom:1px solid #241c2e;color:#ddd1bf;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:#1a1422}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#241b2e}
+.tags i{display:inline-block;margin:1px 3px 1px 0;padding:0 6px;border:1px solid #4a3a58;border-radius:9px;font:11px/18px var(--sans);color:#c7b79e;background:#120e1a;font-style:normal}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ul,ol{margin:6px 0 2px 22px;padding:0}
+li{margin:5px 0;color:#d8ccb9}
+.tag{color:var(--gold2)}
+.good{color:var(--green)}.bad{color:#d9553f}
+code{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e8c870;background:#0d0a12;border:1px solid #332a3f;border-radius:4px;padding:0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.flow span{padding:5px 10px;border:1px solid #4a3a58;border-radius:6px;background:#120e1a;color:#d8ccb9;font-size:12px}
+footer{margin-top:30px;color:#7f7060;font-size:12px;text-align:center}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:14px 10px 50px}header.hero{padding:22px 16px}h1{font-size:22px}section{padding:16px 12px}.kpi b{font-size:20px}table{font-size:11.5px}}
+@media print{body{background:#fff;color:#111}section,header.hero{background:#fff;box-shadow:none}th{background:#eee;color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>烹饪玩法策划案</h1>
+  <div class="sub">《符文禁制》· 食材标签、配方、定价与「奇怪的料理」<br><span style="color:#8fd06a">已在 v6.0.0 实装，游戏内数值与本表一致</span></div>
+  <div class="meta"><span>v2.0</span><span>2026-12-11</span><span>基于 v6.0.0</span><span>已实装</span><span>价格单位：铜</span></div>
+  <nav class="toc">
+    <a href="#s1">结论</a><a href="#s2">食材</a><a href="#s3">标签</a><a href="#s4">规则</a><a href="#s5">定价</a><a href="#s6">配方表</a><a href="#s7">平衡</a><a href="#s8">界面</a><a href="#s9">实现建议</a><a href="#s10">边界</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>37</b><span>首批配方（24 菜品 / 13 饮料）</span></div>
+  <div class="kpi"><b>25</b><span>可用食材（16 作物 + 9 辅料）</span></div>
+  <div class="kpi"><b>4</b><span>烹饪设备（锅 / 烤架 / 榨汁机 / 烘焙炉）</span></div>
+  <div class="kpi"><b>1</b><span>铜 · 奇怪的料理固定售价</span></div>
+</div>
+
+<section id="s1">
+  <h2><i>01</i>设计结论</h2>
+  <p>玩家在已拥有的设备上投入 <b>1–5 个食材</b>，系统按<b>标签匹配</b>食谱：只要每个食材至少有一个标签落在配方的“允许标签”里，且满足各标签的最低数量，就做出对应菜品/饮料；没有任何配方命中时，产出<b>「奇怪的料理」</b>，固定售价 <b>1 铜</b>。</p>
+  <div class="grid2">
+    <div>
+      <h3>已确定的口径</h3>
+      <ul>
+        <li>食材：农场 16 种作物 + 商店 9 种辅料。</li>
+        <li>匹配：标签匹配，允许在“允许标签”内追加食材；追加食材只增加成本，不再抬高倍率。</li>
+        <li>上限：同一种食材最多放 <b>3 份</b>，所以投满 5 个槽位时至少要 2 种食材。</li>
+        <li>设备：菜品用铁锅、烧烤用烤架、饮料用榨汁机、甜品用烘焙炉；后三台带设备溢价。</li>
+        <li>产出：每次 1 份；不做回血/增益，纯经营与售价。</li>
+        <li>定价：作物基准价 × 作物数量系数 × 1.2 × 设备溢价，<b>加</b>辅料购买价，向上取整；辅料只计成本、不参与增值。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>首批内容</h3>
+      <ul>
+        <li>37 个配方：9 道锅菜、7 道烤制、13 款饮料、8 款烘焙。</li>
+        <li>其中 4 个“满席”特色配方必须恰好投入 5 个食材，并对应商店已有的配方解锁道具。</li>
+        <li>每个配方都有推荐组合与参考价；实际价格随食材变化。</li>
+        <li>37 组推荐组合已用脚本校验，全部唯一命中对应配方。</li>
+        <li>“奇怪的料理”是随机搭配的兜底，也是食材浪费的惩罚。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><i>02</i>可用食材</h2>
+  <p>作物基准价取<b>商店回收价</b>（机会成本），辅料基准价取<b>商店购买价</b>。种子价与生长时间只影响获取成本，不直接进入菜价公式；辅料在菜价里只按购买价计成本，不再加成。</p>
+  <h3>2.1 农场作物（16）</h3>
+  <div class="tw"><table class=""><thead><tr><th>名称</th><th>类别</th><th>种子价</th><th>生长</th><th>产量</th><th>售价（基准）</th><th>标签</th></tr></thead><tbody><tr><td>生菜</td><td>蔬菜</td><td class="n">3</td><td>30 分</td><td class="n">2</td><td class="n">10</td><td><span class="tags"><i>蔬菜</i><i>叶菜</i></span></td></tr><tr><td>番茄</td><td>蔬菜</td><td class="n">3</td><td>30 分</td><td class="n">2</td><td class="n">10</td><td><span class="tags"><i>蔬菜</i><i>果菜</i><i>酸味</i><i>番茄</i></span></td></tr><tr><td>茄子</td><td>蔬菜</td><td class="n">3</td><td>30 分</td><td class="n">2</td><td class="n">10</td><td><span class="tags"><i>蔬菜</i><i>果菜</i><i>茄子</i></span></td></tr><tr><td>土豆</td><td>蔬菜</td><td class="n">3</td><td>30 分</td><td class="n">2</td><td class="n">10</td><td><span class="tags"><i>蔬菜</i><i>根茎</i><i>主食</i><i>土豆</i></span></td></tr><tr><td>黄瓜</td><td>蔬菜</td><td class="n">5</td><td>45 分</td><td class="n">2</td><td class="n">13</td><td><span class="tags"><i>蔬菜</i><i>果菜</i><i>多汁</i><i>黄瓜</i></span></td></tr><tr><td>大豆</td><td>蔬菜</td><td class="n">5</td><td>45 分</td><td class="n">2</td><td class="n">13</td><td><span class="tags"><i>蔬菜</i><i>豆类</i><i>蛋白</i><i>大豆</i></span></td></tr><tr><td>玉米</td><td>蔬菜</td><td class="n">5</td><td>75 分</td><td class="n">3</td><td class="n">10</td><td><span class="tags"><i>蔬菜</i><i>主食</i><i>甜味</i><i>玉米</i></span></td></tr><tr><td>辣椒</td><td>蔬菜</td><td class="n">5</td><td>75 分</td><td class="n">4</td><td class="n">8</td><td><span class="tags"><i>蔬菜</i><i>辣味</i><i>辣椒</i></span></td></tr><tr><td>树莓</td><td>水果</td><td class="n">5</td><td>45 分</td><td class="n">2</td><td class="n">15</td><td><span class="tags"><i>水果</i><i>浆果</i><i>酸味</i><i>树莓</i></span></td></tr><tr><td>菠萝</td><td>水果</td><td class="n">5</td><td>45 分</td><td class="n">2</td><td class="n">15</td><td><span class="tags"><i>水果</i><i>热带</i><i>酸味</i><i>菠萝</i></span></td></tr><tr><td>西瓜</td><td>水果</td><td class="n">10</td><td>60 分</td><td class="n">2</td><td class="n">20</td><td><span class="tags"><i>水果</i><i>多汁</i><i>甜味</i><i>西瓜</i></span></td></tr><tr><td>葡萄</td><td>水果</td><td class="n">10</td><td>60 分</td><td class="n">2</td><td class="n">20</td><td><span class="tags"><i>水果</i><i>浆果</i><i>甜味</i><i>葡萄</i></span></td></tr><tr><td>苹果</td><td>水果</td><td class="n">300</td><td>120 分</td><td class="n">2</td><td class="n">20</td><td><span class="tags"><i>水果</i><i>甜味</i><i>苹果</i></span></td></tr><tr><td>橘子</td><td>水果</td><td class="n">500</td><td>120 分</td><td class="n">2</td><td class="n">20</td><td><span class="tags"><i>水果</i><i>柑橘</i><i>酸味</i><i>橘子</i></span></td></tr><tr><td>桃子</td><td>水果</td><td class="n">500</td><td>150 分</td><td class="n">2</td><td class="n">23</td><td><span class="tags"><i>水果</i><i>核果</i><i>甜味</i><i>桃子</i></span></td></tr><tr><td>火龙果</td><td>水果</td><td class="n">800</td><td>180 分</td><td class="n">1</td><td class="n">35</td><td><span class="tags"><i>水果</i><i>热带</i><i>甜味</i><i>火龙果</i></span></td></tr></tbody></table></div>
+  <h3>2.2 商店辅料（9）</h3>
+  <div class="tw"><table class=""><thead><tr><th>名称</th><th>购买价（基准）</th><th>标签</th></tr></thead><tbody><tr><td>精盐</td><td class="n">5</td><td><span class="tags"><i>调味</i><i>咸味</i></span></td></tr><tr><td>白糖</td><td class="n">5</td><td><span class="tags"><i>调味</i><i>甜味</i><i>糖</i></span></td></tr><tr><td>酱油</td><td class="n">7</td><td><span class="tags"><i>调味</i><i>咸味</i><i>发酵</i></span></td></tr><tr><td>醋</td><td class="n">7</td><td><span class="tags"><i>调味</i><i>酸味</i><i>醋</i></span></td></tr><tr><td>橄榄油</td><td class="n">10</td><td><span class="tags"><i>调味</i><i>油脂</i></span></td></tr><tr><td>鸡蛋</td><td class="n">10</td><td><span class="tags"><i>蛋奶</i><i>蛋白</i></span></td></tr><tr><td>面粉</td><td class="n">10</td><td><span class="tags"><i>主食</i><i>粉类</i><i>面粉</i></span></td></tr><tr><td>黄油</td><td class="n">30</td><td><span class="tags"><i>蛋奶</i><i>油脂</i><i>甜味</i><i>黄油</i></span></td></tr><tr><td>牛奶</td><td class="n">30</td><td><span class="tags"><i>蛋奶</i><i>饮品</i><i>牛奶</i></span></td></tr></tbody></table></div>
+  <h3>2.3 烹饪设备</h3>
+  <div class="tw"><table class=""><thead><tr><th>设备</th><th>价格</th><th>设备溢价</th><th>适用</th></tr></thead><tbody><tr><td>铁锅和锅铲</td><td class="n">5</td><td class="n">×1.00</td><td>家常菜、汤、炒菜</td></tr><tr><td>烧烤架</td><td class="n">300</td><td class="n">×1.30</td><td>烤蔬菜、烤水果、烤串</td></tr><tr><td>榨汁机</td><td class="n">50</td><td class="n">×1.10</td><td>果汁、奶昔、豆乳</td></tr><tr><td>烘焙炉</td><td class="n">500</td><td class="n">×1.40</td><td>派、挞、蛋糕、曲奇、面包</td></tr></tbody></table></div>
+  <div class="note">现有田园商店已经预留“出售 → 菜品 / 饮料”分页，图鉴也已预留“菜品 / 饮料”页；本方案直接复用这两个入口，不新增顶层系统。</div>
+</section>
+
+<section id="s3">
+  <h2><i>03</i>标签体系</h2>
+  <p>标签分为“大类、细类、风味、烹饪属性、具体食材”五层。配方只引用标签，不写死食材名，因此同类食材可以互相替换。</p>
+  <div class="grid2">
+    <div>
+      <h3>大类与细类</h3>
+      <ul>
+        <li><b>蔬菜</b>：叶菜、果菜、根茎、豆类、主食（玉米/土豆）。</li>
+        <li><b>水果</b>：浆果、柑橘、核果、热带、多汁。</li>
+        <li><b>主食</b>：土豆、玉米、面粉。</li>
+        <li><b>蛋奶</b>：鸡蛋、黄油、牛奶。</li>
+        <li><b>调味</b>：盐、糖、酱油、醋、油。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>关键区分</h3>
+      <ul>
+        <li><b>糖</b>只挂在白糖上；“甜味”是水果自带的属性。这样“2 个苹果”不会自动变成甜味果汁，必须真的加糖。</li>
+        <li><b>牛奶 / 黄油 / 面粉 / 醋</b>保留具体标签，用于奶昔、烘焙、醋溜等配方。</li>
+        <li>具体食材标签（番茄、土豆、苹果等）用于招牌菜；没有具体标签的食材只能走通用配方。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">标签是“或”关系：一个食材可以同时是“蔬菜 + 果菜 + 酸味 + 番茄”。配方要求“番茄≥2”时，只有带“番茄”标签的食材计数；要求“蔬菜≥2”时，番茄也计数。</div>
+</section>
+
+<section id="s4">
+  <h2><i>04</i>烹饪规则</h2>
+  <h3>4.1 流程</h3>
+  <div class="flow"><span>选择设备</span><span>放入 1–5 个食材</span><span>确认烹饪</span><span>消耗食材</span><span>命中配方 → 菜品/饮料</span><span>未命中 → 奇怪的料理</span><span>进入背包 / 商店出售</span></div>
+  <h3>4.2 匹配算法</h3>
+  <ol>
+    <li>只取出当前设备对应的配方。</li>
+    <li>食材数量必须在 1–5 之间；重复食材按数量计。</li>
+    <li>同一种食材最多 3 份；出现第 4 份时该配方不成立（界面层也会把第 4 个置灰，正常操作碰不到这一条）。</li>
+    <li>每个食材至少要有一个标签落在该配方的“允许标签”里；一个都落不进去，该配方不成立。</li>
+    <li>“满席”配方额外要求投入数量<b>恰好</b>为 5，4 个或更少直接不成立。</li>
+    <li>配方里的每个“要求标签”都要达到最低数量（如“蔬菜≥2、调味≥1”）。</li>
+    <li>在全部成立的配方中，取<b>优先级最高</b>的一个；同优先级取表序号小者。</li>
+    <li>没有任何配方成立 → 产出「奇怪的料理」，售价 1 铜。</li>
+  </ol>
+  <div class="note">规则允许“追加食材”：例如番茄×2+鸡蛋 是番茄炒蛋，再加一份盐仍然成立，但售价只多出盐的 5 铜，作物倍率不变；加入水果（不在允许标签内）就会变成奇怪的料理。这样既保留塞尔达式的自由度，又不会无限扩张配方表。</div>
+  <h3>4.3 优先级示例</h3>
+  <ul>
+    <li>生菜+黄瓜+盐同时满足“清炒时蔬”和“田园沙拉”，沙拉更具体（叶菜+果菜），优先级更高 → 田园沙拉。</li>
+    <li>土豆×2+牛奶+黄油同时满足“蔬菜浓汤”和“土豆浓汤”，土豆浓汤更具体 → 土豆浓汤。</li>
+    <li>苹果+橘子 只满足“鲜榨果汁”；加白糖后“甜味果汁”成立且优先级更高 → 甜味果汁。</li>
+    <li>苹果+橘子+牛奶+白糖 同时满足“甜味果汁”和“果味奶昔”，奶昔更具体 → 果味奶昔。</li>
+    <li>苹果+树莓+葡萄+牛奶+白糖 同时满足“果味奶昔”和“缤纷奶昔”，后者是满席特色配方（优先级 45 &gt; 30）→ 缤纷奶昔。</li>
+    <li>土豆+玉米+辣椒+大豆+橄榄油：同时满足“清炒时蔬”和“地牢麻辣烫”（优先级 50 &gt; 10）→ 地牢麻辣烫。</li>
+    <li>土豆×4：同名超过 3 份，不满足任何配方 → 奇怪的料理（1 铜）。</li>
+  </ul>
+  <h3>4.4 发现与出售</h3>
+  <ul>
+    <li>首次成功烹饪解锁图鉴条目；未解锁显示“？？？”，只提示所需设备。</li>
+    <li>菜品/饮料进入田园背包，记录“名称 + 本次计算出的售价 + 数量”。同名不同价的批次分开堆叠。</li>
+    <li>在田园商店“出售 → 菜品 / 饮料”按记录价格卖出；奇怪的料理固定 1 铜。</li>
+  </ul>
+  <h3>4.5 连续烹饪（可选）</h3>
+  <p>为了减少重复点击，结果面板可以放一个“再来一次”：复用上一组食材与设备，再结算 1 份。它只是把多次单份操作合并成一次点击，价格仍按每次的食材组合单独计算，批量不额外加成；食材不足或同名超过 3 份时立即停止，并提示缺哪一样。</p>
+</section>
+
+<section id="s5">
+  <h2><i>05</i>定价公式</h2>
+  <p><b>售价 = ceil（Σ 作物基准价 × 作物数量系数 × 1.2 × 设备溢价 + Σ 辅料购买价）</b>。</p>
+  <ul>
+    <li><b>作物数量系数</b>按“投入的作物个数”取 1 / 1.15 / 1.3 / 1.45 / 1.6；辅料放几个都不进档位。</li>
+    <li><b>1.2</b> 是烹饪加工的基础增值，只作用于作物。</li>
+    <li><b>设备溢价</b>：铁锅 1.00、榨汁机 1.10、烧烤架 1.30、烘焙炉 1.40，同样只作用于作物。</li>
+    <li>辅料按购买价 1:1 计入，增值为 0，因此“买辅料→做菜→卖菜”不会多出铜币。</li>
+  </ul>
+  <div class="tw"><table class=""><thead><tr><th>作物个数</th><th>数量系数</th></tr></thead><tbody><tr><td class="n">1</td><td class="n">1.00</td></tr><tr><td class="n">2</td><td class="n">1.15</td></tr><tr><td class="n">3</td><td class="n">1.30</td></tr><tr><td class="n">4</td><td class="n">1.45</td></tr><tr><td class="n">5</td><td class="n">1.60</td></tr></tbody></table></div>
+  <h3>5.1 设备溢价与作物综合倍率</h3>
+  <div class="tw"><table class=""><thead><tr><th>设备</th><th>设备溢价</th><th>1 个作物</th><th>2 个作物</th><th>3 个作物</th><th>4 个作物</th><th>5 个作物</th></tr></thead><tbody><tr><td>铁锅和锅铲</td><td class="n">1.00</td><td class="n">1.20</td><td class="n">1.38</td><td class="n">1.56</td><td class="n">1.74</td><td class="n">1.92</td></tr><tr><td>榨汁机</td><td class="n">1.10</td><td class="n">1.32</td><td class="n">1.52</td><td class="n">1.72</td><td class="n">1.91</td><td class="n">2.11</td></tr><tr><td>烧烤架</td><td class="n">1.30</td><td class="n">1.56</td><td class="n">1.79</td><td class="n">2.03</td><td class="n">2.26</td><td class="n">2.50</td></tr><tr><td>烘焙炉</td><td class="n">1.40</td><td class="n">1.68</td><td class="n">1.93</td><td class="n">2.18</td><td class="n">2.44</td><td class="n">2.69</td></tr></tbody></table></div>
+  <div class="note">表中倍率 = 1.2 × 数量系数 × 设备溢价，只乘在作物基准价上。溢价按四舍五入保留两位小数，实际计算用原值。设备越贵，作物部分的倍率越高，这是烧烤架、榨汁机、烘焙炉的回本来源。</div>
+  <h3>5.2 计算示例</h3>
+  <div class="tw"><table class=""><thead><tr><th>示例</th><th>作物数</th><th>作物基准价</th><th>辅料成本</th><th>设备</th><th>设备溢价</th><th>售价</th></tr></thead><tbody><tr><td>土豆×1 → 烤土豆</td><td class="n">1</td><td class="n">10</td><td class="n">0</td><td>烧烤架</td><td class="n">×1.30</td><td class="n">16</td></tr><tr><td>苹果+橘子 → 鲜榨果汁</td><td class="n">2</td><td class="n">40</td><td class="n">0</td><td>榨汁机</td><td class="n">×1.10</td><td class="n">61</td></tr><tr><td>番茄×2+鸡蛋 → 番茄炒蛋</td><td class="n">2</td><td class="n">20</td><td class="n">10</td><td>铁锅和锅铲</td><td class="n">×1.00</td><td class="n">38</td></tr><tr><td>土豆×2+牛奶+黄油 → 土豆浓汤</td><td class="n">2</td><td class="n">20</td><td class="n">60</td><td>铁锅和锅铲</td><td class="n">×1.00</td><td class="n">88</td></tr><tr><td>苹果×2+面粉+黄油+白糖 → 苹果派</td><td class="n">2</td><td class="n">40</td><td class="n">45</td><td>烘焙炉</td><td class="n">×1.40</td><td class="n">123</td></tr><tr><td>火龙果+苹果+桃子+面粉+鸡蛋 → 至尊水果蛋糕</td><td class="n">3</td><td class="n">78</td><td class="n">20</td><td>烘焙炉</td><td class="n">×1.40</td><td class="n">191</td></tr></tbody></table></div>
+  <div class="note">参考价不是固定价：同样是“鲜榨果汁”，2 个苹果卖 61 铜，2 个火龙果卖 107 铜；配方表里会同时给出“参考组合价”和“可能区间”。</div>
+  <h3>5.3 奇怪的料理</h3>
+  <p>不参与公式，固定 <b>1 铜</b>；无论投入多少食材，都按 1 铜结算，食材全部消耗。它既是“乱配”的兜底，也是防止把高价值食材无脑丢进锅里的惩罚。</p>
+</section>
+
+<section id="s6">
+  <h2><i>06</i>配方表</h2>
+  <p>“参考组合”用于展示价格；“可能区间”是该配方在所有合法食材组合下的实际售价范围（脚本枚举）。优先级只在同一设备内比较。</p>
+  <h3>6.1 铁锅和锅铲（9）</h3>
+  <div class="tw"><table class=""><thead><tr><th>ID</th><th>名称</th><th>类型</th><th>满席</th><th>要求（标签≥数量）</th><th>允许标签</th><th>参考组合</th><th>参考价</th><th>可能区间</th><th>优先级</th></tr></thead><tbody><tr><td class="n">1</td><td>清炒时蔬</td><td>菜品</td><td>—</td><td>蔬菜≥2、调味≥1</td><td>蔬菜、调味</td><td>土豆 + 玉米 + 精盐</td><td class="n">33</td><td class="n">28–101</td><td class="n">10</td></tr><tr><td class="n">2</td><td>田园沙拉</td><td>菜品</td><td>—</td><td>叶菜≥1、果菜≥1、调味≥1</td><td>蔬菜、调味</td><td>生菜 + 黄瓜 + 精盐</td><td class="n">37</td><td class="n">33–96</td><td class="n">30</td></tr><tr><td class="n">3</td><td>番茄炒蛋</td><td>菜品</td><td>—</td><td>番茄≥2、蛋奶≥1</td><td>番茄、蛋奶、调味</td><td>番茄×2 + 鸡蛋</td><td class="n">38</td><td class="n">38–118</td><td class="n">40</td></tr><tr><td class="n">4</td><td>地三鲜</td><td>菜品</td><td>—</td><td>土豆≥1、茄子≥1、辣味≥1</td><td>土豆、茄子、辣椒、调味</td><td>土豆 + 茄子 + 辣椒</td><td class="n">44</td><td class="n">44–93</td><td class="n">40</td></tr><tr><td class="n">5</td><td>蔬菜浓汤</td><td>菜品</td><td>—</td><td>蔬菜≥2、牛奶≥1、油脂≥1</td><td>蔬菜、蛋奶、油脂、调味</td><td>番茄 + 土豆 + 牛奶 + 黄油</td><td class="n">88</td><td class="n">63–126</td><td class="n">20</td></tr><tr><td class="n">6</td><td>土豆浓汤</td><td>菜品</td><td>—</td><td>土豆≥2、牛奶≥1、油脂≥1</td><td>土豆、蛋奶、油脂、调味</td><td>土豆×2 + 牛奶 + 黄油</td><td class="n">88</td><td class="n">68–118</td><td class="n">35</td></tr><tr><td class="n">7</td><td>醋溜土豆丝</td><td>菜品</td><td>—</td><td>土豆≥2、醋≥1、辣味≥1</td><td>土豆、调味、辣味</td><td>土豆×2 + 醋 + 辣椒</td><td class="n">51</td><td class="n">51–74</td><td class="n">35</td></tr><tr><td class="n">8</td><td>豆香煎饼</td><td>菜品</td><td>—</td><td>大豆≥2、面粉≥1、蛋奶≥1</td><td>大豆、主食、蛋奶、调味</td><td>大豆×2 + 面粉 + 鸡蛋</td><td class="n">56</td><td class="n">56–106</td><td class="n">35</td></tr><tr><td class="n">34</td><td>地牢麻辣烫</td><td>菜品</td><td>5 个</td><td>辣味≥1、蔬菜≥3、主食≥1、油脂≥1</td><td>蔬菜、辣味、主食、油脂、调味</td><td>辣椒 + 土豆 + 玉米 + 大豆 + 橄榄油</td><td class="n">82</td><td class="n">56–109</td><td class="n">50</td></tr></tbody></table></div>
+  <h3>6.2 烧烤架（7）</h3>
+  <div class="tw"><table class=""><thead><tr><th>ID</th><th>名称</th><th>类型</th><th>满席</th><th>要求（标签≥数量）</th><th>允许标签</th><th>参考组合</th><th>参考价</th><th>可能区间</th><th>优先级</th></tr></thead><tbody><tr><td class="n">9</td><td>烤土豆</td><td>菜品</td><td>—</td><td>土豆≥1</td><td>土豆、调味、油脂</td><td>土豆</td><td class="n">16</td><td class="n">16–126</td><td class="n">20</td></tr><tr><td class="n">10</td><td>烤茄子</td><td>菜品</td><td>—</td><td>茄子≥1、调味≥1</td><td>茄子、调味、油脂</td><td>茄子 + 精盐</td><td class="n">21</td><td class="n">21–116</td><td class="n">25</td></tr><tr><td class="n">11</td><td>烤蔬菜串</td><td>菜品</td><td>—</td><td>蔬菜≥2、油脂≥1</td><td>蔬菜、调味、油脂</td><td>茄子 + 黄瓜 + 橄榄油</td><td class="n">52</td><td class="n">39–148</td><td class="n">15</td></tr><tr><td class="n">12</td><td>蜜汁烤玉米</td><td>菜品</td><td>—</td><td>玉米≥1、糖≥1、油脂≥1</td><td>玉米、调味、油脂</td><td>玉米 + 白糖 + 黄油</td><td class="n">51</td><td class="n">31–111</td><td class="n">35</td></tr><tr><td class="n">13</td><td>香烤菠萝</td><td>菜品</td><td>—</td><td>菠萝≥1、糖≥1、油脂≥1</td><td>菠萝、调味、油脂</td><td>菠萝 + 白糖 + 黄油</td><td class="n">59</td><td class="n">39–127</td><td class="n">35</td></tr><tr><td class="n">14</td><td>烤水果串</td><td>菜品</td><td>—</td><td>水果≥2、糖≥1</td><td>水果、调味、油脂</td><td>苹果 + 树莓 + 白糖</td><td class="n">68</td><td class="n">59–295</td><td class="n">15</td></tr><tr><td class="n">36</td><td>烧烤盛宴</td><td>菜品</td><td>5 个</td><td>蔬菜≥2、水果≥1、油脂≥1、糖≥1</td><td>蔬菜、水果、油脂、调味、糖</td><td>玉米 + 茄子 + 菠萝 + 黄油 + 白糖</td><td class="n">106</td><td class="n">78–159</td><td class="n">45</td></tr></tbody></table></div>
+  <h3>6.3 榨汁机（13）</h3>
+  <div class="tw"><table class=""><thead><tr><th>ID</th><th>名称</th><th>类型</th><th>满席</th><th>要求（标签≥数量）</th><th>允许标签</th><th>参考组合</th><th>参考价</th><th>可能区间</th><th>优先级</th></tr></thead><tbody><tr><td class="n">15</td><td>鲜榨果汁</td><td>饮料</td><td>—</td><td>水果≥2</td><td>水果</td><td>苹果 + 橘子</td><td class="n">61</td><td class="n">46–107</td><td class="n">10</td></tr><tr><td class="n">16</td><td>混合果汁</td><td>饮料</td><td>—</td><td>水果≥3</td><td>水果</td><td>苹果 + 橘子 + 葡萄</td><td class="n">103</td><td class="n">78–181</td><td class="n">12</td></tr><tr><td class="n">17</td><td>缤纷果汁</td><td>饮料</td><td>—</td><td>水果≥4</td><td>水果</td><td>苹果 + 橘子 + 葡萄 + 西瓜</td><td class="n">154</td><td class="n">115–245</td><td class="n">14</td></tr><tr><td class="n">18</td><td>水果盛宴</td><td>饮料</td><td>—</td><td>水果≥5</td><td>水果</td><td>苹果 + 橘子 + 葡萄 + 西瓜 + 桃子</td><td class="n">218</td><td class="n">159–319</td><td class="n">16</td></tr><tr><td class="n">19</td><td>甜味果汁</td><td>饮料</td><td>—</td><td>水果≥2、糖≥1</td><td>水果、调味</td><td>苹果 + 橘子 + 白糖</td><td class="n">66</td><td class="n">51–250</td><td class="n">20</td></tr><tr><td class="n">20</td><td>奶昔</td><td>饮料</td><td>—</td><td>水果≥1、牛奶≥1</td><td>水果、蛋奶、糖</td><td>苹果 + 牛奶</td><td class="n">57</td><td class="n">50–275</td><td class="n">25</td></tr><tr><td class="n">21</td><td>果味奶昔</td><td>饮料</td><td>—</td><td>水果≥2、牛奶≥1、糖≥1</td><td>水果、蛋奶、调味</td><td>苹果 + 橘子 + 牛奶 + 白糖</td><td class="n">96</td><td class="n">81–154</td><td class="n">30</td></tr><tr><td class="n">22</td><td>果蔬汁</td><td>饮料</td><td>—</td><td>水果≥1、蔬菜≥1</td><td>水果、蔬菜</td><td>番茄 + 苹果</td><td class="n">46</td><td class="n">35–298</td><td class="n">20</td></tr><tr><td class="n">23</td><td>豆乳</td><td>饮料</td><td>—</td><td>大豆≥2、糖≥1</td><td>大豆、调味</td><td>大豆×2 + 白糖</td><td class="n">45</td><td class="n">45–82</td><td class="n">25</td></tr><tr><td class="n">24</td><td>番茄汁</td><td>饮料</td><td>—</td><td>番茄≥2</td><td>番茄</td><td>番茄×2</td><td class="n">31</td><td class="n">31–52</td><td class="n">30</td></tr><tr><td class="n">25</td><td>西瓜汁</td><td>饮料</td><td>—</td><td>西瓜≥2</td><td>西瓜</td><td>西瓜×2</td><td class="n">61</td><td class="n">61–103</td><td class="n">30</td></tr><tr><td class="n">26</td><td>火龙果奶昔</td><td>饮料</td><td>—</td><td>火龙果≥1、牛奶≥1、糖≥1</td><td>火龙果、蛋奶、调味</td><td>火龙果 + 牛奶 + 白糖</td><td class="n">82</td><td class="n">82–172</td><td class="n">35</td></tr><tr><td class="n">35</td><td>缤纷奶昔</td><td>饮料</td><td>5 个</td><td>水果≥3、牛奶≥1、糖≥1</td><td>水果、蛋奶、调味、糖</td><td>苹果 + 树莓 + 葡萄 + 牛奶 + 白糖</td><td class="n">130</td><td class="n">113–216</td><td class="n">45</td></tr></tbody></table></div>
+  <h3>6.4 烘焙炉（8）</h3>
+  <div class="tw"><table class=""><thead><tr><th>ID</th><th>名称</th><th>类型</th><th>满席</th><th>要求（标签≥数量）</th><th>允许标签</th><th>参考组合</th><th>参考价</th><th>可能区间</th><th>优先级</th></tr></thead><tbody><tr><td class="n">27</td><td>水果派</td><td>菜品</td><td>—</td><td>水果≥2、面粉≥1、油脂≥1</td><td>水果、主食、蛋奶、调味</td><td>苹果 + 树莓 + 面粉 + 黄油</td><td class="n">108</td><td class="n">78–250</td><td class="n">20</td></tr><tr><td class="n">28</td><td>苹果派</td><td>菜品</td><td>—</td><td>苹果≥2、面粉≥1、黄油≥1、糖≥1</td><td>苹果、主食、蛋奶、调味</td><td>苹果×2 + 面粉 + 黄油 + 白糖</td><td class="n">123</td><td class="n">123</td><td class="n">40</td></tr><tr><td class="n">29</td><td>桃子挞</td><td>菜品</td><td>—</td><td>桃子≥2、面粉≥1、黄油≥1</td><td>桃子、主食、蛋奶、调味</td><td>桃子×2 + 面粉 + 黄油</td><td class="n">129</td><td class="n">129–191</td><td class="n">40</td></tr><tr><td class="n">30</td><td>水果蛋糕</td><td>菜品</td><td>—</td><td>水果≥2、面粉≥1、蛋奶≥1、糖≥1</td><td>水果、主食、蛋奶、调味</td><td>苹果 + 树莓 + 面粉 + 鸡蛋 + 白糖</td><td class="n">93</td><td class="n">83–181</td><td class="n">30</td></tr><tr><td class="n">31</td><td>黄油曲奇</td><td>菜品</td><td>—</td><td>面粉≥2、黄油≥1、糖≥1、蛋奶≥1</td><td>主食、蛋奶、调味</td><td>面粉×2 + 黄油 + 白糖 + 鸡蛋</td><td class="n">65</td><td class="n">55–85</td><td class="n">25</td></tr><tr><td class="n">32</td><td>玉米面包</td><td>菜品</td><td>—</td><td>玉米≥1、面粉≥2、牛奶≥1</td><td>玉米、主食、蛋奶、糖</td><td>玉米 + 面粉×2 + 牛奶</td><td class="n">67</td><td class="n">67–97</td><td class="n">35</td></tr><tr><td class="n">33</td><td>烤苹果</td><td>菜品</td><td>—</td><td>苹果≥1、糖≥1、黄油≥1</td><td>苹果、蛋奶、调味</td><td>苹果 + 白糖 + 黄油</td><td class="n">69</td><td class="n">69–167</td><td class="n">35</td></tr><tr><td class="n">37</td><td>至尊水果蛋糕</td><td>菜品</td><td>5 个</td><td>火龙果≥1、水果≥3、面粉≥1、蛋奶≥1</td><td>水果、主食、蛋奶、调味、糖</td><td>火龙果 + 苹果 + 桃子 + 面粉 + 鸡蛋</td><td class="n">191</td><td class="n">162–270</td><td class="n">50</td></tr></tbody></table></div>
+  <h3>6.5 满席特色配方（4）</h3>
+  <p>四个设备各配一个“满席”招牌：必须<b>恰好投入 5 个食材</b>（少一个都不成立），并且要先在商店买下对应的配方解锁道具。道具本身已经在现版本商店里存在，价格沿用原值，不新增道具。</p>
+  <div class="tw"><table class=""><thead><tr><th>名称</th><th>类型</th><th>设备</th><th>解锁道具</th><th>要求（标签≥数量）</th><th>参考组合</th><th>参考成本</th><th>参考售价</th><th>参考毛利</th></tr></thead><tbody><tr><td>地牢麻辣烫</td><td>菜品</td><td>铁锅和锅铲</td><td>地牢麻辣烫配方（300 铜）</td><td>辣味≥1、蔬菜≥3、主食≥1、油脂≥1</td><td>辣椒 + 土豆 + 玉米 + 大豆 + 橄榄油</td><td class="n">51</td><td class="n">82</td><td class="n">31</td></tr><tr><td>缤纷奶昔</td><td>饮料</td><td>榨汁机</td><td>缤纷奶昔配方（300 铜）</td><td>水果≥3、牛奶≥1、糖≥1</td><td>苹果 + 树莓 + 葡萄 + 牛奶 + 白糖</td><td class="n">90</td><td class="n">130</td><td class="n">40</td></tr><tr><td>烧烤盛宴</td><td>菜品</td><td>烧烤架</td><td>烧烤盛宴配方（500 铜）</td><td>蔬菜≥2、水果≥1、油脂≥1、糖≥1</td><td>玉米 + 茄子 + 菠萝 + 黄油 + 白糖</td><td class="n">70</td><td class="n">106</td><td class="n">36</td></tr><tr><td>至尊水果蛋糕</td><td>菜品</td><td>烘焙炉</td><td>至尊水果蛋糕配方（500 铜）</td><td>火龙果≥1、水果≥3、面粉≥1、蛋奶≥1</td><td>火龙果 + 苹果 + 桃子 + 面粉 + 鸡蛋</td><td class="n">98</td><td class="n">191</td><td class="n">93</td></tr></tbody></table></div>
+  <div class="note">“参考成本”= 参考组合里作物的商店回收价 + 辅料购买价，即把这些食材直接卖掉能拿到的铜币；参考毛利 = 参考售价 − 参考成本。满席配方必须占满 5 个槽位，售价与毛利都高于同设备的常规配方，是设备回本的主要途径。</div>
+  <div class="note warn">标签匹配允许追加辅料，因此区间可能很宽（如烤土豆 16–126 铜）。如果希望收敛，可以给配方增加“最多追加 1 个辅料”的限制；本策划先保留自由度。</div>
+</section>
+
+<section id="s7">
+  <h2><i>07</i>收益与平衡检查</h2>
+  <h3>7.1 加工增值</h3>
+  <p>增值只作用在作物部分，档位按“作物个数”取，再乘设备溢价：铁锅约 +20%–+92%，榨汁机约 +32%–+111%，烧烤架约 +56%–+150%，烘焙炉约 +68%–+169%（1 个作物取下限，5 个作物取上限）。辅料始终按购买价 1:1 计入，不产生任何增值。</p>
+  <p>这带来两个直接结果：一是设备越贵，作物溢价越高，贵设备靠高倍率回本；二是辅料放几个都不影响档位，单纯堆辅料只会抬高成本与售价，不会抬高毛利。</p>
+  <h3>7.2 设备回本（按参考组合估算）</h3>
+  <div class="tw"><table class=""><thead><tr><th>设备</th><th>价格</th><th>参考菜品</th><th>单份原料</th><th>单份售价</th><th>单份毛利</th><th>约回本份数</th></tr></thead><tbody><tr><td>铁锅和锅铲</td><td class="n">5</td><td>清炒时蔬</td><td class="n">25</td><td class="n">33</td><td class="n">8</td><td>1 份</td></tr><tr><td>榨汁机</td><td class="n">50</td><td>鲜榨果汁（苹果+橘子）</td><td class="n">40</td><td class="n">61</td><td class="n">21</td><td>3 份</td></tr><tr><td>烧烤架</td><td class="n">300</td><td>烤蔬菜串</td><td class="n">33</td><td class="n">52</td><td class="n">19</td><td>16 份</td></tr><tr><td>烘焙炉</td><td class="n">500</td><td>苹果派</td><td class="n">85</td><td class="n">123</td><td class="n">38</td><td>14 份</td></tr></tbody></table></div>
+  <h3>7.3 满席配方对回本的影响</h3>
+  <div class="tw"><table class=""><thead><tr><th>设备</th><th>满席菜品</th><th>单份原料</th><th>单份售价</th><th>单份毛利</th><th>约回本份数</th></tr></thead><tbody><tr><td>铁锅和锅铲</td><td>地牢麻辣烫</td><td class="n">51</td><td class="n">82</td><td class="n">31</td><td>1 份</td></tr><tr><td>榨汁机</td><td>缤纷奶昔</td><td class="n">90</td><td class="n">130</td><td class="n">40</td><td>2 份</td></tr><tr><td>烧烤架</td><td>烧烤盛宴</td><td class="n">70</td><td class="n">106</td><td class="n">36</td><td>9 份</td></tr><tr><td>烘焙炉</td><td>至尊水果蛋糕</td><td class="n">98</td><td class="n">191</td><td class="n">93</td><td>6 份</td></tr></tbody></table></div>
+  <div class="note">回本只按参考组合与原料机会成本估算，不含种植时间、配方道具成本与操作时间。加上设备溢价后，基础配方的回本从烤制 24 份降到 16 份、烘焙维持 14 份；满席配方再把烤制压到 9 份、烘焙压到 6 份。配方道具本身要 300/300/500/500 铜，实际节奏是“先买设备做基础菜 → 攒钱买配方 → 满席菜加速回本”。全部解锁合计 2455 铜（4 台设备 855 + 4 张配方 1600）；开局只买锅（5 铜）与榨汁机（50 铜）共 55 铜就能跑通整条烹饪链路。</div>
+  <h3>7.4 不会形成无限循环</h3>
+  <p>作物不能用铜币直接购买，只能种植；辅料虽然能用铜币买，但在菜价里只按买价计入，且不占数量档位。以烤土豆为例：单放土豆卖 16 铜（成本 10，毛利 6），土豆+精盐×3 卖 31 铜（成本 25，毛利 6），毛利完全相同，堆盐只会压占资金。因此不存在“买辅料→做菜→卖菜”的闭环套利，全部利润都锚定在玩家自己种出的作物上，并受生长时间与土地数量限制。</p>
+</section>
+
+<section id="s8">
+  <h2><i>08</i>界面与流程建议</h2>
+  <ul>
+    <li>入口：田园界面新增“厨房/烹饪”按钮；设备未购买时按钮显示“需要设备”。</li>
+    <li>设备页签：铁锅和锅铲 / 烧烤架 / 榨汁机 / 烘焙炉；只显示已拥有设备。</li>
+    <li>食材区：5 个槽位，点击从“作物 + 辅料”中选择；已选数量与库存同步；可重复选择同一种食材。槽位旁实时显示“作物 n 个 / 辅料 m 个，作物倍率 ×x.xx”。</li>
+    <li>同名计数：每种食材角标显示已选 <code>k/3</code>；选到第 4 个时该食材置灰并提示“同名最多 3 份”，从源头阻止无效投入。</li>
+    <li>实时预估：槽位下方显示“本单原料 xx 铜 → 预计售价 xx 铜（毛利 xx）”；未命中时直接显示“奇怪的料理 · 1 铜”。</li>
+    <li>结果区：命中配方时显示菜名、售价、消耗清单；未命中显示“奇怪的料理”，售价 1 铜。满席配方不足 5 个时提示“需要 5 个素材”，并标出还差几个。</li>
+    <li>二次确认：投入食材的基准价合计 ≥ 80 铜时，确认按钮追加一次确认，写明“原料价值 xx 铜，未命中只会得到 1 铜”，防止手滑烧掉火龙果、桃子。</li>
+    <li>连续烹饪：结果面板提供“再来一次”，按上一组合同样结算；每次仍只产出 1 份，食材不足时自动停止，不改变价格与匹配规则。</li>
+    <li>解锁：满席菜在未购买对应配方道具前显示“需解锁（商店 · 配方名）”，买了设备但没买配方时不出现在可做列表。</li>
+    <li>图鉴：复用现有“菜品 / 饮料”页；未解锁显示“？？？”并提示所需设备，已解锁显示要求标签、允许标签、参考价与区间；满席菜带“满席 5”角标，“奇怪的料理”只占一条固定条目。</li>
+    <li>出售：复用田园商店“出售 → 菜品 / 饮料”，同名同价堆叠、同名不同价分批显示单价与数量，并提供“全部卖出”。</li>
+  </ul>
+  <div class="note">不做回血、攻击、防御等战斗效果；菜品与饮料只作为可出售的经营产物。若后续要做效果，可在此表基础上增加“效果标签”，不改变匹配与定价主流程。</div>
+</section>
+
+<section id="s9">
+  <h2><i>09</i>数据结构与实现建议</h2>
+  <p>以下是后续实装时的建议结构，本次不写代码。</p>
+  <ul>
+    <li><code>ingredient = &#123; name, tags: [], basePrice &#125;</code>：作物基准价取 <code>c.s</code>，辅料取 <code>GD_MAT</code>。</li>
+    <li><code>recipe = &#123; id, name, type, device, req: &#123; tag: min &#125;, allowed: [], priority, exact?, unlock? &#125;</code>；<code>exact: 5</code> 表示满席配方，<code>unlock</code> 填商店里的配方道具名。</li>
+    <li><code>device = &#123; name, price, premium &#125;</code>：<code>premium</code> 取 1.0 / 1.1 / 1.3 / 1.4。</li>
+    <li><code>dish = &#123; name, price, n &#125;</code>：价格在烹饪时计算并写入，避免后续调价影响已做好的菜。</li>
+    <li><code>g.cooked = []</code>：已解锁配方 ID；图鉴按此显示。</li>
+    <li>匹配函数：设备过滤 → 满席数量检查 → 同名 ≤3 检查 → 允许标签检查 → 要求计数 → 优先级排序 → 命中或奇怪的料理。<code>MAX_SAME = 3</code> 建议做成常量，方便后续调整。</li>
+    <li>价格函数：<code>ceil(作物基准价合计 * coef[cropN] * 1.2 * premium + 辅料购买价合计)</code>，整数铜；<code>coef</code> 取 1 / 1.15 / 1.3 / 1.45 / 1.6，<code>cropN</code> 只数作物。</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><i>10</i>边界与待定</h2>
+  <ul>
+    <li>每次产出 1 份，不做批量份数；投入食材数上限 5。</li>
+    <li>标签匹配允许追加允许标签内的食材，因此价格区间较宽；“最多追加 1 个辅料”仍是可选的收敛规则。</li>
+    <li><b>已解决：辅料垫价。</b>按方案 2，数量系数只数作物：土豆+精盐×3 卖 31 铜（成本 25，毛利 6），单放土豆卖 16 铜（成本 10，毛利 6），毛利完全相同，堆辅料不再有收益。残留误差只有向上取整带来的最多 1 铜。</li>
+    <li><b>已解决：同名作物堆叠。</b>同名上限 3 份后，最极端的单份售价降到“烤水果串 295 铜（火龙果×3+桃子+白糖）”和“水果盛宴 319 铜（火龙果×3+桃子×2）”，比不限同名时的 322 / 370 铜收敛了一档；同时 5 个槽位至少要 2 种食材，混搭成为默认最优解。</li>
+    <li>首批 37 个配方（33 个基础 + 4 个满席）；后续可按设备、季节或节日扩展，不需要改匹配规则。</li>
+    <li>4 个满席菜绑定现版本商店已有的配方道具（地牢麻辣烫配方 300 / 缤纷奶昔配方 300 / 烧烤盛宴配方 500 / 至尊水果蛋糕配方 500），需要“设备 + 配方”双条件，不能绕过设备直接做高阶菜。</li>
+    <li>设备溢价 1.10 / 1.30 / 1.40 与配方道具价格是本方案的数值假设，实装前可整体微调；调整只影响售价与回本，不影响匹配规则。</li>
+    <li>不做战斗效果、不做饱食度、不做食材腐败。</li>
+  </ul>
+</section>
+
+<footer>《符文禁制》烹饪玩法策划案 · v2.0 · 2026-12-11 · 基于 v6.0.0 · 已实装</footer>
+</div>
+</body>
+</html>

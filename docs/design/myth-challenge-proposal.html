@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《符文禁制》神话挑战策划案 · 一期</title>
+<style>
+:root{--bg:#0b0910;--panel:#151020;--line:#3a2f47;--gold:#e0b45c;--gold2:#f3d79a;--text:#e6ddcf;--muted:#a99c8a;--green:#6fce6f;--red:#e06a52}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#2e1a2a 0,transparent 55%),var(--bg);color:var(--text);font:14px/1.75 "Noto Serif SC","Songti SC",Georgia,serif}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 80px}
+header.hero{position:relative;padding:30px 30px 26px;border:1px solid #4a3a58;border-radius:12px;background:radial-gradient(circle at 18% 0,#4a2a3a55,transparent 55%),linear-gradient(150deg,#261a2d,#100c17 70%);box-shadow:0 24px 60px #0009,inset 0 0 0 1px #0006;overflow:hidden}
+header.hero:after{content:"";position:absolute;inset:10px;border:1px solid #6b543722;border-radius:8px;pointer-events:none}
+h1{margin:0 0 8px;font-size:30px;letter-spacing:.08em;color:var(--gold2)}
+.sub{color:var(--muted);font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{padding:3px 10px;border:1px solid #57445f;border-radius:20px;color:#c9b9a2;background:#0d0a14aa;font-size:11px;letter-spacing:.04em}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+nav.toc a{padding:1px 10px;border:1px solid #3b2f45;border-radius:14px;color:#c8b79f;text-decoration:none;font-size:12px;background:#120e1a}
+nav.toc a:hover{border-color:var(--gold);color:var(--gold2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.kpi{padding:16px;border:1px solid #433550;border-radius:10px;background:linear-gradient(160deg,#1d1627,#120d19);box-shadow:inset 0 0 0 1px #0006}
+.kpi b{display:block;font-size:23px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+section{margin:26px 0 0;padding:22px 24px 20px;border:1px solid #362a41;border-radius:10px;background:linear-gradient(170deg,#171120,#100c16 75%);box-shadow:0 10px 30px #0006}
+h2{margin:0 0 6px;font-size:20px;color:#f1d9a2;letter-spacing:.06em}
+h2 i{color:#8d7a5f;font-style:normal;font-size:13px;margin-right:8px}
+h3{margin:18px 0 8px;font-size:15px;color:#e5c98d;letter-spacing:.04em}
+p{margin:6px 0;color:#d8ccb9}
+.dim{color:var(--muted);font-size:12.5px}
+.note{margin-top:10px;padding:9px 12px;border-left:3px solid #6b5437;background:#0d0a12;color:#bfb09a;font-size:12.5px;border-radius:0 4px 4px 0}
+.warn{border-left-color:#b06a3f}
+.bad{border-left-color:#c0503c}
+.tw{width:100%;overflow-x:auto;margin:10px 0 4px;border:1px solid #31273b;border-radius:7px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
+th{position:sticky;top:0;background:#251c30;color:#e8c870;font-weight:700;text-align:left;padding:8px 9px;border-bottom:1px solid #4a3a58;white-space:nowrap}
+td{padding:7px 9px;border-bottom:1px solid #241c2e;color:#ddd1bf;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:#1a1422}
+tbody tr:last-child td{border-bottom:0}
+ul,ol{margin:6px 0 2px 22px;padding:0}
+li{margin:5px 0;color:#d8ccb9}
+.good{color:var(--green)}.danger{color:var(--red)}
+code{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e8c870;background:#0d0a12;border:1px solid #332a3f;border-radius:4px;padding:0 4px}
+pre{margin:8px 0;padding:12px 14px;border:1px solid #332a3f;border-radius:6px;background:#0d0a12;overflow-x:auto}
+pre code{background:none;border:0;padding:0;color:#cbb98f;font-size:12px;line-height:1.7}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.wire{margin:12px 0;border:1px dashed #4a3a58;border-radius:8px;background:#0d0a12;padding:12px}
+.wire-top{display:flex;justify-content:space-between;gap:10px;color:#bfb09a;font-size:12px;padding-bottom:10px;border-bottom:1px dashed #332a3f}
+.wire-mid{display:flex;justify-content:center;align-items:flex-end;gap:min(14%,120px);padding:18px 0 12px}
+.wire-gate{width:110px;text-align:center}
+.wire-gate i{display:block;height:150px;border:2px solid #3f8f7a;border-radius:80px 80px 6px 6px;background:radial-gradient(ellipse at 50% 70%,#1d4a40,#0b1512 70%);box-shadow:inset 0 0 18px #3f8f7a55}
+.wire-gate.myth i{border-color:#e0603f;background:radial-gradient(ellipse at 50% 70%,#5a2a18,#150d09 70%);box-shadow:inset 0 0 18px #e0603f55}
+.wire-gate b{display:block;margin-top:6px;font-size:12px;color:var(--gold2)}
+.wire-gate span{display:block;font-size:11px;color:var(--muted)}
+.wire-foot{margin-top:6px;padding-top:10px;border-top:1px dashed #332a3f;text-align:center;color:var(--dim);font-size:11px}
+.flow span{padding:5px 10px;border:1px solid #4a3a58;border-radius:6px;background:#120e1a;color:#d8ccb9;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.artgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.artgrid figure{margin:0;border:1px solid #3a2f47;border-radius:8px;background:#0d0a12;padding:8px}
+.artgrid img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:4px}
+.artgrid figcaption{margin-top:6px;font-size:11.5px;color:var(--muted);text-align:center}
+@media(max-width:640px){.artgrid{grid-template-columns:1fr}}
+footer{margin-top:30px;color:#7f7060;font-size:12px;text-align:center}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:14px 10px 50px}header.hero{padding:22px 16px}h1{font-size:22px}section{padding:16px 12px}table{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>神话挑战 · 一期策划案</h1>
+  <div class="sub">《符文禁制》· 与神话英雄（或怪物）切磋，按当日表现结算钱币、材料与英雄级装备</div>
+  <div class="meta"><span>v1.0</span><span>2026-12-11</span><span>基于 v6.0.0</span><span>已在 v6.1.0 实装</span><span>一期：奥丁</span><span>入口：禁制地牢 → 传送门选择页</span></div>
+  <nav class="toc">
+    <a href="#s1">概述</a><a href="#s2">规则</a><a href="#s3">奥丁</a><a href="#s4">通用框架</a><a href="#s5">次数与结算</a><a href="#s6">奖励</a><a href="#s7">数值评估</a><a href="#s8">界面</a><a href="#s9">实现建议</a><a href="#s10">边界</a><a href="#s11">美术</a>
+  </nav>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>500</b><span>奥丁当日共享血量</span></div>
+  <div class="kpi"><b>3</b><span>每日挑战次数</span></div>
+  <div class="kpi"><b>4 + 4</b><span>里程碑 + 每日常规档位</span></div>
+  <div class="kpi"><b>1</b><span>首期英雄级装备（奥丁之矛）</span></div>
+</div>
+
+<section id="s1">
+  <h2><i>01</i>设计概述</h2>
+  <p>神话挑战是<b>每日限次的高难 PVE</b>：对手不是普通怪物，而是与玩家使用同一套规则的“神话单位”——会抽卡、存卡、施放符文禁制，也带装备与卡牌偏好。玩家每天有 <b>3 次</b>挑战机会，三次共享同一条 Boss 血量；次数用完或主动结束后进入结算，按当日造成的伤害百分比领取<b>里程碑奖励</b>（永久一次性）与<b>常规奖励</b>（每日刷新，四档可各领一次）。</p>
+  <div class="grid2">
+    <div>
+      <h3>已确定的口径</h3>
+      <ul>
+        <li>血量：同一自然日内三次挑战共享奥丁血量，跨日重置为满血。</li>
+        <li>次数：每天 3 次；击败后剩余次数作废，次日恢复 3 次。</li>
+        <li>装备：新增「英雄」档，位于神话之上，仅神话挑战产出，不可锻造、出售、分解。</li>
+        <li>减伤：神话单位每次受到的禁制伤害固定减去 <code>DEF × 0.5</code>，不改动普通战斗公式。</li>
+        <li>常规奖励：四档每天<b>各可领一次</b>，不是“只领最高档”。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>一期范围</h3>
+      <ul>
+        <li>只做奥丁一个神话单位，单 Boss、无小怪、无房间推进。</li>
+        <li>战斗沿用现有抽卡、存卡、禁制与小隊规则，不新增符文或禁制。</li>
+        <li>新增 1 件英雄武器、1 个负面状态「弱雷」、1 套存档结构与 1 个入口面板。</li>
+        <li>不做排行、不做多人、不做限时活动。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">设计目标：给满级玩家一个“每天打一次、打不过也能拿进度”的长期目标；同时用共享血量保证中等玩家三天里也能摸到 50%–75% 档位，不会空手而归。</div>
+</section>
+
+<section id="s2">
+  <h2><i>02</i>战斗规则</h2>
+  <h3>2.1 流程</h3>
+  <div class="flow"><span>主界面「禁制地牢」</span><span>传送门选择页</span><span>神话传送门</span><span>神话准备页</span><span>选择奥丁</span><span>开始挑战（扣 1 次）</span><span>奥丁先手</span><span>玩家回合：抽卡 → 施放 → 小队技能</span><span>奥丁回合：抽卡 → 存卡/施放 → 怒雷</span><span>一方 HP 归零</span><span>回写血量与次数</span><span>结算领奖</span></div>
+  <h3>2.2 与普通战斗的差异</h3>
+  <ul>
+    <li><b>单目标</b>：场上只有奥丁一个敌方单位，玩家的「波及 2 人」禁制只命中 1 次。</li>
+    <li><b>目标顺序</b>：奥丁的禁制按「主角 → 上阵角色（编队顺序）」依次命中，主角永远排第一，避免出现“绕过主角打队友”的无伤局。</li>
+    <li><b>固定减伤</b>：玩家每次对奥丁造成禁制伤害后，先减 <b>14</b> 点（DEF 28 × 0.5，向下取整），再叠加弱点加成，最低结算 1 点。</li>
+    <li><b>免疫血祭</b>：奥丁免疫「血祭」的即死效果（与「幼龙」同构），否则一天三次可以直接抹除。</li>
+    <li><b>状态继承</b>：三次挑战之间奥丁只继承血量，不继承灼伤/中毒/破甲等状态；每次开战状态清空，怒雷回合计数重置。</li>
+    <li><b>玩家侧</b>：每次挑战玩家与小隊满血开场；主角阵亡即判负（沿用现有规则）。</li>
+  </ul>
+  <h3>2.3 伤害结算顺序</h3>
+  <pre><code>玩家 → 奥丁：
+  基础禁制值 + 调节/奥术加值 + 玩家 STR + 职业专精加值 + 装备词条
+  − 神话固定减伤 14
+  + 弱点加成（含火 +3）
+  → max(1, 结果) × 命中次数
+
+奥丁 → 玩家：
+  基础禁制值 + 奥丁 STR(50) + 元素精通·雷(+2)
+  → 依次命中「主角 → 上阵角色」，主角优先</code></pre>
+  <div class="note">现有普通战斗里怪物 DEF 不参与玩家禁制伤害计算，因此奥丁的 DEF 20 若照搬会完全无效；本方案用「DEF × 0.5 固定减伤」把装备后的 28 点 DEF 变成每次 −14（裸装 20 点则为 −10），且只对神话单位生效，不回归普通战斗。</div>
+</section>
+
+<section id="s3">
+  <h2><i>03</i>奥丁 · 一期完整数据</h2>
+  <h3>3.1 基础属性</h3>
+  <div class="tw"><table><thead><tr><th>属性</th><th>数值</th><th>说明</th></tr></thead><tbody><tr><td>HP</td><td class="n">500</td><td>单场战斗的血量池；同日三次挑战共享</td></tr><tr><td>STR</td><td class="n">25</td><td>基础力量；禁制伤害按「基础值 + STR」结算</td></tr><tr><td>DEF</td><td class="n">20</td><td>基础值；装备后 28，对应固定减伤 10 / 14</td></tr><tr><td>PP</td><td class="n">3</td><td>每回合抽 PP+3 张、保留 PP 张</td></tr></tbody></table></div>
+  <h3>3.2 含装备的有效属性</h3>
+  <div class="tw"><table><thead><tr><th>属性</th><th>构成</th><th>有效值</th></tr></thead><tbody><tr><td>STR</td><td>25 + 25</td><td class="n">50</td></tr><tr><td>DEF</td><td>20 + 8</td><td class="n">28</td></tr><tr><td>PP</td><td>3 + 1</td><td class="n">4</td></tr><tr><td>固定减伤</td><td>DEF × 0.5</td><td class="n">14</td></tr></tbody></table></div>
+  <div class="note">奥丁的 STR 与 DEF 都来自「基础 + 神话·奥丁之矛」，与玩家“基础四维 + 装备加成”的计算方式一致；面板展示时分开显示，避免玩家误以为 25 就是最终 STR。</div>
+  <h3>3.3 被动与弱点</h3>
+  <div class="tw"><table><thead><tr><th>类型</th><th>名称</th><th>效果</th><th>标签</th></tr></thead><tbody><tr><td>被动技</td><td>雷袭</td><td>每回合战斗必定先手，包括第 1 回合的接战。</td><td>先手</td></tr><tr><td>被动技</td><td>元素精通·雷</td><td>使用元素集合包含「雷」的禁制时，对每个命中目标额外 +2 伤害。</td><td>增伤</td></tr><tr><td>负面被动</td><td>弱火</td><td>被元素集合包含「火」的禁制命中时，额外承受 +3 伤害。</td><td>易伤</td></tr></tbody></table></div>
+  <h3>3.4 英雄级装备：神话·奥丁之矛</h3>
+  <div class="tw"><table><thead><tr><th>部位</th><th>名称</th><th>固定属性</th><th>装备技</th><th>来源</th></tr></thead><tbody><tr><td>武器</td><td>神话法杖</td><td>STR+18、DEF+3、HP+5</td><td>无</td><td>锻造 · 神话档</td></tr><tr><td>武器</td><td>神话·奥丁之矛</td><td>STR+25、DEF+8、PP+1</td><td>怒雷</td><td>神话挑战 · 英雄档</td></tr><tr><td>防具</td><td>神话护甲</td><td>DEF+11、HP+15</td><td>无</td><td>锻造 · 神话档</td></tr><tr><td>饰品</td><td>神话挂坠</td><td>STR+3、DEF+3、HP+24、PP+1</td><td>无</td><td>锻造 · 神话档</td></tr></tbody></table></div>
+  <p><b>装备技「怒雷」</b>：每 3 回合发动一次（第 3、6、9…回合，在奥丁回合开始时结算），对全场所有敌人造成 <b>15</b> 点禁制伤害，并附着「弱雷」1 回合。</p>
+  <p><b>「弱雷」</b>：被元素集合包含「雷」的禁制命中时，额外承受 <b>+3</b> 伤害；最多 1 层，持续 1 回合。该状态同时适用于玩家与奥丁。</p>
+  <h3>3.5 卡牌偏好与出牌 AI</h3>
+  <p>偏好沿用现有权重规则：原初符文权重 ×3、超越/调节/奥术权重 ×2。奥丁偏好「雷原初符文」与「元素爆发」，因此起手更容易拿到雷、风、水与元素爆发。</p>
+  <div class="tw"><table><thead><tr><th>优先级</th><th>判定</th><th>行为</th></tr></thead><tbody><tr><td class="n">1</td><td>手牌可组成「豪雷积雨云」（风 + 水 + 雷 + 元素爆发）</td><td>施放；单目标 62 点，波及 2 人</td></tr><tr><td class="n">2</td><td>手牌可组成含雷的演化禁制（如「闪电球」雷 + 水）</td><td>施放；按演化禁制基础值 + STR + 2 结算</td></tr><tr><td class="n">3</td><td>手牌可组成「纯雷禁制」+ 任意调节 / 奥术</td><td>施放；单目标 53 点起</td></tr><tr><td class="n">4</td><td>以上都不成立</td><td>存卡：保留雷、风、水、元素爆发，弃掉其它卡；手牌上限 6</td></tr></tbody></table></div>
+  <div class="note warn">奥丁只有 1 次施放/回合（不像大魔导师可双发）。如果实测偏弱，优先调「每回合施放次数」或「怒雷频率」，而不是直接加血量——血量只影响时长，施放次数才影响压迫感。</div>
+</section>
+
+<section id="s4">
+  <h2><i>04</i>神话单位通用框架</h2>
+  <p>一期只实装奥丁，但数据结构按“可扩充”设计：新增神话单位时只填数据，不改战斗逻辑。</p>
+  <div class="tw"><table><thead><tr><th>字段</th><th>含义</th><th>奥丁取值</th></tr></thead><tbody><tr><td>id / name</td><td>唯一标识与显示名</td><td>odin / 奥丁</td></tr><tr><td>hp / str / def / pp</td><td>基础四维（不含装备）</td><td>500 / 25 / 20 / 3</td></tr><tr><td>passives</td><td>被动与负面被动列表</td><td>雷袭、元素精通·雷、弱火</td></tr><tr><td>weapon</td><td>英雄级装备与装备技</td><td>神话·奥丁之矛 / 怒雷</td></tr><tr><td>prefs</td><td>卡牌偏好（原初 / 超越）</td><td>雷、元素爆发</td></tr><tr><td>ai</td><td>出牌优先级与存卡上限</td><td>豪雷积雨云 → 雷演化 → 纯雷 → 存卡</td></tr><tr><td>milestones</td><td>里程碑奖励（一次性）</td><td>4 档</td></tr><tr><td>daily</td><td>每日常规奖励（四档各一次）</td><td>4 档</td></tr></tbody></table></div>
+  <h3>4.1 神话单位的战斗接入点</h3>
+  <ul>
+    <li><b>抽卡</b>：复用 <code>beginDraft</code> 的权重算法，用神话单位自己的偏好权重抽取 PP+3 张、保留 PP 张。</li>
+    <li><b>存卡</b>：保留关键牌，上限 6 张；超出时弃置最早的非关键牌。</li>
+    <li><b>施放</b>：复用 <code>GD.resolve</code> 校验合法性，按优先级挑第一个可成立的禁制。</li>
+    <li><b>装备技</b>：每回合开始递减冷却，归零时结算并重置，与「诅咒圣剑每三回合」同构。</li>
+    <li><b>被动</b>：固定减伤、元素精通、弱点易伤各做成一个钩子，方便后续单位组合。</li>
+  </ul>
+  <h3>4.2 英雄档装备规则</h3>
+  <ul>
+    <li>稀有度顺序：劣质 → 普通 → 优秀 → 卓越 → 史诗 → 传奇 → 神话 → <b>英雄</b>。</li>
+    <li>固定属性 + 固定装备技，<b>不随机词条</b>，避免同一件装备在不同玩家手里强度漂移。</li>
+    <li>不可锻造、不可出售、不可分解；重复获得时转化为 <b>+1 强化等级</b>（上限 +5，每级只加装备技伤害 10%）。</li>
+    <li>颜色建议：赤金（<code>#e0603f → #f2c96a</code>），与神话的纯红区分。</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2><i>05</i>每日次数与结算</h2>
+  <h3>5.1 状态机</h3>
+  <div class="tw"><table><thead><tr><th>当前状态</th><th>触发</th><th>结果</th></tr></thead><tbody><tr><td>今日次数 3/3，奥丁满血</td><td>开始挑战</td><td>进入战斗，奥丁先手</td></tr><tr><td>战斗中玩家 HP 归零</td><td>判负</td><td>消耗 1 次，奥丁保留剩余血量</td></tr><tr><td>奥丁 HP 归零</td><td>判胜</td><td>剩余次数立即作废，进入结算</td></tr><tr><td>玩家点「结束今日挑战」</td><td>主动结束</td><td>剩余次数作废，进入结算</td></tr><tr><td>3 次全部用完</td><td>自动结束</td><td>进入结算，次日 00:00 重置</td></tr></tbody></table></div>
+  <h3>5.2 次数与血量</h3>
+  <ul>
+    <li>每天 3 次，<b>00:00（服务器时间）</b>重置次数与奥丁血量，常规奖励领取记录同时清空。</li>
+    <li><b>解锁</b>：首次锻造出任意一件神话品质装备（神话法杖 / 神话护甲 / 神话挂坠）后开启神话传送门；未解锁时可以进入传送门选择页查看规则，但不能开战。</li>
+    <li><b>老存档兼容</b>：现版本没有「是否锻造过神话装备」的记录，读取时直接扫描 <code>INV.equip</code>，只要存在 <code>baseName</code> 为神话法杖 / 神话护甲 / 神话挂坠的装备即视为已解锁；没有这类装备的老玩家需要先锻造一件。</li>
+    <li>三次挑战共享 500 HP：第 1 次打掉 180，第 2 次从 320 开始，第 3 次从剩余血量开始。</li>
+    <li>若第 1 次就把奥丁打死，剩余 2 次立即作废，不能拿去打别的档位或累计奖励。</li>
+    <li>主动点「结束今日挑战」视为当天结束：剩余次数作废，按当前已达档位结算。</li>
+  </ul>
+  <h3>5.3 结算面板</h3>
+  <ul>
+    <li>顶部：当日造成伤害 / 500、百分比进度条、25% / 50% / 75% / 击败 四个刻度。</li>
+    <li>中部：常规奖励四档，已达成且未领取的显示「领取」，已领取显示「已领取」，未达成显示灰色与还差多少伤害。</li>
+    <li>下部：里程碑四档（永久），达到即高亮；击败档在首次击败前显示「???」。</li>
+    <li>底部：下次刷新倒计时；「关闭」后回到神话准备页。</li>
+  </ul>
+  <div class="note">常规奖励当天不领会随刷新清零，结算面板需要在关面板前提示一次「今日还有 N 档奖励未领取」。</div>
+</section>
+
+<section id="s6">
+  <h2><i>06</i>奖励</h2>
+  <h3>6.1 里程碑奖励（永久，每档一次）</h3>
+  <div class="tw"><table><thead><tr><th>进度</th><th>奖励</th></tr></thead><tbody><tr><td>首次消耗 25% 血量</td><td>魔法核心 ×5、符文碎片 ×3</td></tr><tr><td>首次消耗 50% 血量</td><td>魔法核心 ×10、符文碎片 ×5、金币 ×5</td></tr><tr><td>首次消耗 75% 血量</td><td>龙心 ×1、符文碎片 ×15、金币 ×10</td></tr><tr><td>首次击败奥丁</td><td>奥丁之矛 ×1、符文碎片 ×15</td></tr></tbody></table></div>
+  <h3>6.2 常规奖励（每日刷新，四档各一次）</h3>
+  <div class="tw"><table><thead><tr><th>进度</th><th>奖励</th></tr></thead><tbody><tr><td>消耗 25% 血量</td><td>金币 ×3</td></tr><tr><td>消耗 50% 血量</td><td>魔法核心 ×5、符文碎片 ×1</td></tr><tr><td>消耗 75% 血量</td><td>魔法核心 ×5、符文碎片 ×3、金币 ×5</td></tr><tr><td>击败奥丁</td><td>符文碎片 ×10、金币 ×5</td></tr></tbody></table></div>
+  <h3>6.3 总量与折算</h3>
+  <div class="tw"><table><thead><tr><th>口径</th><th>内容</th><th>折算铜币</th></tr></thead><tbody><tr><td>常规奖励（四档全领）</td><td>金币 ×13、魔法核心 ×10、符文碎片 ×14</td><td>3550 铜</td></tr><tr><td>常规奖励（打到 75%）</td><td>金币 ×8、魔法核心 ×10、符文碎片 ×4</td><td>2050 铜</td></tr><tr><td>里程碑（一次性合计）</td><td>魔法核心 ×15、符文碎片 ×38、金币 ×15、龙心 ×1、奥丁之矛 ×1</td><td>7575 铜 + 1 件英雄武器</td></tr><tr><td>矿场 Lv1（24 小时挂机）</td><td>约 1200 铜</td><td>1200 铜</td></tr><tr><td>矿场 Lv10（24 小时挂机）</td><td>约 4440 铜</td><td>4440 铜</td></tr></tbody></table></div>
+  <div class="note warn">按现版本商店价（金币 100 铜、魔法核心 85 铜、符文碎片 100 铜、龙心 1000 铜）折算，四档全领的日常收益约 <b>3550 铜</b>，接近矿场 Lv10 挂机 19–20 小时。这是满级玩家每天一次的高难回报，数值可接受；若你觉得偏高，最直接的调法是削减「击败」档的金币与碎片，而不是砍前面的档位。</div>
+</section>
+
+<section id="s7">
+  <h2><i>07</i>难度与数值评估</h2>
+  <p>以下按现版本数值表推算，采用「豪雷积雨云（基础 10、波及 2）+ 职业专精 + 套装」的常规输出方式，不含装备词条、状态与队友技能差异，只用于判断量级。</p>
+  <h3>7.1 玩家画像</h3>
+  <div class="tw"><table><thead><tr><th>画像</th><th>HP</th><th>STR</th><th>DEF</th><th>PP</th><th>专精加值</th></tr></thead><tbody><tr><td>中期（Lv50 · 传奇套）</td><td class="n">119</td><td class="n">35</td><td class="n">28</td><td class="n">4</td><td class="n">+5</td></tr><tr><td>满级（Lv99 · 神话套 · 无队友）</td><td class="n">242</td><td class="n">66</td><td class="n">55</td><td class="n">4</td><td class="n">+15</td></tr><tr><td>满级满队（Lv99 · 神话套 · 5 名传说队友）</td><td class="n">242</td><td class="n">66</td><td class="n">55</td><td class="n">4</td><td class="n">+15</td></tr></tbody></table></div>
+  <h3>7.2 战斗推算</h3>
+  <div class="tw"><table><thead><tr><th>画像</th><th>玩家单次伤害</th><th>队友每回合</th><th>合计/回合</th><th>奥丁每回合输出</th><th>可支撑回合</th><th>单次造成伤害</th><th>占比</th><th>击败需</th></tr></thead><tbody><tr><td>中期 · 2 名队友</td><td class="n">50</td><td class="n">30</td><td class="n">80</td><td class="n">67</td><td class="n">2</td><td class="n">160</td><td class="n">32%</td><td class="n">4 次</td></tr><tr><td>满级 · 无队友</td><td class="n">91</td><td class="n">0</td><td class="n">91</td><td class="n">67</td><td class="n">4</td><td class="n">364</td><td class="n">73%</td><td class="n">2 次</td></tr><tr><td>满级 · 5 名队友</td><td class="n">91</td><td class="n">75</td><td class="n">166</td><td class="n">67</td><td class="n">4</td><td class="n">500</td><td class="n">100%</td><td class="n">1 次</td></tr></tbody></table></div>
+  <ul>
+    <li><b>中期玩家</b>：单次约打掉 32%，三次累计约 96%，能拿满 25% / 50% / 75% 三档，但差一次击败。</li>
+    <li><b>满级无队</b>：单次约 73%，两次击败；第三次作废，符合“少于三次击败”的设定。</li>
+    <li><b>满级满队</b>：一次内击败，三次机会只用一次；这是设计内的上限，不建议为了消耗次数而加血。</li>
+  </ul>
+  <div class="note">主要风险点：奥丁的 STR 50 对满级玩家（DEF 55）的普通攻击为 <b>0</b>，全部压力来自禁制伤害；如果玩家堆高「龙血/庇护」减伤，实际承受会低于表中估算，届时应优先提高奥丁的禁制基础值或施放频率。</div>
+</section>
+
+<section id="s8">
+  <h2><i>08</i>界面与流程</h2>
+  <ul>
+    <li><b>入口</b>：主界面点击「禁制地牢」不再直接进战备，而是先弹出<b>传送门选择页</b>（全屏弹层，地牢像素风背景），页内并排两座像素传送门：左「地牢挑战」、右「神话挑战」。点击地牢门进入现有战备页，点击神话门进入神话准备页。详见第 11 节。</li>
+    <li><b>战斗界面</b>：沿用现有战斗布局；Boss 卡显示 HP、状态、怒雷冷却（剩余回合）；日志对「雷袭」「元素精通·雷 +2」「弱火 +3」「怒雷」「弱雷」单独着色。</li>
+    <li><b>Boss 手牌</b>：折叠显示「手牌 N / 存卡上限 6」，展开可看最近一次施放，帮助玩家理解对手也在打牌。</li>
+    <li><b>结算</b>：见 5.3；领取按钮即时入账，重复点击不重复发奖。</li>
+    <li><b>失败反馈</b>：失败不弹“游戏结束”，改为「本次挑战结束，奥丁剩余 HP X」，并提供「继续挑战（剩 N 次）」。</li>
+  </ul>
+  <h3>8.1 传送门选择页（新增）</h3>
+  <p>主界面点击「禁制地牢」后不再直接进入战备，而是先打开这一页。整页是一张地牢像素风背景加两座可点击的传送门，左「地牢挑战」、右「神话挑战」。它同时承担“分流”和“展示解锁进度”两个作用。</p>
+  <ul>
+    <li>顶部：左侧「返回营地」，右侧「今日挑战 3/3」（神话挑战的次数，未解锁时显示「未解锁」）。</li>
+    <li>两门位置：背景为整面砖墙 + 平整地面，不留门洞、石台与中央光柱；两门直接覆盖在墙上——中心 33% / 67%，门宽约 282 逻辑像素（22%），底边距页面底部 19.5% 再下移 20px（视口高 720 时约 16.7%）。门下方信息卡用缩小版：标题 18px、副标题 13px，内边距 7×20，距门底 1px，双层描边 + 投影。</li>
+    <li>左门标签：地牢挑战 · 不限次数；右门标签：神话挑战 · 今日 N/3，或「需锻造神话装备」。</li>
+    <li>点击左门 → 现有地牢战备页；点击右门 → 神话准备页；未解锁时右门不可点，只弹一行解锁提示。</li>
+    <li>移动端两门改为上下排列（上地牢、下神话），门宽约 44%，避免贴在一起。</li>
+  </ul>
+  <h3>8.2 神话准备页</h3>
+  <ul>
+    <li>左侧：奥丁半身立绘 + 当日血条 + 25% / 50% / 75% 刻度 + 「剩余次数 N/3」。</li>
+    <li>右侧：被动三条、英雄装备与装备技（含怒雷冷却说明）、卡牌偏好标签、里程碑进度、按钮「开始挑战」「结束今日挑战」「奖励」。</li>
+    <li>底部状态条：显示「奥丁剩余 HP X / 500」与「今日已造成 Y 伤害」。</li>
+  </ul>
+</section>
+
+<section id="s9">
+  <h2><i>09</i>数据结构与实现建议</h2>
+  <p>以下是实装时的建议结构，本次不写代码。</p>
+  <pre><code>// 神话单位（静态数据）
+MYTH_UNIT = {
+  id: "odin", name: "奥丁",
+  hp: 500, str: 25, def: 20, pp: 3,
+  passives: ["雷袭", "元素精通·雷", "弱火"],
+  weapon: {
+    name: "神话·奥丁之矛", tier: "英雄", slot: "weapon",
+    stats: { STR: 25, DEF: 8, PP: 1 },
+    skill: { id: "怒雷", every: 3, power: 15, target: "all", status: { id: "弱雷", n: 1 } }
+  },
+  prefs: ["雷", "元素爆发"],
+  ai: { maxHold: 6, castPerTurn: 1 },
+  milestones: [...], daily: [...]
+}
+
+// 存档（按单位分桶，天数用服务器时间）
+INV.myth = {
+  odin: {
+    day: "2026-12-11",   // 服务器日期，跨日重置
+    used: 0,             // 已用次数 0–3
+    hp: 500,             // 当日剩余血量
+    dmg: 0,              // 当日累计造成伤害
+    claimedM: {},       // 里程碑已领
+    claimedD: {},       // 当日常规已领
+    clears: 0            // 累计击败次数
+  }
+}</code></pre>
+  <ul>
+    <li>旧存档读取时补 <code>INV.myth = &#123;&#125;</code>，首次进入按当日初始化。</li>
+    <li>战斗开始时把 <code>state.myth = &#123; unitId, hp &#125;</code> 注入战斗状态；结束时回写。</li>
+    <li>固定减伤做成 <code>mythCut(target)</code>，只在 <code>target.myth</code> 为真时生效，普通怪物返回 0。</li>
+    <li>「弱雷」作为第 10 个状态加入状态表，字段 <code>vuln: "雷", extra: 3</code>，与「弱火」共用同一套易伤结算。</li>
+    <li>装备技冷却存 <code>state.equipSkillCd</code>，玩家回合开始时递减；奥丁的怒雷存 <code>state.myth.skillCd</code>。</li>
+    <li>新增 <code>INV.mythUnlocked</code>（布尔）：锻造出第一件神话品质装备时置 true；读取旧存档时按 <code>INV.equip</code> 里的 <code>baseName</code> 补判。</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><i>10</i>边界与待定</h2>
+  <ul>
+    <li><b>刷新时间</b>：按服务器时间 00:00 重置；若希望避开玩家在线高峰，可改为 05:00。</li>
+    <li><b>战斗中断</b>：一期按「关闭页面 = 放弃本次，扣 1 次并保留伤害」处理；二期再接快照恢复。</li>
+    <li><b>队友</b>：允许携带当前编队；队友阵亡不影响次数，主角阵亡才判负。</li>
+    <li><b>状态上限</b>：灼伤/中毒对奥丁最多 3 层，与现有规则一致；不新增控制类状态。</li>
+    <li><b>重复装备</b>：奥丁之矛重复获得转 +1 强化，上限 +5，只提升装备技伤害。</li>
+    <li><b>多期扩展</b>：后续神话单位是否共享每日 3 次、里程碑是否各自独立，留到二期决定；一期先单单位。</li>
+    <li><b>入口美术</b>：一期需要 1 张背景 + 2 张传送门，均按第 11 节规格新画；锁定态用同一张门叠加锁链层，不单独出图。</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2><i>11</i>美术策划与资源清单</h2>
+  <p>本期美术只服务一个目标：让玩家一眼看懂“这里有两扇门，一扇通往地牢，一扇通往神话”。风格延续营地与工坊的暗色像素风，但两扇门必须用冷暖对比拉开层级。</p>
+  <h3>11.1 视觉基调</h3>
+  <ul>
+    <li><b>背景</b>：整面砖墙，<b>不留门洞</b>；下方是平整地面，没有升高的石台；两侧各一根断柱，墙根两个火盆，没有中央光柱。</li>
+    <li><b>地牢门</b>：冷调（青绿 #3f8f7a / 毒绿 #7fbf6a），石拱有裂纹与青苔，门内是缓慢流动的青绿裂隙光，门楣挂断裂锁链。</li>
+    <li><b>神话门</b>：暖调（赤金 #e0603f / 亮金 #f2c96a），同一形制的石拱但表面刻雷纹与眼形符文，门内是金白雷光漩涡，边缘有细电弧。</li>
+    <li><b>共同约束</b>：像素单位 1 逻辑像素 = 2 物理像素；单图 ≤ 48 色；描边 1 逻辑像素；禁止抗锯齿与柔化渐变，过渡用抖动。</li>
+  </ul>
+  <h3>11.2 页面构图</h3>
+  <div class="wire">
+    <div class="wire-top"><span>← 返回营地</span><span>今日挑战 3/3</span></div>
+    <div class="wire-mid">
+      <div class="wire-gate"><i></i><b>地牢门</b><span>地牢挑战 · 不限次数</span></div>
+      <div class="wire-gate myth"><i></i><b>神话门</b><span>神话挑战 · 3 次 / 日</span></div>
+    </div>
+    <div class="wire-foot">石台 · 地面雾 · 前景火盆（前景层可压暗两侧）</div>
+  </div>
+  <p>背景拆三层：远景砖墙与雾（最暗）、中景两座传送门（主体）、前景火盆与地面石板高光（压暗两侧，把视线收到中间）。两门之间留约 150 逻辑像素的空隙，避免读成一座双开门。</p>
+  <h3>11.3 状态与动效</h3>
+  <div class="tw"><table><thead><tr><th>状态</th><th>表现</th><th>时长 / 循环</th></tr></thead><tbody><tr><td>默认</td><td>门内发光层 3 秒呼吸（透明度 70% → 100%），门框静态</td><td>循环</td></tr><tr><td>悬停</td><td>整体亮度 +8%，门框描边转金，标签变金色，光标变手型</td><td>0.15s</td></tr><tr><td>按下</td><td>整体缩放 0.97，门内光短暂提亮</td><td>0.12s</td></tr><tr><td>锁定</td><td>灰度 100%、亮度 55%，叠加锁链，标签改为解锁条件；悬停只出提示</td><td>静态</td></tr><tr><td>解锁瞬间</td><td>门内雷光闪一次 + 轻微屏幕震动，只播放一次</td><td>0.8s</td></tr></tbody></table></div>
+  <div class="note">动效不用序列帧：门体一张静态图，门内发光单独一张叠加层，用 CSS 的 opacity 与 filter 做呼吸；这样两扇门总共只要 2 张图 + 2 张发光层。</div>
+  <h3>11.4 资源清单</h3>
+  <div class="tw"><table><thead><tr><th>文件名</th><th>尺寸</th><th>格式</th><th>用途</th><th>优先级</th><th>状态</th></tr></thead><tbody><tr><td>bg-dungeon-halls.png</td><td>1920×1080</td><td>PNG-24 / RGB</td><td>传送门选择页背景：整面砖墙 + 石台（不留门洞）</td><td>P0</td><td>已产出</td></tr><tr><td>gate-dungeon.png</td><td>640×960</td><td>PNG-24 / RGBA</td><td>地牢挑战传送门本体（石拱、裂纹、青色裂隙）</td><td>P0</td><td>已产出</td></tr><tr><td>gate-myth.png</td><td>640×960</td><td>PNG-24 / RGBA</td><td>神话挑战传送门本体（金纹石拱、雷光裂口）</td><td>P0</td><td>已产出</td></tr><tr><td>gate-dungeon-glow.png</td><td>640×960</td><td>PNG-24 / RGBA</td><td>地牢门内发光层（叠加，做呼吸）</td><td>P1</td><td>已产出</td></tr><tr><td>gate-myth-glow.png</td><td>640×960</td><td>PNG-24 / RGBA</td><td>神话门内雷光层（叠加，做闪烁）</td><td>P1</td><td>已产出</td></tr><tr><td>gate-lock.png</td><td>220×260</td><td>PNG-24 / RGBA</td><td>神话门锁定态：锁链 + 封印符文</td><td>P1</td><td>已产出</td></tr><tr><td>odin-portrait.png</td><td>720×1080</td><td>PNG-24 / RGB</td><td>神话准备页奥丁半身立绘（雷光背景）</td><td>P1</td><td>已产出</td></tr><tr><td>odin-battle.png</td><td>360×360</td><td>PNG-24 / RGB</td><td>战斗界面敌方卡立绘（与现有 360×360 立绘同规格）</td><td>P1</td><td>已产出</td></tr><tr><td>hero-odin-spear.png</td><td>168×168</td><td>PNG-24 / RGBA</td><td>奥丁之矛图标（英雄档赤金描边，与现有背包图标同规格）</td><td>P1</td><td>已产出</td></tr><tr><td>st-weak-thunder.png</td><td>58×72</td><td>PNG-24 / RGBA</td><td>「弱雷」状态图标（与现有效果图标同规格）</td><td>P2</td><td>已产出</td></tr><tr><td>myth-badge.png</td><td>96×96</td><td>PNG-24 / RGBA</td><td>结算面板里程碑印记（可复用现有材料图标替代）</td><td>P2</td><td>已产出（可选）</td></tr></tbody></table></div>
+  <p class="dim">可复用现有资源：金币 / 魔法核心 / 符文碎片 / 龙心图标沿用 <code>assets/ui/bag/</code>；面板与按钮沿用 <code>modal-frame.png</code> 与现有 CSS；状态图标沿用 <code>assets/ui/battle/status/</code> 规格。</p>
+  <h3>11.5 命名、目录与导出</h3>
+  <ul>
+    <li>目录：新增 <code>assets/myth/</code> 存放背景、传送门、奥丁立绘；装备图标进 <code>assets/ui/bag/</code>；状态图标进 <code>assets/ui/battle/status/</code>。</li>
+    <li>命名：全小写 + 连字符，与现有资源一致（如 <code>gate-myth-glow.png</code>），不出现版本号与空格。</li>
+    <li>导出：背景 PNG-24 RGB；精灵与图标 PNG-24 RGBA；透明边缘保留 1 像素，不加半透明白边。</li>
+    <li>尺寸基准：背景 1920×1080（与田园、工坊背景一致）；门 640×960（显示约 282×423 逻辑像素，2.3 倍图）；立绘 720×1080 / 360×360；图标 168×168。</li>
+  </ul>
+  <h3>11.6 给画师的需求描述</h3>
+  <ul>
+    <li><b>背景</b>：一整面地下砖墙，没有任何门洞、拱门或窗；下方是平整石板地面，不要台阶或高台；两侧各有一根断裂壁柱，墙根左右各一个火盆；不要中央光柱，整体偏暗，砖缝与青苔提供细节。</li>
+    <li><b>地牢门</b>：石制拱门，门框有裂纹、缺角与青苔，门内不是门板而是流动的青绿裂隙光；门楣垂下断锁链，门下有两级石阶；整体冷色，底部被火盆暖光打亮。</li>
+    <li><b>神话门</b>：与地牢门同一形制，但石面镀金、刻雷纹与一只竖眼符文；门内是金白色雷光漩涡，边缘伸出细电弧；门框比地牢门更完整、更庄严，形成“新与旧”“生与死”的对照。</li>
+  </ul>
+  <h3>11.7 验收标准</h3>
+  <ul>
+    <li>1440×900、1920×1080、390×844 三档视口下，两座门不重叠、标签不截断、返回按钮可达。</li><li>点击命中按门的可见轮廓判定，不按矩形包围盒（与田园田块同思路）。</li><li>把画面缩到 20% 时，两座门的剪影仍能一眼区分（拱顶装饰、门内色相不同）。</li><li>锁定态文案与背景对比度 ≥ 4.5:1，色盲模式下仍能靠锁链形状识别。</li><li>系统开启「减少动态效果」时，停止呼吸与爆闪，仅保留静态高亮。</li>
+  </ul>
+  <h3>11.8 产出预览</h3>
+  <p>下列素材已按本表规格产出，文件名、尺寸与目录与清单一致；完整预览见 <a href="myth-art-preview.html">美术产出预览</a>（含发光层叠合与全部 11 张素材）。</p>
+  <div class="artgrid">
+    <figure><img src="../shots/myth-gate-mock.png" alt="传送门选择页合成效果"><figcaption>传送门选择页合成效果（背景 + 两门 + 发光层）</figcaption></figure>
+    <figure><img src="../../assets/myth/odin-portrait.png" alt="奥丁立绘"><figcaption>odin-portrait.png · 720×1080</figcaption></figure>
+    <figure><img src="../../assets/myth/gate-dungeon.png" alt="地牢传送门"><figcaption>gate-dungeon.png · 640×960</figcaption></figure>
+    <figure><img src="../../assets/myth/gate-myth.png" alt="神话传送门"><figcaption>gate-myth.png · 640×960</figcaption></figure>
+  </div>
+  <div class="note">本版由 Seed 模型生成，再经洋红去底、裁切、亮度转 alpha 与像素量化处理：门体为静态图，呼吸效果由发光层叠加实现；锁定态用 <code>gate-lock.png</code> 叠加在神话门上。尺寸与命名保持不变，可继续替换为正式美术。</div>
+  <div class="note warn">排期建议：P0 只有背景 + 两扇门（3 张），是这一页能上线的最低要求；P1 的奥丁立绘可以先用剪影 + 雷光占位，避免卡住玩法联调。</div>
+</section>
+
+<footer>《符文禁制》神话挑战策划案 · 一期 · v1.0 · 2026-12-11 · 基于 v6.1.0 · 已实装</footer>
+</div>
+</body>
+</html>
