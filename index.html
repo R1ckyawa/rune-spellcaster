@@ -134,6 +134,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);box-sha
 .mhp b{font-variant-numeric:tabular-nums}
 .mstats{font-size:13px;color:var(--muted)}
 .mon .tag{margin-top:4px;font-size:12px;color:var(--gold2)}
+.mon .intent{margin-top:7px;padding:5px 7px;border-left:2px solid #d67b58;background:#2a1714;color:#ffd0a8;font-size:12px}
 
 .hand{display:flex;flex-wrap:wrap;gap:14px;min-height:190px;align-items:flex-end;padding-top:18px}
 .hc{--c:#d8c08a;width:104px;padding:6px 6px 0;overflow:hidden;text-align:center;border:3px solid var(--line);border-radius:0;
@@ -1002,7 +1003,7 @@ body.in-run #hand-card .actions{
   .myth-actions .btn{flex:1 1 auto}
 }
 
-/* ===== 新手教程引导层（v6.2.0） ===== */
+/* ===== 新手教程引导层（v6.3.0） ===== */
 #btn-tutorial{margin-left:10px;padding:2px 12px;font-size:12px;letter-spacing:.06em}
 #btn-tutorial .dot{display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#e0806e;box-shadow:0 0 8px #e0806e;vertical-align:middle}
 #tut-layer{position:fixed;inset:0;z-index:900;display:none;pointer-events:none}
@@ -1034,7 +1035,7 @@ body.in-run #hand-card .actions{
 </style>
 </head>
 <body>
-<header class="bar camp-bar"><a class="brand" href="index.html" aria-label="符文禁制首页"><span class="brand-mark"><img src="branding/launcher/icon-1024.png" alt=""></span><span class="brand-copy"><span class="brand-title">符文禁制</span><span class="brand-sub">RUNE SPELLCASTER</span></span><span class="ver">v6.2.0</span></a><div class="bar-chapter"><span>冒险者据点</span><strong id="chrome-location">暮色营地</strong></div></header>
+<header class="bar camp-bar"><a class="brand" href="index.html" aria-label="符文禁制首页"><span class="brand-mark"><img src="branding/launcher/icon-1024.png" alt=""></span><span class="brand-copy"><span class="brand-title">符文禁制</span><span class="brand-sub">RUNE SPELLCASTER</span></span><span class="ver">v6.3.0</span></a><div class="bar-chapter"><span>冒险者据点</span><strong id="chrome-location">暮色营地</strong></div></header>
 <main class="wrap camp-wrap">
   <section id="camp" class="camp-shell" aria-label="暮色营地">
     <div class="camp-heading">
@@ -1222,7 +1223,7 @@ body.in-run #hand-card .actions{
   </div>
 </div>
 
-<!-- 新手教程引导层（v6.2.0） -->
+<!-- 新手教程引导层（v6.3.0） -->
 <div id="tut-layer" aria-live="polite" aria-hidden="true">
   <div class="tut-shade" id="tut-shade-full"></div>
   <div class="tut-shade hide" id="tut-shade-top"></div>
@@ -1633,11 +1634,14 @@ body.in-run #hand-card .actions{
     { a: "风", b: "草", name: "复苏之风",  family: "混元素疾风禁制" },
     { a: "风", b: "暗", name: "噬魂灯",    family: "混元素疾风禁制" },
     { a: "火", b: "草", name: "火球术",    family: "混元素烈火禁制" },
+    { a: "火", b: "水", name: "蒸汽爆裂",  family: "混元素烈火禁制" },
     { a: "火", b: "暗", name: "鬼火",      family: "混元素烈火禁制" },
     { a: "雷", b: "水", name: "闪电球",    family: "混元素雷电禁制" },
+    { a: "雷", b: "草", name: "荆棘雷网",  family: "混元素雷电禁制" },
     { a: "雷", b: "暗", name: "祭典",      family: "混元素雷电禁制" },
     { a: "地", b: "草", name: "大地之息",  family: "混元素岩石禁制" },
     { a: "地", b: "水", name: "泥浆炮",    family: "混元素岩石禁制" }
+    ,{ a: "地", b: "暗", name: "深渊坍塌",  family: "混元素岩石禁制" }
   ];
 
   // 超越元素禁制（三元素集合 + 元素爆发）
@@ -2522,7 +2526,7 @@ body.in-run #hand-card .actions{
   if(typeof INV.pityLimited !== "number") INV.pityLimited = 0;
   // 魔法古籍与角色养成字段（v5.4.0）
   if(typeof INV.tomes !== "number") INV.tomes = 0;
-  // 新手教程进度（v6.2.0）
+  // 新手教程进度（v6.3.0）
   if(!INV.tutorial || typeof INV.tutorial !== "object"){
     INV.tutorial = { seen: false, done: false, skipped: false, step: "s0-1", rewarded: false, ver: 1 };
   }
@@ -4714,6 +4718,15 @@ body.in-run #hand-card .actions{
       if(pickable) d.setAttribute("data-mon-index", i);
       var pct = Math.max(0, Math.round(m.hp/m.maxHp*100));
       var status = Object.keys(m.statuses).map(function(id){ return { id: id, n: m.statuses[id] }; });
+      var intent = "";
+      if(!dead && !m.myth && !m.statuses["石化"]){
+        var alliesNow = livingAllies();
+        var targetLabel = alliesNow.length ? "主角或同伴" : "你";
+        var physThreat = Math.max(0, m.str - currentDef());
+        var mystThreat = isSpellImmune() ? 0 : Math.max(0, (m.myst||0) - dragonBloodReduction() - awakenMystReduce());
+        var threat = physThreat + mystThreat;
+        intent = '<div class="intent">⚠ 下回合攻击 ' + targetLabel + ' · 预计至少 ' + threat + ' 伤害' + (m.onHit ? ' · 可能附加「'+esc(m.onHit.id)+'」' : '') + '</div>';
+      } else if(!dead && m.statuses["石化"]){ intent = '<div class="intent" style="border-color:#8c98aa;color:#cbd5e1;background:#171d25">下回合因石化无法攻击</div>'; }
       d.innerHTML =
         '<img class="mface" src="' + monsterArt(m.id) + '" alt="' + esc(m.name) + '" loading="lazy">' +
         '<div class="mbody">' +
@@ -4724,6 +4737,7 @@ body.in-run #hand-card .actions{
           (m.weakness?'<div class="tag">弱点：'+esc(m.weakness)+'系禁制 +2</div>':'') +
           (m.passive?'<div class="tag">被动：'+esc(m.passive)+'</div>':'') +
           (m.myth?'<div class="tag">元素精通·雷 +2 · 固定减伤 '+MYTH_ODIN.reduce+' · 免疫血祭</div>':'') +
+          intent +
           (status.length?'<div class="status">'+status.map(function(s){return '<span class="stag neg">'+statusIcon(s.id)+esc(s.id)+'×'+s.n+'</span>';}).join("")+'</div>':'') +
         '</div>';
       el.appendChild(d);
@@ -7553,7 +7567,7 @@ body.in-run #hand-card .actions{
     });
   });
 
-  /* ===== 新手教程（v6.2.0） ===== */
+  /* ===== 新手教程（v6.3.0） ===== */
   var TUT = { active:false, idx:0, replay:false, supplyGranted:false, forgeGuarantee:false, battle:false };
 
   // 教学关固定牌序与指定保留组合
