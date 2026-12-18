@@ -27,27 +27,28 @@
     { id: "火",      cat: "spell_origin", element: "火", desc: "原初火系符文，烈焰与灼烧的根源，可结成「纯火禁制」。" },
     { id: "雷",      cat: "spell_origin", element: "雷", desc: "原初雷系符文，雷霆与电击的根源，可结成「纯雷禁制」。" },
     { id: "地",      cat: "spell_origin", element: "地", desc: "原初地系符文，大地与岩土的根源，可结成「纯地禁制」。" },
-    { id: "水",      cat: "spell_evolve", element: "水", desc: "演化水系符文，需经「元素融合」与原初元素结合，可结成演化水系禁制。" },
-    { id: "草",      cat: "spell_evolve", element: "草", desc: "演化草系符文，需经「元素融合」与原初元素结合，可结成演化草系禁制。" },
-    { id: "暗",      cat: "spell_evolve", element: "暗", desc: "演化暗系符文，需经「元素融合」与原初元素结合，可结成演化暗系禁制。" },
+    { id: "水",      cat: "spell_evolve", element: "水", desc: "演化水系符文：与原初元素经「元素融合」结成演化禁制，或与其他元素搭配「元素爆发」结成超越禁制。" },
+    { id: "草",      cat: "spell_evolve", element: "草", desc: "演化草系符文：与原初元素经「元素融合」结成演化禁制，或与其他元素搭配「元素爆发」结成超越禁制。" },
+    { id: "暗",      cat: "spell_evolve", element: "暗", desc: "演化暗系符文：与原初元素经「元素融合」结成演化禁制，或与其他元素搭配「元素爆发」结成超越禁制。" },
     { id: "放大",    cat: "adjust",       element: null, desc: "调节符文：命中单位 +1。" },
     { id: "缩小",    cat: "adjust",       element: null, desc: "调节符文：禁制伤害 +2。" },
     { id: "扩散",    cat: "arcane",       element: null, desc: "奥术符文：命中单位 +2、禁制伤害 -3（无需「放大」）。" },
     { id: "汇聚",    cat: "arcane",       element: null, desc: "奥术符文：禁制伤害 +6、命中单位 -1（无需「缩小」）。" },
-    { id: "元素融合", cat: "arcane",      element: null, desc: "奥术符文：将一枚原初元素与一枚演化元素融合，结成「演化元素禁制」。" },
+    { id: "元素融合", cat: "arcane",      element: null, desc: "奥术符文：1 原初 + 1 演化结成演化元素禁制，本次禁制伤害 +3；不参与超越禁制。" },
     { id: "极巨化",  cat: "transcend",    element: null, desc: "超越符文：命中单位 +3、禁制伤害 -8（无需「放大 + 扩散」）。" },
     { id: "极微化",  cat: "transcend",    element: null, desc: "超越符文：禁制伤害 +10、命中单位 -2（无需「缩小 + 汇聚」）。" },
     { id: "血祭",    cat: "transcend",    element: null, desc: "超越符文：消耗四分之一生命抹除场上所有敌人，玩家在一局游戏中使用4次该技能会直接死亡。" },
-    { id: "元素爆发", cat: "transcend",   element: null, desc: "超越符文：作为「超越元素禁制」的引子，与三枚指定元素符文结成究极禁制。" }
+    { id: "元素爆发", cat: "transcend",   element: null, desc: "超越符文：作为「超越元素禁制」的引子，与三枚指定元素符文结成究极禁制，本次禁制伤害 +3。" }
   ];
 
   /* ---------------- 禁制（元素核心） ---------------- */
   // 单元素禁制
+  // v6.4.0：禁制不再自带固定伤害与范围，全部由投入的元素符文叠加而成；此处仅保留招式名。
   const SINGLE = {
-    "风": { name: "纯风禁制", base: 1, span: 1 },
-    "火": { name: "纯火禁制", base: 1, span: 1 },
-    "雷": { name: "纯雷禁制", base: 1, span: 1 },
-    "地": { name: "纯地禁制", base: 1, span: 1 }
+    "风": { name: "纯风禁制" },
+    "火": { name: "纯火禁制" },
+    "雷": { name: "纯雷禁制" },
+    "地": { name: "纯地禁制" }
   };
 
   // 演化元素禁制（原初 a + 演化 b → 名称）
@@ -66,28 +67,73 @@
     { a: "地", b: "暗", name: "深渊坍塌",  family: "混元素岩石禁制" }
   ];
 
+  // 超越元素禁制·扩展组合（v6.5.0）：2 原初 + 1 演化，或 1 原初 + 2 演化；
+  // 与 4 组已命名超越禁制一样，必须搭配「元素爆发」成阵；「元素融合」不参与超越禁制。
+  const TRIPLE_SPELLS = [
+    // 2 原初 + 1 演化
+    { set: ["风", "火", "水"], name: "风火潮汐", family: "双原初超越禁制" },
+    { set: ["风", "火", "草"], name: "青焰风暴", family: "双原初超越禁制" },
+    { set: ["风", "火", "暗"], name: "暗焰旋风", family: "双原初超越禁制" },
+    { set: ["风", "雷", "草"], name: "雷藤风暴", family: "双原初超越禁制" },
+    { set: ["风", "雷", "暗"], name: "暗雷裂空", family: "双原初超越禁制" },
+    { set: ["风", "地", "水"], name: "泥岩飓流", family: "双原初超越禁制" },
+    { set: ["风", "地", "暗"], name: "深渊砂暴", family: "双原初超越禁制" },
+    { set: ["火", "雷", "水"], name: "雷炎蒸潮", family: "双原初超越禁制" },
+    { set: ["火", "雷", "草"], name: "烬火荆棘", family: "双原初超越禁制" },
+    { set: ["火", "地", "水"], name: "熔岩洪流", family: "双原初超越禁制" },
+    { set: ["火", "地", "暗"], name: "深渊熔炉", family: "双原初超越禁制" },
+    { set: ["雷", "地", "水"], name: "磁暴洪涛", family: "双原初超越禁制" },
+    { set: ["雷", "地", "草"], name: "雷鸣森域", family: "双原初超越禁制" },
+    { set: ["雷", "地", "暗"], name: "暗雷地鸣", family: "双原初超越禁制" },
+    // 1 原初 + 2 演化
+    { set: ["风", "水", "草"], name: "碧潮回风", family: "双演化超越禁制" },
+    { set: ["风", "水", "暗"], name: "幽潮迷踪", family: "双演化超越禁制" },
+    { set: ["风", "草", "暗"], name: "幽影花葬", family: "双演化超越禁制" },
+    { set: ["火", "水", "草"], name: "蒸汽花园", family: "双演化超越禁制" },
+    { set: ["火", "水", "暗"], name: "幽焰蒸界", family: "双演化超越禁制" },
+    { set: ["火", "草", "暗"], name: "蚀心魔藤", family: "双演化超越禁制" },
+    { set: ["雷", "水", "草"], name: "雷泽丰沛", family: "双演化超越禁制" },
+    { set: ["雷", "水", "暗"], name: "深渊电涌", family: "双演化超越禁制" },
+    { set: ["雷", "草", "暗"], name: "暗雷荆棘", family: "双演化超越禁制" },
+    { set: ["地", "水", "草"], name: "沃土灵泉", family: "双演化超越禁制" },
+    { set: ["地", "水", "暗"], name: "深渊泥沼", family: "双演化超越禁制" },
+    { set: ["地", "草", "暗"], name: "幽壤森罗", family: "双演化超越禁制" }
+  ];
+
   // 超越元素禁制（三元素集合 + 元素爆发）
   const TRANSCEND = [
     {
-      name: "豪雷积雨云", set: ["风", "水", "雷"], base: 10, span: 2,
+      name: "豪雷积雨云", set: ["风", "水", "雷"],
       desc: "风、水、雷在「元素爆发」下汇聚成积雨云，降下豪雷。"
     },
     {
-      name: "泰拉复生咏唱", set: ["风", "草", "地"], base: 6, span: 4,
-      desc: "风、草、地奏响大地咏唱，为数名目标带去生机与毁灭。",
-      selfStatus: [{ id: "复生", n: 3 }]
+      name: "泰拉复生咏唱", set: ["风", "草", "地"],
+      desc: "风、草、地奏响大地咏唱，为数名目标带去生机与毁灭。"
     },
     {
-      name: "燎原", set: ["火", "草", "地"], base: 6, span: 3,
-      desc: "火借草、地之势燃成燎原大火，为自己注入激昂并灼伤敌人。",
-      selfStatus: [{ id: "激昂", n: 2 }],
-      enemyStatus: [{ id: "灼伤", n: 2 }]
+      name: "燎原", set: ["火", "草", "地"],
+      desc: "火借草、地之势燃成燎原大火，灼伤并破开敌人的护甲。"
     },
     {
-      name: "旧日之触", set: ["火", "暗", "雷"], base: 12, span: 1,
-      desc: "火、暗、雷唤来旧日的指尖，对单一目标造成巨额伤害。"
+      name: "旧日之触", set: ["火", "暗", "雷"],
+      desc: "火、暗、雷唤来旧日的指尖，灼烧、破甲并施加「弱雷」。"
     }
   ];
+
+  /* ---------------- 元素符文基础属性（v6.4.0） ---------------- */
+  // 每枚投入的元素符文都把这些属性并入最终禁制：伤害与波及逐枚相加，状态逐枚累积。
+  const ELEMENT_MODS = {
+    "风": { dmg: 1, span: 2 },
+    "火": { dmg: 1, span: 1, status: [{ id: "灼伤", n: 1 }] },
+    "雷": { dmg: 1, span: 1, status: [{ id: "弱雷", n: 1 }] },
+    "地": { dmg: 1, span: 1, status: [{ id: "破甲", n: 1 }] },
+    "草": { dmg: 2, heal: 3 },
+    "水": { dmg: 3, span: 1 },
+    "暗": { dmg: 3, status: [{ id: "破甲", n: 1 }] }
+  };
+  // 元素融合 / 元素爆发：作为符文参与成阵时，各提供「本次禁制伤害 +3」
+  const FUSION_DMG = 3;
+  const BURST_DMG = 3;
 
   /* ---------------- 效果（调节 / 奥术 / 超越效果） ---------------- */
   // v1.2：调节 / 奥术 / 部分超越符文的加成与减益由「乘法」改为「加法」（dmg 为伤害加值、span 为命中单位加值）；
@@ -103,14 +149,16 @@
   ];
 
   /* ---------------- 状态 ---------------- */
+  // v6.4.0：除「石化」外，所有状态均不再限制层数（max: Infinity）。
   const STATUS = [
-    { id: "复生",  type: "正面", max: 3, desc: "下回合开始时恢复 3 × 层数 点生命；每过一回合衰减 1 层。" },
-    { id: "激昂",  type: "正面", max: 3, desc: "下回合攻击力 +1 × 层数。" },
-    { id: "重甲",  type: "正面", max: 3, desc: "下回合防御力 +1 × 层数；与「破甲」同时存在则彼此抵消。" },
-    { id: "圣光庇护", type: "正面", max: 1, desc: "濒死时以半血复活一次（最多叠 1 层）。" },
-    { id: "灼伤",  type: "负面", max: 3, desc: "下回合受到 1 × 层数 点禁制伤害；使用演化水系禁制可免除。" },
-    { id: "中毒",  type: "负面", max: 3, desc: "下回合受到 1 × 层数 点禁制伤害；使用火系禁制可免除。" },
-    { id: "破甲",  type: "负面", max: 3, desc: "下回合防御力 -1 × 层数；与「重甲」同时存在则彼此抵消。" },
+    { id: "复生",  type: "正面", max: Infinity, desc: "下回合开始时恢复 3 × 层数 点生命；每过一回合衰减 1 层。" },
+    { id: "激昂",  type: "正面", max: Infinity, desc: "下回合攻击力 +1 × 层数。" },
+    { id: "重甲",  type: "正面", max: Infinity, desc: "下回合防御力 +1 × 层数；与「破甲」同时存在则彼此抵消。" },
+    { id: "圣光庇护", type: "正面", max: Infinity, desc: "濒死时消耗 1 层，以半血复活。" },
+    { id: "灼伤",  type: "负面", max: Infinity, desc: "下回合受到 1 × 层数 点禁制伤害；使用演化水系禁制可免除。" },
+    { id: "中毒",  type: "负面", max: Infinity, desc: "下回合受到 1 × 层数 点禁制伤害；使用火系禁制可免除。" },
+    { id: "破甲",  type: "负面", max: Infinity, desc: "下回合防御力 -1 × 层数；怪物则 DEF -1 × 层数（减伤随之下降）。与「重甲」同时存在则彼此抵消。" },
+    { id: "弱雷",  type: "负面", max: Infinity, desc: "被含「雷」的禁制命中时，额外受到 3 × 层数 点禁制伤害，随后清空层数。" },
     { id: "石化",  type: "负面", max: 1, desc: "下回合无法行动（最多叠 1 层）。" }
   ];
 
@@ -156,11 +204,23 @@
     { id: "幼龙",      tier: "精英怪", str: 12, def: 8, hp: 80, myst: 8, onHit: { id: "灼伤", n: 1 }, passive: "龙血庇护", desc: "「血祭」对其无效；攻击施加「灼伤」。", drops: { coin: [[100,30]], items: [["魔法核心",100,2],["龙心",5,1],["符文碎片",20,1]], essence: { id:"幼龙精魄", prob:0.1 } } }
   ];
 
-  // 怪物难度分数（地牢刷怪的难度预算 = 每波怪物的难度分数之和）
-  const DIFF = {
-    "野猪": 1, "哥布林": 2, "哥布林法师": 3, "曼陀罗蛇": 6, "巨蜥": 8,
-    "水守护灵": 13, "石像鬼": 18, "残缺剑魂": 25, "幼龙": 50
-  };
+  // 怪物难度分数（v6.6.0）：按「生存力 × 威胁」计算，以野猪 = 1 为基准。
+  // 基础 = HP × (STR + DEF + MYST + 4) / 48；附带中毒/灼伤/破甲 +2、石化 +4、被动 +4、弱点 -2。
+  // 难度分数同时用于每波刷怪预算与击杀经验。
+  function monsterScore(m){
+    var base = (m.hp * (m.str + m.def + (m.myst || 0) + 4)) / 48;
+    var bonus = 0;
+    var st = m.onHit ? m.onHit.id : "";
+    if(st === "中毒") bonus += 2;
+    else if(st === "灼伤") bonus += 2;
+    else if(st === "破甲") bonus += 2;
+    else if(st === "石化") bonus += 4;
+    if(m.passive) bonus += 4;
+    if(m.weakness) bonus -= 2;
+    return Math.max(1, Math.round(base + bonus));
+  }
+  const DIFF = {};
+  MONSTERS.forEach((m) => { DIFF[m.id] = monsterScore(m); });
 
   // 地牢层数（v3.0 肉鸽：房间随机生成）
   // monsterMax / eliteMax / supplyMax 为各房型数量上限；每层有且仅有一个传送阵房与一个起始房。
@@ -171,20 +231,20 @@
     { name: "地牢入口", w: 3, h: 3, monsterMax: 3, eliteMax: 0, supplyMax: 0,
       monster: { lo: 1, hi: 6, pool: ["野猪", "哥布林"] }, elite: null },
     { name: "哥布林聚落", w: 4, h: 4, monsterMax: 5, eliteMax: 2, supplyMax: 1,
-      monster: { lo: 2, hi: 8, pool: ["哥布林", "哥布林法师"] },
-      elite: { lo: 2, hi: 12, pool: ["哥布林", "哥布林法师", "曼陀罗蛇"] } },
+      monster: { lo: 2, hi: 6, pool: ["哥布林", "哥布林法师"] },
+      elite: { lo: 2, hi: 8, pool: ["哥布林", "哥布林法师", "曼陀罗蛇"] } },
     { name: "地下沼泽", w: 4, h: 4, monsterMax: 5, eliteMax: 2, supplyMax: 2,
-      monster: { lo: 2, hi: 12, pool: ["哥布林", "哥布林法师", "曼陀罗蛇", "巨蜥"] },
-      elite: { lo: 10, hi: 16, pool: ["曼陀罗蛇", "巨蜥"] } },
+      monster: { lo: 2, hi: 10, pool: ["哥布林", "哥布林法师", "曼陀罗蛇", "巨蜥"] },
+      elite: { lo: 8, hi: 14, pool: ["曼陀罗蛇", "巨蜥"] } },
     { name: "古代圣殿入口", w: 3, h: 3, monsterMax: 3, eliteMax: 1, supplyMax: 1,
-      monster: { lo: 18, hi: 22, pool: ["曼陀罗蛇", "巨蜥", "水守护灵"] },
-      elite: { lo: 20, hi: 29, pool: ["曼陀罗蛇", "巨蜥", "水守护灵", "石像鬼"] } },
+      monster: { lo: 10, hi: 14, pool: ["曼陀罗蛇", "巨蜥", "水守护灵"] },
+      elite: { lo: 10, hi: 18, pool: ["曼陀罗蛇", "巨蜥", "水守护灵", "石像鬼"] } },
     { name: "古代圣殿", w: 5, h: 5, monsterMax: 9, eliteMax: 3, supplyMax: 3,
-      monster: { lo: 26, hi: 34, pool: ["巨蜥", "水守护灵", "石像鬼"] },
-      elite: { lo: 34, hi: 38, pool: ["水守护灵", "石像鬼", "残缺剑魂"] } },
+      monster: { lo: 13, hi: 20, pool: ["巨蜥", "水守护灵", "石像鬼"] },
+      elite: { lo: 16, hi: 24, pool: ["水守护灵", "石像鬼", "残缺剑魂"] } },
     { name: "龙巢", w: 2, h: 2, monsterMax: 0, eliteMax: 1, supplyMax: 1,
       monster: null,
-      elite: { lo: 50, hi: 50, pool: ["幼龙"] } }
+      elite: { lo: 59, hi: 59, pool: ["幼龙"] } }
   ];
 
   /* ---------------- 局外养成：钱币 / 材料 / 掉落（v2.0） ---------------- */
@@ -506,6 +566,7 @@
     // 分类
     const spellRunes = ids.filter((id) => /^(spell_origin|spell_evolve)$/.test(runeById[id].cat));
     const elements = spellRunes.map((id) => runeById[id].element);
+    const uniqueElements = [...new Set(elements)];
     const originals = [...new Set(elements.filter((e) => ORIGIN.includes(e)))];
     const evolves = [...new Set(elements.filter((e) => EVOLVE.includes(e)))];
 
@@ -533,32 +594,51 @@
     }
 
     // —— 元素核心解析 ——
-    let spell = null;   // { name, base, span, elements, selfStatus?, enemyStatus? }
+    let spell = null;   // { name, elements, family? }
     let kind = null;
 
-    // 1) 超越元素禁制
+    // 1) 超越元素禁制（含 4 组经典组合与 26 组扩展三元素组合，均需「元素爆发」）
     if (hasBurst) {
       const set = [...new Set(elements)].sort();
       for (const t of TRANSCEND) {
         const ts = [...t.set].sort();
-        if (sameSet(set, ts)) { spell = { name: t.name, base: t.base, span: t.span, elements: t.set, selfStatus: t.selfStatus, enemyStatus: t.enemyStatus }; kind = "transcend"; break; }
+        if (sameSet(set, ts)) { spell = { name: t.name, elements: t.set }; kind = "transcend"; break; }
       }
       if (!spell) {
-        return { ok: false, reason: "「元素爆发」需要搭配一组完整的超越三元素（风/雷/水、风/地/草、火/地/草、火/雷/暗）。" };
+        for (const t of TRIPLE_SPELLS) {
+          const ts = [...t.set].sort();
+          if (sameSet(set, ts)) { spell = { name: t.name, family: t.family, elements: t.set }; kind = "transcend"; break; }
+        }
+      }
+      if (!spell) {
+        return { ok: false, reason: "「元素爆发」需要搭配一组完整的三元素组合（2 原初 + 1 演化 或 1 原初 + 2 演化）。" };
       }
     }
 
-    // 2) 演化元素禁制
+    // 2) 三枚元素不带「元素爆发」：不成阵（扩展组合同属超越禁制）
+    if (!spell && uniqueElements.length === 3 && originals.length > 0 && evolves.length > 0) {
+      return { ok: false, reason: "三枚元素需搭配「元素爆发」结成超越禁制；「元素融合」不参与超越禁制。" };
+    }
+
+    // 非法组合：4 枚以上元素、纯演化三元素
+    if (!spell && uniqueElements.length > 3) {
+      return { ok: false, reason: "一记禁制最多投入 3 枚元素符文。" };
+    }
+    if (!spell && uniqueElements.length === 3 && originals.length === 0) {
+      return { ok: false, reason: "三枚演化元素（水/草/暗）缺少原初元素，无法结成禁制。" };
+    }
+
+    // 3) 演化元素禁制
     if (!spell && hasFusion) {
       if (originals.length === 1 && evolves.length === 1) {
         const found = EVOLVE_SPELLS.find((e) => e.a === originals[0] && e.b === evolves[0]);
         if (found) {
-          spell = { name: found.name, family: found.family, base: 3, span: 2, elements: [found.a, found.b] };
+          spell = { name: found.name, family: found.family, elements: [found.a, found.b] };
           kind = "evolve";
         }
       }
       if (!spell) {
-        return { ok: false, reason: "「元素融合」需要恰好 1 枚原初元素 + 1 枚演化元素（且为可融合组合）。" };
+        return { ok: false, reason: "「元素融合」需要恰好 1 枚原初元素 + 1 枚演化元素（三枚元素组合需「元素爆发」）。" };
       }
     }
 
@@ -566,19 +646,19 @@
     if (!spell) {
       if (!hasFusion && !hasBurst && spellRunes.length === 1 && evolves.length === 0) {
         const s = SINGLE[originals[0]];
-        spell = { name: s.name, base: s.base, span: s.span, elements: [originals[0]] };
+        spell = { name: s.name, elements: [originals[0]] };
         kind = "single";
       } else if (evolves.length > 0) {
         return { ok: false, reason: "演化元素需经「元素融合」与原初元素结合，无法单独结成禁制。" };
       } else if (spellRunes.length > 1) {
-        return { ok: false, reason: "多个原初元素需经「元素融合」或「元素爆发」组合，无法直接拼合。" };
+        return { ok: false, reason: "3 枚元素需搭配「元素爆发」结成超越禁制，无法直接拼合。" };
       } else {
         return { ok: false, reason: "缺少法术符文，无法结成禁制。" };
       }
     }
 
-    // ④ 纯原初元素禁制触发机制（v1.2 补丁）：单元素禁制可不带高级符文；
-    // 演化 / 超越禁制只需「调节符文」「奥术符文」「超越符文」三者之一（它们本身由元素融合 / 元素爆发构成）。
+    // ④ 单元素禁制可不带高级符文；
+    // 演化 / 超越禁制只需「调节符文」「奥术符文」「超越符文」三者之一（演化由元素融合构成，超越由元素爆发构成）。
     const hasAdvance = hasBig || hasSmall || hasDiffuse || hasGather || hasFusion || hasGiant || hasMicro || hasBurst;
     if (kind !== "single" && !hasAdvance) {
       return { ok: false, reason: "缺少调节 / 奥术 / 超越符文：演化 / 超越禁制需三者之一才能激活。" };
@@ -618,8 +698,29 @@
       ops.push({ name: e.id, dmg: e.dmg, span: e.span });
     });
 
-    const hit = Math.max(1, spell.base + dmgDelta);
-    const span = Math.max(1, spell.span + spanDelta);
+    // —— 元素符文叠加（v6.4.0）：投入的每一枚元素符文都把自身属性并入最终禁制 ——
+    let elemDmg = 0;
+    let elemSpan = 0;
+    let elemHeal = 0;
+    const elemOps = [];
+    const enemyStatus = [];
+    spell.elements.forEach((el) => {
+      const m = ELEMENT_MODS[el];
+      if (!m) return;
+      elemDmg += m.dmg;
+      elemSpan += m.span || 0;
+      elemHeal += m.heal || 0;
+      if (m.status) m.status.forEach((s) => enemyStatus.push({ id: s.id, n: s.n }));
+      elemOps.push({ element: el, dmg: m.dmg, span: m.span || 0, heal: m.heal || 0, status: m.status || [] });
+    });
+    // 元素融合 / 元素爆发：各额外 +3 伤害
+    let runeBonus = 0;
+    if (kind === "evolve" && hasFusion) runeBonus += FUSION_DMG;
+    if (kind === "transcend" && hasBurst) runeBonus += BURST_DMG;
+    elemDmg += runeBonus;
+
+    const hit = Math.max(1, elemDmg + dmgDelta);
+    const span = Math.max(1, elemSpan + spanDelta);
 
     return {
       ok: true,
@@ -627,15 +728,17 @@
       name: spell.name,
       family: spell.family || null,
       elements: spell.elements,
-      base: spell.base,
-      baseSpan: spell.span,
+      elemDmg: elemDmg,
+      elemSpan: elemSpan,
+      elemHeal: elemHeal,
+      elemOps: elemOps,
+      runeBonus: runeBonus,
       ops: ops,
       dmgDelta: dmgDelta,
       hit: hit,
       span: span,
       spanDelta: spanDelta,
-      selfStatus: spell.selfStatus || null,
-      enemyStatus: spell.enemyStatus || null,
+      enemyStatus: enemyStatus,
       idle: idle
     };
   }
@@ -654,26 +757,26 @@
   ];
   // 职业突破表：在 atLevel 攒满 exp 并消耗材料/铜币后突破（进入下一职业段）。
   // bonus 为突破时额外提供的属性；eleDmg 为该职业段对「含专精符文禁制」的最终伤害加值（逐段累加）；
-  // element === "choose" 表示突破时需选择风/火/雷/地之一（转职）；pure 表示「纯粹禁制」权限（same=同属性 / any=任意）。
+  // element === "choose" 表示突破时需选择风/火/雷/地之一（转职）。
   const BREAKTHROUGHS = [
     { atLevel: 10, name: "初阶符文法师", element: null,
       materials: [["皮革",10],["绳子",5],["石头",5]], coins: 10,
-      bonus: { HP:4, STR:1, DEF:1, PP:0 }, eleDmg: 0, doubleCast: false, pure: null },
+      bonus: { HP:4, STR:1, DEF:1, PP:0 }, eleDmg: 0, doubleCast: false },
     { atLevel: 20, name: "高阶符文法师", element: null,
       materials: [["皮革",30],["绳子",15],["石头",15],["瓶装毒液",5]], coins: 50,
-      bonus: { HP:4, STR:3, DEF:2, PP:0 }, eleDmg: 0, doubleCast: false, pure: null },
+      bonus: { HP:4, STR:3, DEF:2, PP:0 }, eleDmg: 0, doubleCast: false },
     { atLevel: 35, name: "符文魔导师", element: "choose",
       materials: [["瓶装毒液",20],["魔法核心",15]], coins: 300,
-      bonus: { HP:4, STR:5, DEF:4, PP:1 }, eleDmg: 2, doubleCast: false, pure: null },
+      bonus: { HP:4, STR:5, DEF:4, PP:1 }, eleDmg: 2, doubleCast: false },
     { atLevel: 50, name: "符文大魔导师", element: null,
       materials: [["魔法核心",30],["符文碎片",20],["龙心",1]], coins: 1000,
-      bonus: { HP:9, STR:3, DEF:2, PP:0 }, eleDmg: 3, doubleCast: true, pure: null },
+      bonus: { HP:9, STR:3, DEF:2, PP:0 }, eleDmg: 3, doubleCast: true },
     { atLevel: 70, name: "符文贤者", element: null,
       materials: [["魔法核心",50],["符文碎片",30],["龙心",5]], coins: 3000,
-      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false, pure: "same" },
+      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false },
     { atLevel: 85, name: "符文支配者", element: null,
       materials: [["魔法核心",80],["符文碎片",50],["龙心",10]], coins: 5000,
-      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false, pure: "any" }
+      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false }
   ];
   const DOMINATOR_NAMES = { "风": "狂风", "火": "烈火", "雷": "雷暴", "地": "地涌" };
 
@@ -826,7 +929,11 @@
     RUNES: RUNES,
     SINGLE: SINGLE,
     EVOLVE_SPELLS: EVOLVE_SPELLS,
+    TRIPLE_SPELLS: TRIPLE_SPELLS,
     TRANSCEND: TRANSCEND,
+    ELEMENT_MODS: ELEMENT_MODS,
+    FUSION_DMG: FUSION_DMG,
+    BURST_DMG: BURST_DMG,
     EFFECTS: EFFECTS,
     STATUS: STATUS,
     CHARACTER: CHARACTER,

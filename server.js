@@ -15,7 +15,7 @@ const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data");
 const SAVE_FILE = path.join(DATA_DIR, "save.json");
 const BACKUP_DIR = path.join(DATA_DIR, "backups");
-const VERSION = "6.3.0";
+const VERSION = "6.6.0";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",

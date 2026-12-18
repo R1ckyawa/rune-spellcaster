@@ -1035,7 +1035,7 @@ body.in-run #hand-card .actions{
 </style>
 </head>
 <body>
-<header class="bar camp-bar"><a class="brand" href="index.html" aria-label="符文禁制首页"><span class="brand-mark"><img src="branding/launcher/icon-1024.png" alt=""></span><span class="brand-copy"><span class="brand-title">符文禁制</span><span class="brand-sub">RUNE SPELLCASTER</span></span><span class="ver">v6.3.0</span></a><div class="bar-chapter"><span>冒险者据点</span><strong id="chrome-location">暮色营地</strong></div></header>
+<header class="bar camp-bar"><a class="brand" href="index.html" aria-label="符文禁制首页"><span class="brand-mark"><img src="branding/launcher/icon-1024.png" alt=""></span><span class="brand-copy"><span class="brand-title">符文禁制</span><span class="brand-sub">RUNE SPELLCASTER</span></span><span class="ver">v6.6.0</span></a><div class="bar-chapter"><span>冒险者据点</span><strong id="chrome-location">暮色营地</strong></div></header>
 <main class="wrap camp-wrap">
   <section id="camp" class="camp-shell" aria-label="暮色营地">
     <div class="camp-heading">
@@ -1605,27 +1605,28 @@ body.in-run #hand-card .actions{
     { id: "火",      cat: "spell_origin", element: "火", desc: "原初火系符文，烈焰与灼烧的根源，可结成「纯火禁制」。" },
     { id: "雷",      cat: "spell_origin", element: "雷", desc: "原初雷系符文，雷霆与电击的根源，可结成「纯雷禁制」。" },
     { id: "地",      cat: "spell_origin", element: "地", desc: "原初地系符文，大地与岩土的根源，可结成「纯地禁制」。" },
-    { id: "水",      cat: "spell_evolve", element: "水", desc: "演化水系符文，需经「元素融合」与原初元素结合，可结成演化水系禁制。" },
-    { id: "草",      cat: "spell_evolve", element: "草", desc: "演化草系符文，需经「元素融合」与原初元素结合，可结成演化草系禁制。" },
-    { id: "暗",      cat: "spell_evolve", element: "暗", desc: "演化暗系符文，需经「元素融合」与原初元素结合，可结成演化暗系禁制。" },
+    { id: "水",      cat: "spell_evolve", element: "水", desc: "演化水系符文：与原初元素经「元素融合」结成演化禁制，或与其他元素搭配「元素爆发」结成超越禁制。" },
+    { id: "草",      cat: "spell_evolve", element: "草", desc: "演化草系符文：与原初元素经「元素融合」结成演化禁制，或与其他元素搭配「元素爆发」结成超越禁制。" },
+    { id: "暗",      cat: "spell_evolve", element: "暗", desc: "演化暗系符文：与原初元素经「元素融合」结成演化禁制，或与其他元素搭配「元素爆发」结成超越禁制。" },
     { id: "放大",    cat: "adjust",       element: null, desc: "调节符文：命中单位 +1。" },
     { id: "缩小",    cat: "adjust",       element: null, desc: "调节符文：禁制伤害 +2。" },
     { id: "扩散",    cat: "arcane",       element: null, desc: "奥术符文：命中单位 +2、禁制伤害 -3（无需「放大」）。" },
     { id: "汇聚",    cat: "arcane",       element: null, desc: "奥术符文：禁制伤害 +6、命中单位 -1（无需「缩小」）。" },
-    { id: "元素融合", cat: "arcane",      element: null, desc: "奥术符文：将一枚原初元素与一枚演化元素融合，结成「演化元素禁制」。" },
+    { id: "元素融合", cat: "arcane",      element: null, desc: "奥术符文：1 原初 + 1 演化结成演化元素禁制，本次禁制伤害 +3；不参与超越禁制。" },
     { id: "极巨化",  cat: "transcend",    element: null, desc: "超越符文：命中单位 +3、禁制伤害 -8（无需「放大 + 扩散」）。" },
     { id: "极微化",  cat: "transcend",    element: null, desc: "超越符文：禁制伤害 +10、命中单位 -2（无需「缩小 + 汇聚」）。" },
     { id: "血祭",    cat: "transcend",    element: null, desc: "超越符文：消耗四分之一生命抹除场上所有敌人，玩家在一局游戏中使用4次该技能会直接死亡。" },
-    { id: "元素爆发", cat: "transcend",   element: null, desc: "超越符文：作为「超越元素禁制」的引子，与三枚指定元素符文结成究极禁制。" }
+    { id: "元素爆发", cat: "transcend",   element: null, desc: "超越符文：作为「超越元素禁制」的引子，与三枚指定元素符文结成究极禁制，本次禁制伤害 +3。" }
   ];
 
   /* ---------------- 禁制（元素核心） ---------------- */
   // 单元素禁制
+  // v6.4.0：禁制不再自带固定伤害与范围，全部由投入的元素符文叠加而成；此处仅保留招式名。
   const SINGLE = {
-    "风": { name: "纯风禁制", base: 1, span: 1 },
-    "火": { name: "纯火禁制", base: 1, span: 1 },
-    "雷": { name: "纯雷禁制", base: 1, span: 1 },
-    "地": { name: "纯地禁制", base: 1, span: 1 }
+    "风": { name: "纯风禁制" },
+    "火": { name: "纯火禁制" },
+    "雷": { name: "纯雷禁制" },
+    "地": { name: "纯地禁制" }
   };
 
   // 演化元素禁制（原初 a + 演化 b → 名称）
@@ -1644,28 +1645,73 @@ body.in-run #hand-card .actions{
     ,{ a: "地", b: "暗", name: "深渊坍塌",  family: "混元素岩石禁制" }
   ];
 
+  // 超越元素禁制·扩展组合（v6.5.0）：2 原初 + 1 演化，或 1 原初 + 2 演化；
+  // 与 4 组已命名超越禁制一样，必须搭配「元素爆发」成阵；「元素融合」不参与超越禁制。
+  const TRIPLE_SPELLS = [
+    // 2 原初 + 1 演化
+    { set: ["风", "火", "水"], name: "风火潮汐", family: "双原初超越禁制" },
+    { set: ["风", "火", "草"], name: "青焰风暴", family: "双原初超越禁制" },
+    { set: ["风", "火", "暗"], name: "暗焰旋风", family: "双原初超越禁制" },
+    { set: ["风", "雷", "草"], name: "雷藤风暴", family: "双原初超越禁制" },
+    { set: ["风", "雷", "暗"], name: "暗雷裂空", family: "双原初超越禁制" },
+    { set: ["风", "地", "水"], name: "泥岩飓流", family: "双原初超越禁制" },
+    { set: ["风", "地", "暗"], name: "深渊砂暴", family: "双原初超越禁制" },
+    { set: ["火", "雷", "水"], name: "雷炎蒸潮", family: "双原初超越禁制" },
+    { set: ["火", "雷", "草"], name: "烬火荆棘", family: "双原初超越禁制" },
+    { set: ["火", "地", "水"], name: "熔岩洪流", family: "双原初超越禁制" },
+    { set: ["火", "地", "暗"], name: "深渊熔炉", family: "双原初超越禁制" },
+    { set: ["雷", "地", "水"], name: "磁暴洪涛", family: "双原初超越禁制" },
+    { set: ["雷", "地", "草"], name: "雷鸣森域", family: "双原初超越禁制" },
+    { set: ["雷", "地", "暗"], name: "暗雷地鸣", family: "双原初超越禁制" },
+    // 1 原初 + 2 演化
+    { set: ["风", "水", "草"], name: "碧潮回风", family: "双演化超越禁制" },
+    { set: ["风", "水", "暗"], name: "幽潮迷踪", family: "双演化超越禁制" },
+    { set: ["风", "草", "暗"], name: "幽影花葬", family: "双演化超越禁制" },
+    { set: ["火", "水", "草"], name: "蒸汽花园", family: "双演化超越禁制" },
+    { set: ["火", "水", "暗"], name: "幽焰蒸界", family: "双演化超越禁制" },
+    { set: ["火", "草", "暗"], name: "蚀心魔藤", family: "双演化超越禁制" },
+    { set: ["雷", "水", "草"], name: "雷泽丰沛", family: "双演化超越禁制" },
+    { set: ["雷", "水", "暗"], name: "深渊电涌", family: "双演化超越禁制" },
+    { set: ["雷", "草", "暗"], name: "暗雷荆棘", family: "双演化超越禁制" },
+    { set: ["地", "水", "草"], name: "沃土灵泉", family: "双演化超越禁制" },
+    { set: ["地", "水", "暗"], name: "深渊泥沼", family: "双演化超越禁制" },
+    { set: ["地", "草", "暗"], name: "幽壤森罗", family: "双演化超越禁制" }
+  ];
+
   // 超越元素禁制（三元素集合 + 元素爆发）
   const TRANSCEND = [
     {
-      name: "豪雷积雨云", set: ["风", "水", "雷"], base: 10, span: 2,
+      name: "豪雷积雨云", set: ["风", "水", "雷"],
       desc: "风、水、雷在「元素爆发」下汇聚成积雨云，降下豪雷。"
     },
     {
-      name: "泰拉复生咏唱", set: ["风", "草", "地"], base: 6, span: 4,
-      desc: "风、草、地奏响大地咏唱，为数名目标带去生机与毁灭。",
-      selfStatus: [{ id: "复生", n: 3 }]
+      name: "泰拉复生咏唱", set: ["风", "草", "地"],
+      desc: "风、草、地奏响大地咏唱，为数名目标带去生机与毁灭。"
     },
     {
-      name: "燎原", set: ["火", "草", "地"], base: 6, span: 3,
-      desc: "火借草、地之势燃成燎原大火，为自己注入激昂并灼伤敌人。",
-      selfStatus: [{ id: "激昂", n: 2 }],
-      enemyStatus: [{ id: "灼伤", n: 2 }]
+      name: "燎原", set: ["火", "草", "地"],
+      desc: "火借草、地之势燃成燎原大火，灼伤并破开敌人的护甲。"
     },
     {
-      name: "旧日之触", set: ["火", "暗", "雷"], base: 12, span: 1,
-      desc: "火、暗、雷唤来旧日的指尖，对单一目标造成巨额伤害。"
+      name: "旧日之触", set: ["火", "暗", "雷"],
+      desc: "火、暗、雷唤来旧日的指尖，灼烧、破甲并施加「弱雷」。"
     }
   ];
+
+  /* ---------------- 元素符文基础属性（v6.4.0） ---------------- */
+  // 每枚投入的元素符文都把这些属性并入最终禁制：伤害与波及逐枚相加，状态逐枚累积。
+  const ELEMENT_MODS = {
+    "风": { dmg: 1, span: 2 },
+    "火": { dmg: 1, span: 1, status: [{ id: "灼伤", n: 1 }] },
+    "雷": { dmg: 1, span: 1, status: [{ id: "弱雷", n: 1 }] },
+    "地": { dmg: 1, span: 1, status: [{ id: "破甲", n: 1 }] },
+    "草": { dmg: 2, heal: 3 },
+    "水": { dmg: 3, span: 1 },
+    "暗": { dmg: 3, status: [{ id: "破甲", n: 1 }] }
+  };
+  // 元素融合 / 元素爆发：作为符文参与成阵时，各提供「本次禁制伤害 +3」
+  const FUSION_DMG = 3;
+  const BURST_DMG = 3;
 
   /* ---------------- 效果（调节 / 奥术 / 超越效果） ---------------- */
   // v1.2：调节 / 奥术 / 部分超越符文的加成与减益由「乘法」改为「加法」（dmg 为伤害加值、span 为命中单位加值）；
@@ -1681,14 +1727,16 @@ body.in-run #hand-card .actions{
   ];
 
   /* ---------------- 状态 ---------------- */
+  // v6.4.0：除「石化」外，所有状态均不再限制层数（max: Infinity）。
   const STATUS = [
-    { id: "复生",  type: "正面", max: 3, desc: "下回合开始时恢复 3 × 层数 点生命；每过一回合衰减 1 层。" },
-    { id: "激昂",  type: "正面", max: 3, desc: "下回合攻击力 +1 × 层数。" },
-    { id: "重甲",  type: "正面", max: 3, desc: "下回合防御力 +1 × 层数；与「破甲」同时存在则彼此抵消。" },
-    { id: "圣光庇护", type: "正面", max: 1, desc: "濒死时以半血复活一次（最多叠 1 层）。" },
-    { id: "灼伤",  type: "负面", max: 3, desc: "下回合受到 1 × 层数 点禁制伤害；使用演化水系禁制可免除。" },
-    { id: "中毒",  type: "负面", max: 3, desc: "下回合受到 1 × 层数 点禁制伤害；使用火系禁制可免除。" },
-    { id: "破甲",  type: "负面", max: 3, desc: "下回合防御力 -1 × 层数；与「重甲」同时存在则彼此抵消。" },
+    { id: "复生",  type: "正面", max: Infinity, desc: "下回合开始时恢复 3 × 层数 点生命；每过一回合衰减 1 层。" },
+    { id: "激昂",  type: "正面", max: Infinity, desc: "下回合攻击力 +1 × 层数。" },
+    { id: "重甲",  type: "正面", max: Infinity, desc: "下回合防御力 +1 × 层数；与「破甲」同时存在则彼此抵消。" },
+    { id: "圣光庇护", type: "正面", max: Infinity, desc: "濒死时消耗 1 层，以半血复活。" },
+    { id: "灼伤",  type: "负面", max: Infinity, desc: "下回合受到 1 × 层数 点禁制伤害；使用演化水系禁制可免除。" },
+    { id: "中毒",  type: "负面", max: Infinity, desc: "下回合受到 1 × 层数 点禁制伤害；使用火系禁制可免除。" },
+    { id: "破甲",  type: "负面", max: Infinity, desc: "下回合防御力 -1 × 层数；怪物则 DEF -1 × 层数（减伤随之下降）。与「重甲」同时存在则彼此抵消。" },
+    { id: "弱雷",  type: "负面", max: Infinity, desc: "被含「雷」的禁制命中时，额外受到 3 × 层数 点禁制伤害，随后清空层数。" },
     { id: "石化",  type: "负面", max: 1, desc: "下回合无法行动（最多叠 1 层）。" }
   ];
 
@@ -1734,11 +1782,23 @@ body.in-run #hand-card .actions{
     { id: "幼龙",      tier: "精英怪", str: 12, def: 8, hp: 80, myst: 8, onHit: { id: "灼伤", n: 1 }, passive: "龙血庇护", desc: "「血祭」对其无效；攻击施加「灼伤」。", drops: { coin: [[100,30]], items: [["魔法核心",100,2],["龙心",5,1],["符文碎片",20,1]], essence: { id:"幼龙精魄", prob:0.1 } } }
   ];
 
-  // 怪物难度分数（地牢刷怪的难度预算 = 每波怪物的难度分数之和）
-  const DIFF = {
-    "野猪": 1, "哥布林": 2, "哥布林法师": 3, "曼陀罗蛇": 6, "巨蜥": 8,
-    "水守护灵": 13, "石像鬼": 18, "残缺剑魂": 25, "幼龙": 50
-  };
+  // 怪物难度分数（v6.6.0）：按「生存力 × 威胁」计算，以野猪 = 1 为基准。
+  // 基础 = HP × (STR + DEF + MYST + 4) / 48；附带中毒/灼伤/破甲 +2、石化 +4、被动 +4、弱点 -2。
+  // 难度分数同时用于每波刷怪预算与击杀经验。
+  function monsterScore(m){
+    var base = (m.hp * (m.str + m.def + (m.myst || 0) + 4)) / 48;
+    var bonus = 0;
+    var st = m.onHit ? m.onHit.id : "";
+    if(st === "中毒") bonus += 2;
+    else if(st === "灼伤") bonus += 2;
+    else if(st === "破甲") bonus += 2;
+    else if(st === "石化") bonus += 4;
+    if(m.passive) bonus += 4;
+    if(m.weakness) bonus -= 2;
+    return Math.max(1, Math.round(base + bonus));
+  }
+  const DIFF = {};
+  MONSTERS.forEach((m) => { DIFF[m.id] = monsterScore(m); });
 
   // 地牢层数（v3.0 肉鸽：房间随机生成）
   // monsterMax / eliteMax / supplyMax 为各房型数量上限；每层有且仅有一个传送阵房与一个起始房。
@@ -1749,20 +1809,20 @@ body.in-run #hand-card .actions{
     { name: "地牢入口", w: 3, h: 3, monsterMax: 3, eliteMax: 0, supplyMax: 0,
       monster: { lo: 1, hi: 6, pool: ["野猪", "哥布林"] }, elite: null },
     { name: "哥布林聚落", w: 4, h: 4, monsterMax: 5, eliteMax: 2, supplyMax: 1,
-      monster: { lo: 2, hi: 8, pool: ["哥布林", "哥布林法师"] },
-      elite: { lo: 2, hi: 12, pool: ["哥布林", "哥布林法师", "曼陀罗蛇"] } },
+      monster: { lo: 2, hi: 6, pool: ["哥布林", "哥布林法师"] },
+      elite: { lo: 2, hi: 8, pool: ["哥布林", "哥布林法师", "曼陀罗蛇"] } },
     { name: "地下沼泽", w: 4, h: 4, monsterMax: 5, eliteMax: 2, supplyMax: 2,
-      monster: { lo: 2, hi: 12, pool: ["哥布林", "哥布林法师", "曼陀罗蛇", "巨蜥"] },
-      elite: { lo: 10, hi: 16, pool: ["曼陀罗蛇", "巨蜥"] } },
+      monster: { lo: 2, hi: 10, pool: ["哥布林", "哥布林法师", "曼陀罗蛇", "巨蜥"] },
+      elite: { lo: 8, hi: 14, pool: ["曼陀罗蛇", "巨蜥"] } },
     { name: "古代圣殿入口", w: 3, h: 3, monsterMax: 3, eliteMax: 1, supplyMax: 1,
-      monster: { lo: 18, hi: 22, pool: ["曼陀罗蛇", "巨蜥", "水守护灵"] },
-      elite: { lo: 20, hi: 29, pool: ["曼陀罗蛇", "巨蜥", "水守护灵", "石像鬼"] } },
+      monster: { lo: 10, hi: 14, pool: ["曼陀罗蛇", "巨蜥", "水守护灵"] },
+      elite: { lo: 10, hi: 18, pool: ["曼陀罗蛇", "巨蜥", "水守护灵", "石像鬼"] } },
     { name: "古代圣殿", w: 5, h: 5, monsterMax: 9, eliteMax: 3, supplyMax: 3,
-      monster: { lo: 26, hi: 34, pool: ["巨蜥", "水守护灵", "石像鬼"] },
-      elite: { lo: 34, hi: 38, pool: ["水守护灵", "石像鬼", "残缺剑魂"] } },
+      monster: { lo: 13, hi: 20, pool: ["巨蜥", "水守护灵", "石像鬼"] },
+      elite: { lo: 16, hi: 24, pool: ["水守护灵", "石像鬼", "残缺剑魂"] } },
     { name: "龙巢", w: 2, h: 2, monsterMax: 0, eliteMax: 1, supplyMax: 1,
       monster: null,
-      elite: { lo: 50, hi: 50, pool: ["幼龙"] } }
+      elite: { lo: 59, hi: 59, pool: ["幼龙"] } }
   ];
 
   /* ---------------- 局外养成：钱币 / 材料 / 掉落（v2.0） ---------------- */
@@ -1804,12 +1864,10 @@ body.in-run #hand-card .actions{
       { kind: "active", tag: "主", name: "禁制打击·小", effect: "strike", power: 5, target: "all", cd: 3, desc: "冷却 3 回合，发动后对全场所有敌人造成 5 点禁制伤害。" }
     ] },
     { essence: "曼陀罗蛇精魄", monster: "曼陀罗蛇", skills: [
-      { kind: "active", tag: "主", name: "淬毒利齿·小", effect: "poison", stacks: 3, target: "all", cd: 5, desc: "冷却 5 回合，发动后对全场敌人造成 3 层「中毒」，每回合衰减 1 层。" },
-      { kind: "passive", tag: "被", name: "剧毒躯体", effect: "poisonCap", value: 1, desc: "「中毒」在主角身上最多叠 1 层。" }
+      { kind: "active", tag: "主", name: "淬毒利齿·小", effect: "poison", stacks: 3, target: "all", cd: 5, desc: "冷却 5 回合，发动后对全场敌人造成 3 层「中毒」，每回合衰减 1 层。" }
     ] },
     { essence: "巨蜥精魄", monster: "巨蜥", skills: [
-      { kind: "active", tag: "主", name: "淬毒利齿·大", effect: "poison", stacks: 3, target: "all", cd: 4, desc: "冷却 4 回合，发动后对全场敌人造成 3 层「中毒」，每回合衰减 1 层。" },
-      { kind: "passive", tag: "被", name: "剧毒躯体", effect: "poisonCap", value: 1, desc: "「中毒」在主角身上最多叠 1 层。" }
+      { kind: "active", tag: "主", name: "淬毒利齿·大", effect: "poison", stacks: 3, target: "all", cd: 4, desc: "冷却 4 回合，发动后对全场敌人造成 3 层「中毒」，每回合衰减 1 层。" }
     ] },
     { essence: "水守护灵精魄", monster: "水守护灵", skills: [
       { kind: "active", tag: "主", name: "法术支援", effect: "support", target: "rune", cd: 2, desc: "冷却 2 回合，发动后从所有演化元素符文（水/草/暗）中任选一张抽入手牌，并获得一张「元素融合」。" },
@@ -2085,6 +2143,7 @@ body.in-run #hand-card .actions{
     // 分类
     const spellRunes = ids.filter((id) => /^(spell_origin|spell_evolve)$/.test(runeById[id].cat));
     const elements = spellRunes.map((id) => runeById[id].element);
+    const uniqueElements = [...new Set(elements)];
     const originals = [...new Set(elements.filter((e) => ORIGIN.includes(e)))];
     const evolves = [...new Set(elements.filter((e) => EVOLVE.includes(e)))];
 
@@ -2112,32 +2171,51 @@ body.in-run #hand-card .actions{
     }
 
     // —— 元素核心解析 ——
-    let spell = null;   // { name, base, span, elements, selfStatus?, enemyStatus? }
+    let spell = null;   // { name, elements, family? }
     let kind = null;
 
-    // 1) 超越元素禁制
+    // 1) 超越元素禁制（含 4 组经典组合与 26 组扩展三元素组合，均需「元素爆发」）
     if (hasBurst) {
       const set = [...new Set(elements)].sort();
       for (const t of TRANSCEND) {
         const ts = [...t.set].sort();
-        if (sameSet(set, ts)) { spell = { name: t.name, base: t.base, span: t.span, elements: t.set, selfStatus: t.selfStatus, enemyStatus: t.enemyStatus }; kind = "transcend"; break; }
+        if (sameSet(set, ts)) { spell = { name: t.name, elements: t.set }; kind = "transcend"; break; }
       }
       if (!spell) {
-        return { ok: false, reason: "「元素爆发」需要搭配一组完整的超越三元素（风/雷/水、风/地/草、火/地/草、火/雷/暗）。" };
+        for (const t of TRIPLE_SPELLS) {
+          const ts = [...t.set].sort();
+          if (sameSet(set, ts)) { spell = { name: t.name, family: t.family, elements: t.set }; kind = "transcend"; break; }
+        }
+      }
+      if (!spell) {
+        return { ok: false, reason: "「元素爆发」需要搭配一组完整的三元素组合（2 原初 + 1 演化 或 1 原初 + 2 演化）。" };
       }
     }
 
-    // 2) 演化元素禁制
+    // 2) 三枚元素不带「元素爆发」：不成阵（扩展组合同属超越禁制）
+    if (!spell && uniqueElements.length === 3 && originals.length > 0 && evolves.length > 0) {
+      return { ok: false, reason: "三枚元素需搭配「元素爆发」结成超越禁制；「元素融合」不参与超越禁制。" };
+    }
+
+    // 非法组合：4 枚以上元素、纯演化三元素
+    if (!spell && uniqueElements.length > 3) {
+      return { ok: false, reason: "一记禁制最多投入 3 枚元素符文。" };
+    }
+    if (!spell && uniqueElements.length === 3 && originals.length === 0) {
+      return { ok: false, reason: "三枚演化元素（水/草/暗）缺少原初元素，无法结成禁制。" };
+    }
+
+    // 3) 演化元素禁制
     if (!spell && hasFusion) {
       if (originals.length === 1 && evolves.length === 1) {
         const found = EVOLVE_SPELLS.find((e) => e.a === originals[0] && e.b === evolves[0]);
         if (found) {
-          spell = { name: found.name, family: found.family, base: 3, span: 2, elements: [found.a, found.b] };
+          spell = { name: found.name, family: found.family, elements: [found.a, found.b] };
           kind = "evolve";
         }
       }
       if (!spell) {
-        return { ok: false, reason: "「元素融合」需要恰好 1 枚原初元素 + 1 枚演化元素（且为可融合组合）。" };
+        return { ok: false, reason: "「元素融合」需要恰好 1 枚原初元素 + 1 枚演化元素（三枚元素组合需「元素爆发」）。" };
       }
     }
 
@@ -2145,19 +2223,19 @@ body.in-run #hand-card .actions{
     if (!spell) {
       if (!hasFusion && !hasBurst && spellRunes.length === 1 && evolves.length === 0) {
         const s = SINGLE[originals[0]];
-        spell = { name: s.name, base: s.base, span: s.span, elements: [originals[0]] };
+        spell = { name: s.name, elements: [originals[0]] };
         kind = "single";
       } else if (evolves.length > 0) {
         return { ok: false, reason: "演化元素需经「元素融合」与原初元素结合，无法单独结成禁制。" };
       } else if (spellRunes.length > 1) {
-        return { ok: false, reason: "多个原初元素需经「元素融合」或「元素爆发」组合，无法直接拼合。" };
+        return { ok: false, reason: "3 枚元素需搭配「元素爆发」结成超越禁制，无法直接拼合。" };
       } else {
         return { ok: false, reason: "缺少法术符文，无法结成禁制。" };
       }
     }
 
-    // ④ 纯原初元素禁制触发机制（v1.2 补丁）：单元素禁制可不带高级符文；
-    // 演化 / 超越禁制只需「调节符文」「奥术符文」「超越符文」三者之一（它们本身由元素融合 / 元素爆发构成）。
+    // ④ 单元素禁制可不带高级符文；
+    // 演化 / 超越禁制只需「调节符文」「奥术符文」「超越符文」三者之一（演化由元素融合构成，超越由元素爆发构成）。
     const hasAdvance = hasBig || hasSmall || hasDiffuse || hasGather || hasFusion || hasGiant || hasMicro || hasBurst;
     if (kind !== "single" && !hasAdvance) {
       return { ok: false, reason: "缺少调节 / 奥术 / 超越符文：演化 / 超越禁制需三者之一才能激活。" };
@@ -2197,8 +2275,29 @@ body.in-run #hand-card .actions{
       ops.push({ name: e.id, dmg: e.dmg, span: e.span });
     });
 
-    const hit = Math.max(1, spell.base + dmgDelta);
-    const span = Math.max(1, spell.span + spanDelta);
+    // —— 元素符文叠加（v6.4.0）：投入的每一枚元素符文都把自身属性并入最终禁制 ——
+    let elemDmg = 0;
+    let elemSpan = 0;
+    let elemHeal = 0;
+    const elemOps = [];
+    const enemyStatus = [];
+    spell.elements.forEach((el) => {
+      const m = ELEMENT_MODS[el];
+      if (!m) return;
+      elemDmg += m.dmg;
+      elemSpan += m.span || 0;
+      elemHeal += m.heal || 0;
+      if (m.status) m.status.forEach((s) => enemyStatus.push({ id: s.id, n: s.n }));
+      elemOps.push({ element: el, dmg: m.dmg, span: m.span || 0, heal: m.heal || 0, status: m.status || [] });
+    });
+    // 元素融合 / 元素爆发：各额外 +3 伤害
+    let runeBonus = 0;
+    if (kind === "evolve" && hasFusion) runeBonus += FUSION_DMG;
+    if (kind === "transcend" && hasBurst) runeBonus += BURST_DMG;
+    elemDmg += runeBonus;
+
+    const hit = Math.max(1, elemDmg + dmgDelta);
+    const span = Math.max(1, elemSpan + spanDelta);
 
     return {
       ok: true,
@@ -2206,15 +2305,17 @@ body.in-run #hand-card .actions{
       name: spell.name,
       family: spell.family || null,
       elements: spell.elements,
-      base: spell.base,
-      baseSpan: spell.span,
+      elemDmg: elemDmg,
+      elemSpan: elemSpan,
+      elemHeal: elemHeal,
+      elemOps: elemOps,
+      runeBonus: runeBonus,
       ops: ops,
       dmgDelta: dmgDelta,
       hit: hit,
       span: span,
       spanDelta: spanDelta,
-      selfStatus: spell.selfStatus || null,
-      enemyStatus: spell.enemyStatus || null,
+      enemyStatus: enemyStatus,
       idle: idle
     };
   }
@@ -2233,26 +2334,26 @@ body.in-run #hand-card .actions{
   ];
   // 职业突破表：在 atLevel 攒满 exp 并消耗材料/铜币后突破（进入下一职业段）。
   // bonus 为突破时额外提供的属性；eleDmg 为该职业段对「含专精符文禁制」的最终伤害加值（逐段累加）；
-  // element === "choose" 表示突破时需选择风/火/雷/地之一（转职）；pure 表示「纯粹禁制」权限（same=同属性 / any=任意）。
+  // element === "choose" 表示突破时需选择风/火/雷/地之一（转职）。
   const BREAKTHROUGHS = [
     { atLevel: 10, name: "初阶符文法师", element: null,
       materials: [["皮革",10],["绳子",5],["石头",5]], coins: 10,
-      bonus: { HP:4, STR:1, DEF:1, PP:0 }, eleDmg: 0, doubleCast: false, pure: null },
+      bonus: { HP:4, STR:1, DEF:1, PP:0 }, eleDmg: 0, doubleCast: false },
     { atLevel: 20, name: "高阶符文法师", element: null,
       materials: [["皮革",30],["绳子",15],["石头",15],["瓶装毒液",5]], coins: 50,
-      bonus: { HP:4, STR:3, DEF:2, PP:0 }, eleDmg: 0, doubleCast: false, pure: null },
+      bonus: { HP:4, STR:3, DEF:2, PP:0 }, eleDmg: 0, doubleCast: false },
     { atLevel: 35, name: "符文魔导师", element: "choose",
       materials: [["瓶装毒液",20],["魔法核心",15]], coins: 300,
-      bonus: { HP:4, STR:5, DEF:4, PP:1 }, eleDmg: 2, doubleCast: false, pure: null },
+      bonus: { HP:4, STR:5, DEF:4, PP:1 }, eleDmg: 2, doubleCast: false },
     { atLevel: 50, name: "符文大魔导师", element: null,
       materials: [["魔法核心",30],["符文碎片",20],["龙心",1]], coins: 1000,
-      bonus: { HP:9, STR:3, DEF:2, PP:0 }, eleDmg: 3, doubleCast: true, pure: null },
+      bonus: { HP:9, STR:3, DEF:2, PP:0 }, eleDmg: 3, doubleCast: true },
     { atLevel: 70, name: "符文贤者", element: null,
       materials: [["魔法核心",50],["符文碎片",30],["龙心",5]], coins: 3000,
-      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false, pure: "same" },
+      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false },
     { atLevel: 85, name: "符文支配者", element: null,
       materials: [["魔法核心",80],["符文碎片",50],["龙心",10]], coins: 5000,
-      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false, pure: "any" }
+      bonus: { HP:29, STR:10, DEF:9, PP:0 }, eleDmg: 5, doubleCast: false }
   ];
   const DOMINATOR_NAMES = { "风": "狂风", "火": "烈火", "雷": "雷暴", "地": "地涌" };
 
@@ -2410,7 +2511,11 @@ body.in-run #hand-card .actions{
     RUNES: RUNES,
     SINGLE: SINGLE,
     EVOLVE_SPELLS: EVOLVE_SPELLS,
+    TRIPLE_SPELLS: TRIPLE_SPELLS,
     TRANSCEND: TRANSCEND,
+    ELEMENT_MODS: ELEMENT_MODS,
+    FUSION_DMG: FUSION_DMG,
+    BURST_DMG: BURST_DMG,
     EFFECTS: EFFECTS,
     STATUS: STATUS,
     CHARACTER: CHARACTER,
@@ -2831,11 +2936,6 @@ body.in-run #hand-card .actions{
     return elementDamageBonus();
   }
   function isDoubleCast(){ return breakthroughsDone().some(function(b){ return b.doubleCast; }); }
-  function pureCastMode(){
-    var m = null;
-    breakthroughsDone().forEach(function(b){ if(b.pure) m = b.pure; });
-    return m;
-  }
 
   /* ---------- 小队系统（v5.0.0） ---------- */
   // 上场人数上限（含主角），按职业阶段
@@ -3369,21 +3469,44 @@ body.in-run #hand-card .actions{
     return one.length ? [one] : [];
   }
 
-  function buildMonsterInstances(ids){
+  function buildMonsterInstances(ids, floorIdx){
+    var sc = floorScales(floorIdx || 0);
     return ids.map(function(id){
-      var def = GD.monsterById[id];
+      var base = GD.monsterById[id];
+      var hp = Math.round(base.hp * sc.hp);
       return {
-        id: def.id, name: def.id, tier: def.tier, str: def.str, def: def.def,
-        hp: def.hp, maxHp: def.hp, myst: def.myst, weakness: def.weakness||null,
-        passive: def.passive||null, onHit: def.onHit||null,
-        statuses: {}
+        id: base.id, name: base.id, tier: base.tier,
+        str: Math.round(base.str * sc.str), def: Math.round(base.def * sc.def),
+        hp: hp, maxHp: hp, myst: Math.round((base.myst || 0) * sc.myst),
+        weakness: base.weakness||null, passive: base.passive||null, onHit: base.onHit||null,
+        statuses: {},
+        diff: Math.max(1, Math.round((GD.DIFF[id] || 1) * sc.exp)),
+        coinMul: sc.coin
       };
     });
   }
 
+  /* ---------- 无尽模式（v6.6.0）：通关龙巢后可继续深入，层数无上限 ---------- */
+  var ENDLESS_BASE_FLOOR = 5;   // 沿用第 5 层「古代圣殿」的地图规格与怪物池
+  function endlessLoop(floorIdx){ return Math.max(0, floorIdx - (GD.FLOORS.length - 1)); }  // 第 7 层 = 无尽第 1 层
+  function floorScales(floorIdx){
+    var n = endlessLoop(floorIdx);
+    return {
+      n: n,
+      hp: Math.pow(1.12, n), str: Math.pow(1.08, n), def: Math.pow(1.06, n), myst: Math.pow(1.08, n),
+      exp: Math.pow(1.12, n), coin: Math.pow(1.10, n)
+    };
+  }
+  function floorConfig(floorIdx){
+    if(floorIdx < GD.FLOORS.length) return GD.FLOORS[floorIdx];
+    var base = GD.FLOORS[ENDLESS_BASE_FLOOR];
+    return { name: "无尽回廊", w: base.w, h: base.h, monsterMax: base.monsterMax, eliteMax: base.eliteMax,
+      supplyMax: base.supplyMax, monster: base.monster, elite: base.elite };
+  }
+
   // 生成一层地牢：起始房 + 随机房间 + 传送阵房，用「相邻蔓延」保证全部房间连通可达。
   function genDungeon(floorIdx){
-    var f = GD.FLOORS[floorIdx];
+    var f = floorConfig(floorIdx);
     var W = f.w, H = f.h, cap = W*H;
     var monsterN = f.monster ? ri(1, f.monsterMax) : 0;
     var eliteN = f.elite ? ri(0, f.eliteMax) : 0;
@@ -3500,7 +3623,7 @@ body.in-run #hand-card .actions{
     state.waveIdx = i;
     state.turn = 0;
     clearNegativeStatuses();
-    state.monsters = (state.tutorial && state.currentRoom && state.currentRoom.tutorial) ? tutDummies() : buildMonsterInstances(state.roomWaves[i]);
+    state.monsters = (state.tutorial && state.currentRoom && state.currentRoom.tutorial) ? tutDummies() : buildMonsterInstances(state.roomWaves[i], state.dungeon.floorIdx);
     applySwordSpirit();
     var isElite = state.currentRoom && state.currentRoom.isElite;
     var label = isElite ? "精英怪物房" : "怪物房";
@@ -3596,7 +3719,7 @@ body.in-run #hand-card .actions{
   function renderMap(){
     var d = state.dungeon;
     if(!d){ $("dmap").innerHTML = ""; return; }
-    var html = '<div class="dhead">' + esc("第 " + d.floorIdx + " 层 · " + d.name) + '</div>';
+    var html = '<div class="dhead">' + esc("第 " + d.floorIdx + " 层 · " + d.name + (d.floorIdx >= GD.FLOORS.length ? "（无尽 " + endlessLoop(d.floorIdx) + "）" : "")) + '</div>';
     html += '<div class="dgrid" style="grid-template-columns:repeat(' + d.W + ', 1fr)">';
     for(var y=0; y<d.H; y++){
       // 全空行不参与显示，避免地图把首屏撑高；坐标仍按原网格传递
@@ -3672,7 +3795,8 @@ body.in-run #hand-card .actions{
 
   function showTeleport(){
     var d = state.dungeon;
-    var isLast = d.floorIdx >= GD.FLOORS.length - 1;
+    var isOverlord = d.floorIdx === GD.FLOORS.length - 1;   // 第 6 层龙巢
+    var isEndless = d.floorIdx >= GD.FLOORS.length;         // 无尽回廊
     var html = '<p>传送阵房：可前往下一层地牢，或回到符文工坊结束冒险。</p>';
     if(state.tutorial){
       html = '<p>传送阵房：可以带着这一局的收获结束冒险，回到营地。教学关没有下一层。</p>' +
@@ -3681,13 +3805,18 @@ body.in-run #hand-card .actions{
       $("teleport-overlay").classList.add("show");
       return;
     }
-    if(isLast){
+    if(isOverlord){
       var dragon = d.rooms.some(function(r){ return r.isElite && r.cleared; });
       if(dragon){
-        html += '<button class="btn primary" id="tele-next" type="button">封印禁制 · 通关</button>';
+        html = '<p>传送阵房：可封印禁制完成本次冒险，或继续深入无尽回廊。</p>' +
+          '<button class="btn primary" id="tele-finish" type="button">封印禁制 · 通关</button>' +
+          '<button class="btn" id="tele-next" type="button" style="margin-top:8px">继续深入 · 无尽模式</button>';
       } else {
-        html += '<p class="dim">龙巢深处的幼龙仍在沉睡，击败它才能开启传送阵通关。</p>';
+        html = '<p class="dim">龙巢深处的幼龙仍在沉睡，击败它才能开启传送阵。</p>';
       }
+    } else if(isEndless){
+      html = '<p>无尽回廊 · 第 ' + endlessLoop(d.floorIdx) + ' 层：每深入一层，怪物都会更强，可随时返回营地结束冒险。</p>' +
+        '<button class="btn primary" id="tele-next" type="button">前往第 ' + (d.floorIdx+1) + ' 层</button>';
     } else {
       html += '<button class="btn primary" id="tele-next" type="button">前往第 ' + (d.floorIdx+1) + ' 层</button>';
     }
@@ -3699,13 +3828,8 @@ body.in-run #hand-card .actions{
   function teleportNext(){
     var d = state.dungeon;
     $("teleport-overlay").classList.remove("show");
-    if(d.floorIdx >= GD.FLOORS.length - 1){
-      state.over = true;
-      showOverlay("冒险通关", "你击败了幼龙，封印了所有符文禁制。恭喜通关！");
-      render();
-      return;
-    }
-    state.dungeon = genDungeon(d.floorIdx + 1);
+    var nextIdx = d.floorIdx + 1;
+    state.dungeon = genDungeon(nextIdx);
     state.currentRoom = state.dungeon.start;
     state.inBattle = false;
     state.roomWaves = [];
@@ -3714,7 +3838,20 @@ body.in-run #hand-card .actions{
     state.monsters = [];
     setBattleUI(false);
     renderMap();
-    log("—— 你传送到了第 " + state.dungeon.floorIdx + " 层「" + state.dungeon.name + "」。", "sys");
+    if(nextIdx === GD.FLOORS.length){
+      log("—— 你踏入了无尽回廊（第 " + nextIdx + " 层）……怪物会随层数不断增强。", "sys");
+    } else if(nextIdx > GD.FLOORS.length){
+      log("—— 你深入无尽回廊第 " + endlessLoop(nextIdx) + " 层（总第 " + nextIdx + " 层）。", "sys");
+    } else {
+      log("—— 你传送到了第 " + nextIdx + " 层「" + state.dungeon.name + "」。", "sys");
+    }
+    render();
+  }
+
+  function teleportFinish(){
+    $("teleport-overlay").classList.remove("show");
+    state.over = true;
+    showOverlay("冒险通关", "你击败了幼龙，封印了所有符文禁制。恭喜通关！");
     render();
   }
 
@@ -3738,7 +3875,7 @@ body.in-run #hand-card .actions{
     }
     if(!state.dungeon) return "冒险模式";
     var d = state.dungeon;
-    var s = "第 " + d.floorIdx + " 层 · " + d.name;
+    var s = "第 " + d.floorIdx + " 层 · " + d.name + (d.floorIdx >= GD.FLOORS.length ? "（无尽 " + endlessLoop(d.floorIdx) + "）" : "");
     if(state.inBattle){
       if(state.roomWaves.length > 1) s += " · 第 " + (state.waveIdx+1) + "/" + state.roomWaves.length + " 波";
       s += " · 回合 " + state.turn + "/" + GD.TURN_LIMIT;
@@ -3916,16 +4053,6 @@ body.in-run #hand-card .actions{
   function currentPp(){ return Math.max(1, state.player.pp + playerStatBonus("PP")); }
 
   /* ---------- 施放 ---------- */
-  function tryPureCast(ids){
-    var mode = pureCastMode();
-    if(!mode || ids.length !== 3) return null;
-    var id0 = ids[0];
-    if(ids[1] !== id0 || ids[2] !== id0) return null;
-    var r = GD.runeById[id0];
-    if(!r || r.cat !== "spell_origin") return null;
-    if(mode === "same" && INV.profession && id0 !== INV.profession) return null;
-    return id0;
-  }
   function endCastAction(castElements){
     state.turnCastElements = state.turnCastElements.concat(castElements);
     state.castsLeft--;
@@ -3936,27 +4063,10 @@ body.in-run #hand-card .actions{
       enemyPhase();
     }
   }
-  function doPureCast(el){
-    var sorted = state.selection.slice().sort(function(a,b){return b-a;});
-    sorted.forEach(function(i){ state.discard.push(state.hand[i]); state.hand.splice(i,1); });
-    state.selection = [];
-    var str = currentStr();
-    var single = 1 + str + affixBonus([el]) + classElementBonus([el]);
-    var hit = single * 3;
-    log("「纯粹禁制」(" + el + "×3)：单点伤害 " + hit + "。", "cast");
-    var targets = state.monsters.filter(function(m){ return m.hp>0; }).slice(0, 1);
-    applySpellDamage(null, hit, [el], targets);
-    applyWeaponOnAttack(targets);
-    endCastAction([el]);
-  }
   function cast(){
     if(!state || state.over) return;
     var ids = state.selection.map(function(i){ return state.hand[i]; });
     if(!ids.length){ renderPreview("请先选择手牌中的符文。"); return; }
-
-    // 纯粹禁制（贤者/支配者）：三张相同原初符文同时施放
-    var pureEl = tryPureCast(ids);
-    if(pureEl){ doPureCast(pureEl); return; }
 
     var r = GD.resolve(ids);
     if(!r.ok){ renderPreview(r.reason); log("无法施放：" + r.reason + "", ""); return; }
@@ -3980,11 +4090,28 @@ body.in-run #hand-card .actions{
 
     var targets = state.monsters.filter(function(m){ return m.hp>0; }).slice(0, r.span);
     applySpellDamage(r, hit, castElements, targets);
-    applySpellStatus(r);
+    if(r.elemHeal > 0){
+      var before = state.player.hp;
+      state.player.hp = Math.min(state.player.maxHp, state.player.hp + r.elemHeal);
+      if(state.player.hp > before) log("「草」符文回复 " + (state.player.hp - before) + " 点生命。", "good");
+    }
+    applySpellStatus(r, targets);
     applyWeaponOnAttack(targets);
     if(state.tutorial) tutEvent("tut:cast");
 
     endCastAction(castElements);
+  }
+
+  // 怪物 DEF（v6.6.0）：破甲每层使 DEF -1（下限 0），再按百分比减伤。
+  function monsterDef(m){
+    if(!m) return 0;
+    return Math.max(0, (m.def || 0) - ((m.statuses && m.statuses["破甲"]) || 0));
+  }
+  // 最终伤害 = max(1, round(伤害 × 10 / (10 + DEF)))；DEF 0 时保持原伤害。
+  function mitigateDamage(dmg, m){
+    var def = monsterDef(m);
+    if(def <= 0) return Math.max(1, Math.round(dmg));
+    return Math.max(1, Math.round(dmg * 10 / (10 + def)));
   }
 
   function applySpellDamage(r, hit, castElements, targets){
@@ -4001,26 +4128,30 @@ body.in-run #hand-card .actions{
         return;
       }
       var dmg = hit;
+      // 「破甲」改为降低 DEF（见 monsterDef），不再直接追加伤害
+      // 「弱雷」：被含「雷」的禁制命中时额外受到 3 × 层数，结算后清空层数
+      var weak = m.statuses["弱雷"] || 0;
+      if(weak && castElements.indexOf("雷") >= 0){
+        var extra = 3 * weak;
+        dmg += extra;
+        delete m.statuses["弱雷"];
+        log("「弱雷」： " + m.name + " 额外受到 " + extra + " 点禁制伤害（层数清空）。", "good");
+      }
       if(m.weakness && castElements.indexOf(m.weakness)>=0){
         dmg += 2; log("克制触发：草/雷系禁制对 " + m.name + " 伤害 +2。", "good");
       }
-      m.hp -= dmg;
-      log(m.name + " 受到 " + dmg + " 点禁制伤害（剩余 HP " + Math.max(0,m.hp) + "）。", "hurt");
+      var dealt = mitigateDamage(dmg, m);
+      m.hp -= dealt;
+      var cut = dmg - dealt;
+      log(m.name + " 受到 " + dealt + " 点禁制伤害" + (cut > 0 ? "（DEF " + monsterDef(m) + " 减免 " + cut + "）" : "") + "（剩余 HP " + Math.max(0,m.hp) + "）。", "hurt");
     });
   }
 
-  function applySpellStatus(r){
-    // 自身
-    if(r.selfStatus){
-      r.selfStatus.forEach(function(s){
-        addStatus(state.player, s.id, s.n);
-        log("你获得「" + s.id + "」" + s.n + " 层。", "good");
-      });
-    }
-    // 敌人
-    if(r.enemyStatus){
-      var targets = state.monsters.filter(function(m){return m.hp>0;});
-      targets.forEach(function(m){
+  function applySpellStatus(r, targets){
+    // 元素符文附带的状态只施加给本次波及命中的目标
+    if(r.enemyStatus && r.enemyStatus.length){
+      (targets || []).forEach(function(m){
+        if(m.hp <= 0) return;
         r.enemyStatus.forEach(function(s){
           addStatus(m, s.id, s.n);
           log(m.name + " 被施加「" + s.id + "」" + s.n + " 层。", "");
@@ -4156,6 +4287,16 @@ body.in-run #hand-card .actions{
       }
     });
 
+    /* 怪物身上的灼伤：每层 1 点禁制伤害，结算后清空 */
+    state.monsters.forEach(function(m){
+      if(m.hp <= 0) return;
+      var burnStacks = m.statuses["灼伤"] || 0;
+      if(!burnStacks) return;
+      m.hp -= burnStacks;
+      log(m.name + " 受到「灼伤」" + burnStacks + " 点禁制伤害（剩余 HP " + Math.max(0, m.hp) + "）。", "hurt");
+      delete m.statuses["灼伤"];
+    });
+
     delete state.player.statuses["灼伤"];
     var pPoison = state.player.statuses["中毒"] || 0;
     if(pPoison > 1){
@@ -4269,13 +4410,8 @@ body.in-run #hand-card .actions{
     livingAwakenSkills().forEach(function(s){ if(s.effect === "mystReduce") n += (s.value||0); });
     return n;
   }
-  function playerPoisonCap(){
-    var cap = statusMax("中毒");
-    livingAwakenSkills().forEach(function(s){ if(s.effect === "poisonCap") cap = Math.min(cap, s.value||1); });
-    return cap;
-  }
   function addPlayerStatus(id, n){
-    var cap = id === "中毒" ? playerPoisonCap() : statusMax(id);
+    var cap = statusMax(id);
     var cur = state.player.statuses[id] || 0;
     state.player.statuses[id] = Math.min(cap, cur + n);
   }
@@ -4310,8 +4446,9 @@ body.in-run #hand-card .actions{
     if(!targets.length){ log(a.name + "「" + sk.name + "」没有可攻击的目标。", "sys"); return; }
     log(a.name + "「" + sk.name + "」发动！", "cast");
     targets.forEach(function(m){
-      m.hp -= power;
-      log("　对 " + m.name + " 造成 " + power + " 点伤害（剩余 HP " + Math.max(0, m.hp) + "）。", "hurt");
+      var dealt = mitigateDamage(power, m);
+      m.hp -= dealt;
+      log("　对 " + m.name + " 造成 " + dealt + " 点伤害" + (dealt < power ? "（DEF 减免 " + (power - dealt) + "）" : "") + "（剩余 HP " + Math.max(0, m.hp) + "）。", "hurt");
     });
   }
   // 挥砍：全卡统一目标（当前 HP 最高的怪物），再由每名存活骑士各攻击一次
@@ -4321,8 +4458,9 @@ body.in-run #hand-card .actions{
     log(a.name + "「" + sk.name + "」发动！目标 " + target.name + "。", "cast");
     allyLivingUnits(a).forEach(function(u){
       var power = allySkillPower(a, sk, u);
-      target.hp -= power;
-      log("　" + u.name + " 造成 " + power + " 点伤害（剩余 HP " + Math.max(0, target.hp) + "）。", "hurt");
+      var dealt = mitigateDamage(power, target);
+      target.hp -= dealt;
+      log("　" + u.name + " 造成 " + dealt + " 点伤害" + (dealt < power ? "（DEF 减免 " + (power - dealt) + "）" : "") + "（剩余 HP " + Math.max(0, target.hp) + "）。", "hurt");
     });
   }
   // 圣光：在「玩家 + 每个存活单位」中找当前 HP 最低者，回复后攻击 HP 最高的怪物
@@ -4370,7 +4508,7 @@ body.in-run #hand-card .actions{
       if(m.hp<=0 && !m._dead){
         m._dead=true;
         log(m.name + " 被击败。", "good");
-        if(!m.tutorial){ grantDrops(m); gainExp(GD.DIFF[m.id] || 0); }
+        if(!m.tutorial){ grantDrops(m); gainExp(m.diff || GD.DIFF[m.id] || 0); }
       }
     });
   }
@@ -4479,10 +4617,12 @@ body.in-run #hand-card .actions{
 
   function checkShield(){
     var p = state.player;
-    if(p.hp<=0 && p.statuses["圣光庇护"]){
+    var n = p.statuses["圣光庇护"] || 0;
+    if(p.hp<=0 && n > 0){
       p.hp = Math.floor(p.maxHp/2);
-      delete p.statuses["圣光庇护"];
-      log("「圣光庇护」触发：以半血复活一次。", "good");
+      if(n > 1) p.statuses["圣光庇护"] = n - 1;
+      else delete p.statuses["圣光庇护"];
+      log("「圣光庇护」触发：消耗 1 层，以半血复活（剩余 " + (n - 1) + " 层）。", "good");
     }
   }
 
@@ -4511,7 +4651,7 @@ body.in-run #hand-card .actions{
     var drops = rollDrops(m);
     if(!drops.length) return;
     drops.forEach(function(d){
-      if(d.kind==="coin"){ INV.coins += d.n; log("获得 " + d.n + " 铜币。", "good"); }
+      if(d.kind==="coin"){ var n = Math.round(d.n * (m.coinMul || 1)); INV.coins += n; log("获得 " + n + " 铜币。", "good"); }
       else if(d.kind==="item"){ INV.items[d.id] = (INV.items[d.id]||0) + d.n; log("掉落材料「" + d.id + "」 × " + d.n + "。", "good"); }
       else if(d.kind==="essence"){ INV.essences[d.id] = (INV.essences[d.id]||0) + d.n; log("掉落精魄「" + d.id + "」！", "good"); }
     });
@@ -4733,7 +4873,7 @@ body.in-run #hand-card .actions{
           '<div class="mname">'+esc(m.name)+'<span class="tier">'+esc(m.tier)+'</span></div>' +
           '<div class="mhp"><span>生命</span><span><b>' + Math.max(0,m.hp) + '</b> / ' + m.maxHp + '</span></div>' +
           '<div class="hbar sm"><i class="'+(pct<=30?"low":"")+'" style="width:'+pct+'%"></i></div>' +
-          '<div class="mstats">STR ' + m.str + ' · DEF ' + m.def + (m.myst?' · 禁制 '+m.myst:'') + '</div>' +
+          '<div class="mstats">STR ' + m.str + ' · DEF ' + monsterDef(m) + (monsterDef(m) < (m.def||0) ? '（破甲 -' + ((m.def||0) - monsterDef(m)) + '）' : '') + (m.myst?' · 禁制 '+m.myst:'') + '</div>' +
           (m.weakness?'<div class="tag">弱点：'+esc(m.weakness)+'系禁制 +2</div>':'') +
           (m.passive?'<div class="tag">被动：'+esc(m.passive)+'</div>':'') +
           (m.myth?'<div class="tag">元素精通·雷 +2 · 固定减伤 '+MYTH_ODIN.reduce+' · 免疫血祭</div>':'') +
@@ -4856,6 +4996,14 @@ body.in-run #hand-card .actions{
       return;
     }
     var str = currentStr();
+    var elemTxt = r.elemOps.map(function(o){
+      var s = o.element + "：伤害+" + o.dmg;
+      if(o.span) s += "、波及+" + o.span;
+      if(o.heal) s += "、回复+" + o.heal;
+      if(o.status && o.status.length) s += "、" + o.status.map(function(x){ return "「" + x.id + "」" + x.n; }).join("");
+      return s;
+    }).join("　");
+    if(r.runeBonus) elemTxt += "　" + (r.kind === "transcend" ? "元素爆发" : "元素融合") + "：伤害+" + r.runeBonus;
     var opsTxt = r.ops.length ? r.ops.map(function(o){
       var parts = [o.name];
       if(o.dmg) parts.push("伤害" + (o.dmg>0?"+":"") + o.dmg);
@@ -4863,18 +5011,19 @@ body.in-run #hand-card .actions{
       return parts.join(" ");
     }).join("、") : "无";
     var extra = "";
-    if(r.selfStatus) extra += '<div class="p-dim">自身获得：' + r.selfStatus.map(function(s){return '「'+s.id+'」'+s.n+'层';}).join('、') + '</div>';
-    if(r.enemyStatus) extra += '<div class="p-dim">对敌人施加：' + r.enemyStatus.map(function(s){return '「'+s.id+'」'+s.n+'层';}).join('、') + '</div>';
+    if(r.elemHeal) extra += '<div class="p-dim">回复生命：+' + r.elemHeal + '</div>';
+    if(r.enemyStatus && r.enemyStatus.length) extra += '<div class="p-dim">命中目标获得：' + r.enemyStatus.map(function(s){return '「'+s.id+'」'+s.n+'层';}).join('、') + '</div>';
     if(r.idle && r.idle.length) extra += '<div class="p-dim">未生效符文：' + r.idle.join('、') + '</div>';
     el.innerHTML = strip +
       '<div class="pname">'+r.name+(r.family?' <span class="dim">'+r.family+'</span>':'')+'</div>' +
       '<div class="pk">' +
-        '<div class="pkw"><div class="k">伤害基数</div><div class="v">'+r.base+'</div></div>' +
-        '<div class="pkw"><div class="k">伤害加值</div><div class="v">'+(r.dmgDelta!==0 ? ((r.dmgDelta>0?"+":"")+r.dmgDelta) : "±0")+'</div></div>' +
+        '<div class="pkw"><div class="k">符文伤害</div><div class="v">'+r.elemDmg+'</div></div>' +
+        '<div class="pkw"><div class="k">调节加成</div><div class="v">'+(r.dmgDelta!==0 ? ((r.dmgDelta>0?"+":"")+r.dmgDelta) : "±0")+'</div></div>' +
         '<div class="pkw"><div class="k">单点伤害</div><div class="v">'+(r.hit+str)+'</div></div>' +
         '<div class="pkw"><div class="k">波及单位</div><div class="v">'+r.span+'</div></div>' +
       '</div>' +
-      '<div class="p-dim">效果：' + opsTxt + '</div>' + extra;
+      '<div class="p-dim">元素叠加：' + elemTxt + '</div>' +
+      '<div class="p-dim">调节效果：' + opsTxt + '</div>' + extra;
   }
 
   function renderBloodButton(){
@@ -5984,6 +6133,7 @@ body.in-run #hand-card .actions{
   $("teleport-overlay").addEventListener("click", function(e){
     if(e.target === this){ this.classList.remove("show"); return; }
     if(e.target.closest && e.target.closest("#tele-next")){ teleportNext(); return; }
+    if(e.target.closest && e.target.closest("#tele-finish")){ teleportFinish(); return; }
     if(e.target.closest && e.target.closest("#tele-home")){ teleportHome(); }
   });
 
@@ -7178,11 +7328,6 @@ body.in-run #hand-card .actions{
   var MYTH_HP = MYTH_ODIN.hp;
   var MYTH_PENDING = false;
 
-  // 弱雷：被含「雷」的禁制命中时额外受到 3 点禁制伤害
-  if(!GD.STATUS.some(function(s){ return s.id === "弱雷"; })){
-    GD.STATUS.push({ id: "弱雷", type: "负面", max: 1, desc: "被含「雷」的禁制命中时，受到额外 3 点禁制伤害。" });
-  }
-
   var MYTH_MILESTONES = [
     { key: "m25", pct: 0.25, label: "首次消耗奥丁 25% 血量", rewards: [{ t: "item", id: "魔法核心", n: 5 }, { t: "item", id: "符文碎片", n: 3 }] },
     { key: "m50", pct: 0.50, label: "首次消耗奥丁 50% 血量", rewards: [{ t: "item", id: "魔法核心", n: 10 }, { t: "item", id: "符文碎片", n: 5 }, { t: "coin", n: 500 }] },
@@ -7591,12 +7736,12 @@ body.in-run #hand-card .actions{
     { id:"s3-1", target:"#mons", place:"bottom", title:"训练假人", text:"三个训练假人，各 4 点血，每回合各蹭你 1 点。先看牌。", btn:"下一步", onEnter:function(){ $("draft-overlay").classList.remove("show"); } },
     { id:"s3-2", target:"#draft-cards", target2:"#draft-confirm", place:"bottom", title:"抽牌：留 2 张", text:"你的 PP 是 2，所以抽 5 张、只保留 2 张。先点「火」和「缩小」，再点确认保留。", wait:true, event:"tut:draft-ok", onEnter:function(){ $("draft-overlay").classList.add("show"); } },
     { id:"s3-3", target:"#hand", place:"top", title:"再把手牌选成一组", text:"抽到的牌会进手牌，要再选一次才能施放。点亮「火」和「缩小」。", wait:true, event:"tut:hand-ok" },
-    { id:"s3-4", target:"#preview", place:"top", title:"预览：纯火禁制", text:"同一种元素＋调节符文＝一个禁制。预览写着「纯火禁制 · 单点 6」：基础 1 ＋ STR 3 ＋ 缩小 2 ＝ 6。", btn:"下一步" },
+    { id:"s3-4", target:"#preview", place:"top", title:"预览：纯火禁制", text:"同一种元素＋调节符文＝一个禁制。预览写着「纯火禁制 · 单点 6」：火符文 1 ＋ STR 3 ＋ 缩小 2 ＝ 6，命中目标还会被附加 1 层「灼伤」。", btn:"下一步" },
     { id:"s3-5", target:"#btn-cast", place:"top", title:"施放禁制", text:"点这里施放。每次施放都会消耗手牌，所以选牌要想清楚。", wait:true, event:"tut:cast" },
     { id:"s3-6", target:"#log", place:"left", title:"一个假人倒下", text:"6 点伤害打死了一个假人，溢出的伤害不会转到另一个身上——这就是「单点」。这一回合的施放次数用完了，敌人行动后会<b>自动进入下一回合</b>重新抽牌；不想出牌时，也可以点「结束回合」直接跳过。", btn:"下一步" },
     { id:"s3-7", target:"#draft-cards", target2:"#draft-confirm", place:"bottom", title:"第二回合：留「风」「放大」", text:"这一回合保留「风」和「放大」，其余弃置。", wait:true, event:"tut:draft-ok", onEnter:function(){ $("draft-overlay").classList.add("show"); } },
     { id:"s3-8", target:"#hand", place:"top", title:"选中「风」和「放大」", text:"再到手牌里把这两张点亮。放大不改伤害，改的是命中人数。", wait:true, event:"tut:hand-ok" },
-    { id:"s3-9", target:"#preview", place:"top", title:"命中 2 个目标", text:"「纯风禁制 · 命中 2 · 各 4」。剩下的两个假人都吃 4 点，正好一起倒下。", btn:"下一步" },
+    { id:"s3-9", target:"#preview", place:"top", title:"命中 2 个目标", text:"「纯风禁制」：风符文 1 ＋ STR 3 ＝ 各 4 点，波及 3。场上只剩两个假人，所以两个都吃 4 点，正好一起倒下。", btn:"下一步" },
     { id:"s3-10", target:"#btn-cast", place:"top", title:"施放收尾", text:"点施放，结束这场教学战斗。", wait:true, event:"tut:cast" },
     { id:"s3-11", target:'.dcell[data-x="2"][data-y="2"]', place:"top", title:"去补给房", text:"假人全部倒下，教学关不掉材料也不给经验。右下角这间是补给房，点它进去。", wait:true, event:"tut:supply-open" },
     { id:"s4-1", target:"#supply-overlay .box", place:"center", title:"补给房", text:"花铜币买生命药剂，每间补给房只能买一次。这 10 铜是教程给你的。", btn:"下一步" },
